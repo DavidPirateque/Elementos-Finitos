@@ -133,7 +133,18 @@ El Nitinol cede más: carga menos el tejido, a cambio de un paso de sangre un po
 
 ![Radio interno según la presión del balón](figuras/presion-radio.png)
 
-Con E = 12 MPa, valor reportado para depósitos calcificados [2], la presión normal del balón lleva el radio interno solo a 1,65 mm y el stent, de 1,75 mm, no cabe. Con 0,35 MPa sí cabe, pero al bajar la presión la solución dejó de converger cuando faltaba cerca de 14 % de la descarga. El esfuerzo en el alambre ya era de unos 1.790 MPa. Ese último paso es parcial y no se usa como resultado. Los intentos siguientes están en el [registro de iteraciones](iteraciones/placa-densa).
+Con E = 12 MPa, valor reportado para depósitos calcificados [2], la presión normal del balón lleva el radio interno solo a 1,65 mm y el stent, de 1,75 mm, no cabe. Con 0,35 MPa sí cabe, pero al desinflar el balón la placa aplasta el alambre:
+
+| Con el stent puesto, acero elastoplástico | Placa del caso base | Placa densa |
+|---|---|---|
+| Radio interno medio | 1,720 mm | 1,624 mm |
+| Radio interno sin stent | 1,635 mm | 1,607 mm |
+| Caudal frente al vaso sin stent | +22 % | +4 % |
+| Deformación plástica máxima del alambre | 2,2 % | 7,0 % |
+
+![Radio interno con las dos placas](figuras/radio-placa-densa.png)
+
+Con una placa tan rígida, este stent casi no mantiene abierto el vaso. El resultado es de un [cuarto de tubo](modelo-apdl), que con la placa del caso base reproduce el tubo completo con 0,1 % de diferencia en el radio. Llegar a él tomó siete intentos, que están en el [registro de iteraciones](iteraciones/placa-densa).
 
 ### Acero con plasticidad
 
@@ -153,7 +164,7 @@ El stent cede sobre todo en los extremos. En el centro el vaso queda casi igual 
 
 ## 5. Limitaciones
 
-- **Plasticidad solo en el caso base.** El Nitinol y la placa densa se compararon con un stent elástico.
+- **Placa densa en un cuarto de tubo.** Supone que la deformación se repite cada 90 grados.
 - **Nitinol elástico.** No incluye superelasticidad.
 - **Colocación simplificada.** El stent aparece en su diámetro final y sin esfuerzos.
 - **Geometría ideal.** La placa y la arteria son cilindros concéntricos, y el flujo de sangre no se resuelve.
@@ -164,6 +175,7 @@ El stent cede sobre todo en los extremos. En el centro el vaso queda casi igual 
 |---|---|
 | [`documentos`](documentos) | Informe, fundamento teórico y presentación en PDF. Las fuentes en LaTeX están en `fuentes`. |
 | [`modelo-ansys`](modelo-ansys) | Scripts de SpaceClaim, Workbench y Mechanical, con instrucciones para correrlos |
+| [`modelo-apdl`](modelo-apdl) | El mismo modelo para Mechanical APDL: cuarto de tubo o tubo completo |
 | [`modelo-python`](modelo-python) | Modelo 1D y gráficas |
 | [`resultados`](resultados) | Tablas de cada corrida |
 | [`iteraciones`](iteraciones) | Registro de cada intento con la placa normal y la densa, hasta converger |
