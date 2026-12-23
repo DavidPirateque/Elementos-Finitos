@@ -1,37 +1,60 @@
 \documentclass[aspectratio=169,11pt]{beamer}
-\usepackage{fontspec}\setsansfont{Fira Sans}[BoldFont={Fira Sans SemiBold}]
+\usepackage{fontspec}
 \usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
 \usepackage{amsmath,bm,booktabs,tikz,pgfplots,graphicx}
 \usetikzlibrary{arrows.meta}\pgfplotsset{compat=1.17}
 \graphicspath{{../../figuras/}{./}}
 \input{esquemas}
-\definecolor{tinta}{HTML}{191919}
-\setbeamercolor{normal text}{fg=tinta}\setbeamercolor{frametitle}{fg=tinta}\setbeamercolor{structure}{fg=azul}
-\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
-\setbeamertemplate{navigation symbols}{}\setbeamertemplate{itemize item}{\color{azul}\small$\bullet$}
-\setbeamersize{text margin left=9mm,text margin right=9mm}
-\setbeamertemplate{frametitle}{\vspace{5mm}\insertframetitle\par\vspace{1mm}}
-\setbeamertemplate{footline}{\hfill{\color{gris}\scriptsize\insertframenumber\hspace{9mm}}\vspace{4mm}}
-\setlength{\leftmargini}{4mm}
-\newcommand{\dato}[2]{{\color{azul}\fontsize{21}{25}\selectfont\bfseries #1}\\[1pt]{\small #2}}
+\definecolor{rojo}{RGB}{204,24,24}\definecolor{vino}{RGB}{140,18,22}\definecolor{barra}{RGB}{241,241,241}
+\useinnertheme[shadow]{rounded}
+\setbeamercolor{structure}{fg=rojo}\setbeamercolor{frametitle}{fg=rojo,bg=barra}
+\setbeamercolor{title}{fg=rojo,bg=black!14}\setbeamercolor{subtitle}{fg=rojo}
+\setbeamercolor{block title}{fg=white,bg=vino}\setbeamercolor{block body}{fg=black,bg=rojo!7}
+\setbeamercolor{item projected}{fg=white,bg=vino}
+\setbeamerfont{frametitle}{size=\large}\setbeamerfont{title}{size=\Large}\setbeamerfont{subtitle}{size=\normalsize}
+\setbeamerfont{block title}{size=\normalsize}\setbeamerfont{block body}{size=\small}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=6mm,text margin right=6mm}
+\setbeamertemplate{frametitle}{\nointerlineskip\begin{beamercolorbox}[wd=\paperwidth,ht=6mm,dp=2.6mm,leftskip=6mm]{frametitle}\insertframetitle\end{beamercolorbox}}
+\setbeamertemplate{footline}{\hfill{\color{gris}\tiny\insertframenumber\,/\,\inserttotalframenumber\hspace{4mm}}\vspace{2.5mm}}
+\newcommand{\dato}[2]{{\color{rojo}\fontsize{21}{25}\selectfont\bfseries #1}\\[1pt]{\small #2}}
 \newcommand{\pie}[1]{{\scriptsize\color{gris}#1}}
+\newcommand{\idea}[2][Idea clave]{\begin{block}{#1}#2\end{block}}
+\title{Effect of Stent Placement in Increasing Blood Flow}
+\subtitle{Proyecto de curso -- Aplicaciones de Elementos Finitos}
 \hypersetup{pdftitle={Effect of Stent Placement in Increasing Blood Flow},pdfauthor={Samuel Esteban Bermudez Villarreal, David Santiago Pirateque Suárez},pdflang={es}}
 \begin{document}
 
-{\setbeamertemplate{footline}{}
-\begin{frame}[noframenumbering]
+\begin{frame}
+\centering
+\begin{beamercolorbox}[wd=\linewidth,sep=8pt,center,rounded=true,shadow=true]{title}
+{\usebeamerfont{title}\inserttitle\par}\vspace{1.5mm}{\usebeamerfont{subtitle}\insertsubtitle\par}
+\end{beamercolorbox}\vspace{5mm}
 \begin{columns}[c]
-\begin{column}{.47\linewidth}
-{\fontsize{19}{23}\selectfont\bfseries Effect of Stent Placement in Increasing Blood Flow\par}\vspace{3mm}
-{\normalsize Simulación no lineal en ANSYS y Python\par}\vspace{6mm}
-{\small Samuel Esteban Bermudez Villarreal\\ David Santiago Pirateque Suárez\par}
-{\scriptsize\color{gris} Correos UNAL: sabermudezv, dpirateque\par}\vspace{6mm}
-\begin{minipage}[c]{12mm}\includegraphics[width=11mm]{escudo}\end{minipage}\hspace{1mm}%
-\begin{minipage}[c]{.76\linewidth}{\fontsize{6.6}{8.4}\selectfont\color{gris}\raggedright Universidad Nacional de Colombia, sede Bogotá\\ Facultad de Ingeniería\\ Aplicaciones de Elementos Finitos, 2026-1\\ Profesores: David Felipe Torres Arce\\ y Diego Alexander Garzón Alvarado\par}\end{minipage}
+\begin{column}{.47\linewidth}\centering
+Samuel Esteban Bermudez Villarreal\\[-1pt]{\scriptsize\ttfamily sabermudezv@unal.edu.co}\\[4pt]
+David Santiago Pirateque Suárez\\[-1pt]{\scriptsize\ttfamily dpirateque@unal.edu.co}\par\vspace{4mm}
+{\footnotesize Universidad Nacional de Colombia\\ Facultad de Ingeniería\\ Profesores: David Felipe Torres Arce,\\ Diego Alexander Garzón Alvarado\\[3pt] 2026-1\par}
 \end{column}
-\begin{column}{.5\linewidth}\includegraphics[width=\linewidth]{desplazamiento-stent}\end{column}
+\begin{column}{.2\linewidth}\centering\includegraphics[height=3.6cm]{escudo}\end{column}
 \end{columns}
-\end{frame}}
+\end{frame}
+
+\begin{frame}{Contenido}
+\begin{columns}[c]
+\begin{column}{.42\linewidth}\large
+\begin{enumerate}\setlength{\itemsep}{11pt}
+\item Comprensión del caso
+\item Modelo en ANSYS
+\item Resultados y comparación
+\item Extensión propia
+\item Limitaciones
+\item Conclusiones
+\end{enumerate}
+\end{column}
+\begin{column}{.55\linewidth}\includegraphics[width=\linewidth]{stent}\\[1mm]\pie{Stent construido para este modelo, coloreado según su desplazamiento.}\end{column}
+\end{columns}
+\end{frame}
 
 \begin{frame}{El stent mantiene abierta una arteria obstruida por placa}
 \begin{columns}[c]
@@ -41,9 +64,9 @@
 \item Se coloca el stent en la zona abierta.
 \item El balón se retira y el vaso se cierra sobre el alambre.
 \end{enumerate}\vspace{4mm}
-Dos preguntas: cuánto queda abierto el vaso y qué esfuerzo soporta el tejido.
+\idea[Preguntas]{Cuánto queda abierto el vaso y qué esfuerzo soporta el tejido.}
 \end{column}
-\begin{column}{.52\linewidth}\centering\seccionvaso[.86]\\[1mm]\pie{Sección del vaso. Radios en mm.}\end{column}
+\begin{column}{.52\linewidth}\centering\seccionvaso[1.0]\\[1mm]\pie{Sección del vaso. Radios en mm.}\end{column}
 \end{columns}
 \end{frame}
 
@@ -52,10 +75,10 @@ Dos preguntas: cuánto queda abierto el vaso y qué esfuerzo soporta el tejido.
 \begin{column}{.5\linewidth}
 Ley de Poiseuille, con la misma caída de presión:
 \[ Q=\frac{\pi r^4\Delta P}{8\mu L}\quad\Rightarrow\quad\frac{Q_2}{Q_1}=\left(\frac{r_2}{r_1}\right)^4\]
-El flujo no se resuelve en el modelo. La ley sirve para interpretar el radio que queda.
 \end{column}
 \begin{column}{.4\linewidth}\dato{+5\,\%}{de radio equivale a}\vspace{4mm}\par\dato{+22\,\%}{de caudal}\end{column}
-\end{columns}
+\end{columns}\vspace{5mm}
+\idea{Un pequeño aumento del radio produce un incremento grande del caudal. El flujo no se resuelve en el modelo: la ley sirve para interpretar el radio que queda.}
 \end{frame}
 
 \begin{frame}{El equilibrio se resuelve en su forma débil}
@@ -67,69 +90,71 @@ El flujo no se resuelve en el modelo. La ley sirve para interpretar el radio que
 \item \textbf{Naturales:} presión sobre la pared interna. La superficie externa está libre.
 \item \textbf{Contacto:} el alambre no atraviesa la placa. Sin fricción.
 \end{itemize}\vspace{3mm}
-Es no lineal por los grandes desplazamientos, el material de la arteria y el contacto.
+\idea[Por qué es no lineal]{Grandes desplazamientos, arteria hiperelástica y contacto que aparece durante el análisis.}
 \end{frame}
 
 \begin{frame}{El modelo se construyó desde cero}
 \begin{columns}[c]
 \begin{column}{.5\linewidth}\small
 \begin{tabular}{@{}lll@{}}\toprule
-Parte & Elemento & Material\\\midrule
+\textbf{Parte} & \textbf{Elemento} & \textbf{Material}\\\midrule
 Stent & BEAM188 & Acero, 200 GPa\\
 Placa & SOLID185 & Elástica, 2,19 MPa\\
 Arteria & SOLID185 u--P & Mooney--Rivlin\\
 Contacto & CONTA177 & Sin fricción\\\bottomrule
 \end{tabular}\vspace{4mm}
 
-Geometría, malla y cargas se generan con scripts. Por eso se puede refinar la malla y cambiar parámetros.
+\idea{Geometría, malla y cargas se generan con scripts. Por eso se puede refinar la malla y cambiar parámetros.}
 \end{column}
 \begin{column}{.46\linewidth}\includegraphics[width=\linewidth]{malla-fina}\\[1mm]\pie{Malla fina: 64\,984 nodos.}\end{column}
 \end{columns}
 \end{frame}
 
 \begin{frame}{La presión reproduce el inflado y el retiro del balón}
-\centering\historiacarga{.8\linewidth}{5cm}\par\vspace{1mm}
-{\small El contacto se apaga mientras el balón abre el vaso y se activa con el stent ya colocado. Al final queda la presión sanguínea media, 13,3 kPa.}
+\centering\historiacarga{.84\linewidth}{4.6cm}\par
+\raggedright\idea[Secuencia]{El contacto se apaga mientras el balón abre el vaso y se activa con el stent ya colocado. Al final queda la presión sanguínea media, 13,3 kPa.}
 \end{frame}
 
 \begin{frame}{Con el stent puesto, el tejido se mete en las celdas}
 \begin{columns}[t]
 \begin{column}{.49\linewidth}\includegraphics[width=\linewidth]{desplazamiento-balon}\\[1mm]{\small Balón inflado: máximo de 0,356 mm}\end{column}
 \begin{column}{.49\linewidth}\includegraphics[width=\linewidth]{desplazamiento-stent}\\[1mm]{\small Con el stent: máximo de 0,147 mm}\end{column}
-\end{columns}\vspace{3mm}\pie{Desplazamiento total en mm, malla fina.}
+\end{columns}\vspace{2mm}
+\idea[Prolapso]{El alambre sostiene la pared y el tejido se mete entre los anillos. Desplazamiento total en mm, malla fina.}
 \end{frame}
 
 \begin{frame}{El esfuerzo se concentra bajo el alambre}
 \begin{columns}[t]
 \begin{column}{.49\linewidth}\includegraphics[width=\linewidth]{von-mises-acero}\\[1mm]{\small Placa y arteria: máximo de 0,224 MPa}\end{column}
 \begin{column}{.49\linewidth}\includegraphics[width=\linewidth]{von-mises-arteria}\\[1mm]{\small Solo la arteria: máximo de 0,056 MPa}\end{column}
-\end{columns}\vspace{3mm}\pie{Esfuerzo de von Mises en MPa con el stent puesto, malla fina.}
+\end{columns}\vspace{2mm}
+\idea{La placa absorbe la mayor parte de la carga y la arteria trabaja a un nivel mucho menor. Von Mises en MPa, malla fina.}
 \end{frame}
 
 \begin{frame}{El desplazamiento converge; el esfuerzo máximo no del todo}
-\centering\includegraphics[width=.84\linewidth]{convergencia-malla}\par\vspace{2mm}
-{\small De la malla media a la fina, el desplazamiento cambia 2,6\,\% y el esfuerzo 4,2\,\%. El esfuerzo máximo es un valor local, justo bajo el alambre.}
+\centering\includegraphics[height=4.9cm]{convergencia-malla}\par
+\raggedright\idea[De la malla media a la fina]{El desplazamiento cambia 2,6\,\% y el esfuerzo 4,2\,\%. El esfuerzo máximo es un valor local, justo bajo el alambre.}
 \end{frame}
 
 \begin{frame}{El desplazamiento queda a 3\,\% del Technology Showcase}
-\centering\small
+\centering\renewcommand{\arraystretch}{1.25}
 \begin{tabular}{@{}lccc@{}}\toprule
-Resultado & Este modelo & Showcase & Diferencia\\\midrule
+\textbf{Resultado} & \textbf{Este modelo} & \textbf{Showcase} & \textbf{Diferencia}\\\midrule
 Desplazamiento del vaso con el balón (mm) & 0,3565 & 0,3554 & +0,3\,\%\\
 Desplazamiento del vaso con el stent (mm) & 0,1468 & 0,1512 & −3,0\,\%\\
 Von Mises en el vaso (MPa) & 0,2237 & 0,2634 & −15\,\%\\
 Desplazamiento del stent (mm) & 0,0408 & 0,0236 & +73\,\%\\\bottomrule
-\end{tabular}\par\vspace{5mm}
-\begin{minipage}{.9\linewidth}\begin{itemize}\setlength{\itemsep}{4pt}
+\end{tabular}\par\vspace{4mm}
+\begin{block}{Lo que no coincide}\begin{itemize}\setlength{\itemsep}{2pt}
 \item El archivo original del Showcase también da un esfuerzo menor que el publicado: 0,214 MPa.
 \item No identificamos la causa de la diferencia en el desplazamiento del stent.
-\end{itemize}\end{minipage}
+\end{itemize}\end{block}
 \end{frame}
 
 \begin{frame}{Con Nitinol el tejido se carga menos y el vaso abre menos}
 \begin{columns}[c]
-\begin{column}{.64\linewidth}\includegraphics[width=\linewidth]{radio-eje}\end{column}
-\begin{column}{.33\linewidth}
+\begin{column}{.67\linewidth}\includegraphics[width=\linewidth]{radio-eje}\end{column}
+\begin{column}{.31\linewidth}
 \dato{−17\,\%}{de esfuerzo máximo en el vaso frente al acero}\vspace{4mm}\par
 \dato{+19\,\%}{de caudal frente al vaso sin stent. Con acero, +25\,\%}
 \end{column}
@@ -141,7 +166,7 @@ Desplazamiento del stent (mm) & 0,0408 & 0,0236 & +73\,\%\\\bottomrule
 \begin{column}{.62\linewidth}\includegraphics[width=\linewidth]{presion-radio}\end{column}
 \begin{column}{.35\linewidth}
 \dato{0,26 MPa}{para que el stent quepa, frente a 0,05 MPa con la placa del caso base}\vspace{4mm}\par
-{\small A la presión normal, 0,1 MPa, el radio llega solo a 1,65 mm y el stent mide 1,75 mm.}
+\idea[A la presión normal]{Con 0,1 MPa el radio llega solo a 1,65 mm y el stent mide 1,75 mm.}
 \end{column}
 \end{columns}
 \end{frame}
@@ -159,10 +184,10 @@ Desplazamiento del stent (mm) & 0,0408 & 0,0236 & +73\,\%\\\bottomrule
 \begin{frame}{Un modelo 1D propio confirma la etapa del balón}
 \begin{columns}[c]
 \begin{column}{.5\linewidth}\small
-Cilindro de dos capas, Galerkin, grandes deformaciones y Newton--Raphson.\vspace{4mm}
+\idea[Modelo radial en Python]{Cilindro de dos capas, Galerkin, grandes deformaciones y Newton--Raphson.}\vspace{2mm}
 
 \begin{tabular}{@{}lccc@{}}\toprule
-Placa & 1D & ANSYS & Dif.\\\midrule
+\textbf{Placa} & \textbf{1D} & \textbf{ANSYS} & \textbf{Dif.}\\\midrule
 Base, 0,10 MPa & 0,333 & 0,338 & −1,6\,\%\\
 Densa, 0,35 MPa & 0,218 & 0,222 & −2,2\,\%\\\bottomrule
 \end{tabular}\\[1mm]\pie{Expansión de la pared interna en mm, zona central.}
@@ -187,12 +212,12 @@ Densa, 0,35 MPa & 0,218 & 0,222 & −2,2\,\%\\\bottomrule
 \item El acero abre más el vaso. El Nitinol carga menos el tejido.
 \item En una placa densa el stent no cabe con la presión normal del balón.
 \item El acero cede incluso en el caso base. El stent se deforma más, pero el vaso queda casi igual de abierto.
-\end{itemize}\vspace{7mm}
-{\small Informe, scripts y resultados: \textcolor{azul}{github.com/DavidPirateque/Elementos-Finitos}}
+\end{itemize}\vspace{3mm}
+\idea[Informe, scripts y resultados]{github.com/DavidPirateque/Elementos-Finitos}
 \end{frame}
 
 \begin{frame}{Referencias}
-\footnotesize\raggedright
+\small\raggedright
 ANSYS, Inc. \emph{Mechanical APDL Technology Showcase: Example Problems}, cap. 25, “Cardiovascular Stent Simulation”.
 
 \vspace{2mm}
@@ -206,5 +231,9 @@ C. Lally, F. Dolan y P. J. Prendergast. “Cardiovascular stent design and vesse
 
 \vspace{8mm}
 \pie{Desarrollado con apoyo de Claude (Anthropic) en los scripts, las simulaciones y la redacción.}
+\end{frame}
+
+\begin{frame}
+\centering{\Huge\color{rojo} ¡Gracias!\par}\vspace{4mm}{\Large Preguntas\par}
 \end{frame}
 \end{document}
