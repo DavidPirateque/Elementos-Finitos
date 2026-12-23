@@ -101,7 +101,7 @@ La matriz tangente tiene cuatro aportes:
 \end{equation}
 El término geométrico recoge el efecto del esfuerzo presente sobre la rigidez, y el de presión aparece porque la carga cambia con la forma. El factor $s\le 1$ es la búsqueda lineal: recorta el avance cuando el paso completo empeoraría el equilibrio.
 
-Se acepta la solución cuando $\lVert\bm R\rVert$ es menor que una fracción de la fuerza de referencia. En los modelos completos esa fracción es 0,5\,\%, el valor por defecto.
+Se acepta la solución cuando $\lVert\bm R\rVert$ es menor que una fracción de la fuerza de referencia. Esa fracción es 0,5\,\%, el valor por defecto; con la placa densa y acero elastoplástico se usó 1\,\%.
 
 \subsection{Subpasos y estabilización}
 La carga se aplica en incrementos. Si uno no converge, ANSYS lo divide y vuelve a intentar. En el paso 4 se agrega además un amortiguador numérico en cada nodo, con una fuerza proporcional a la velocidad aparente:
@@ -109,6 +109,16 @@ La carga se aplica en incrementos. Si uno no converge, ANSYS lo divide y vuelve 
 \bm F_\text{est}=c\,\bm M^{*}\frac{\Delta\bm u}{\Delta t}.
 \end{equation}
 Donde el modelo es estable, $\Delta\bm u$ es pequeño y el término casi no actúa. Donde un punto salta de golpe, lo frena. El programa calcula $c$ a partir de la relación entre la energía disipada y la energía de deformación, que aquí se fijó en 0,1 como máximo previsto, igual que en el caso de referencia~\cite{showcase,estab}.
+
+\subsection{Descarga con inercia}\label{sec:inercia}
+Con la placa densa la estabilización no alcanzó. El alambre se aplasta a saltos, y en cada salto $\bm K_T$ deja de ser definida positiva: no hay un equilibrio estático cercano al que llegar. En esa descarga se agregó la inercia, con el método de Euler implícito:
+\begin{gather}
+\bm M\,\bm a+\bm f_\text{int}(\bm u)=\bm f_\text{ext},\qquad \bm a\approx\frac{1}{\Delta t}\left(\frac{\bm u_{n+1}-\bm u_n}{\Delta t}-\bm v_n\right),\\
+\left(\frac{\bm M}{\Delta t^2}+\bm K_T\right)\Delta\bm u=\bm R .
+\end{gather}
+El término $\bm M/\Delta t^2$ es definido positivo y crece al acortar el paso. Con un $\Delta t$ suficientemente pequeño, el sistema se puede resolver aunque $\bm K_T$ no ayude. El método además disipa las vibraciones.
+
+La masa se multiplicó por $10^4$ para que esto funcione con pasos razonables. Es un recurso numérico, y solo es válido si la inercia casi no participa en el resultado. Por eso se comparó la energía cinética con la de deformación: como máximo fue 0,3\,\%, y al final 0,009\,\%.
 
 \section{Materiales}
 \subsection{Placa}
@@ -232,16 +242,17 @@ $p_t(r)$ sale del modelo 1D. La figura~\ref{fig:curva} muestra $p_s$ para las do
 \begin{table}[!htb]\centering\footnotesize
 \rowcolors{2}{white}{franja}
 \begin{tabular}{lcc}\toprule\rowcolor{carbon}
-\cab{Stent} & \cab{Radio en el centro (mm)} & \cab{Presión sobre el stent (MPa)}\\\midrule
+\cab{Stent} & \cab{Radio (mm)} & \cab{Presión (MPa)}\\\midrule
 Acero elástico & 1,732 & 0,032\\
 Acero elastoplástico & 1,726 & 0,030\\
-Nitinol & 1,711 & 0,025\\\bottomrule
-\end{tabular}\caption{Carga estimada con la ecuación~\eqref{eq:ps}, placa del caso base.}\label{tab:ps}\end{table}
+Nitinol & 1,711 & 0,025\\\midrule
+Acero elastoplástico, placa densa & 1,627 & 0,038\\\bottomrule
+\end{tabular}\caption{Radio en el centro y carga estimada con la ecuación~\eqref{eq:ps}. Las tres primeras filas son de la placa del caso base.}\label{tab:ps}\end{table}
 
 Dos conclusiones:
 \begin{itemize}
 \item El Nitinol queda en un radio menor porque cede más, y por eso recibe menos carga (tabla~\ref{tab:ps}).
-\item Mantener la placa densa en 1,75\mm\ exigiría 0,243\MPa, unas ocho veces la carga con la que el alambre del caso base ya cedió. El stent se tiene que aplastar hasta un radio donde el tejido empuje menos. Sin stent, esa placa vuelve a 1,607\mm.
+\item Mantener la placa densa en 1,75\mm\ exigiría 0,243\MPa, unas ocho veces la carga con la que el alambre del caso base ya cedió. El stent se tiene que aplastar hasta un radio donde el tejido empuje menos. Sin stent, esa placa vuelve a 1,607\mm. ANSYS dio 1,627\mm\ en el centro, donde el tejido empuja 0,038\MPa: cerca de lo que ese alambre soporta en el caso base.
 \end{itemize}
 Es una estimación: supone una pared uniforme y no ve cómo el tejido se mete entre los alambres.
 
@@ -261,7 +272,8 @@ Esfuerzo de la arteria, ecuación~\eqref{eq:sigma} & Derivada numérica de $W$ &
 Modelo 1D, presión muy pequeña & Solución de Lamé para dos capas & 0,0002\,\%\\
 Modelo 1D, balón del caso base & ANSYS, zona central & $-1{,}6$\,\%\\
 Modelo 1D, balón de la placa densa & ANSYS, zona central & $-2{,}2$\,\%\\
-ANSYS, desplazamiento con el stent & Technology Showcase & $-3{,}0$\,\%\\\bottomrule
+ANSYS, desplazamiento con el stent & Technology Showcase & $-3{,}0$\,\%\\
+Cuarto de tubo, radio con placa densa & Tubo completo & menos de 0,1\,\%\\\bottomrule
 \end{tabularx}\caption{Comprobaciones de la teoría y de los modelos.}\label{tab:comprobaciones}\end{table}
 
 El script \texttt{modelo-python/comprobaciones.py} repite las dos primeras.

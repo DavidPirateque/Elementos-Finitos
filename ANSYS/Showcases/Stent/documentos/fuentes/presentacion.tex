@@ -180,6 +180,17 @@ Desplazamiento del stent (mm) & 0,0408 & 0,0236 & +73\,\%\\\bottomrule
 \end{columns}
 \end{frame}
 
+\begin{frame}{La placa densa aplasta el stent}
+\begin{columns}[c]
+\begin{column}{.63\linewidth}\includegraphics[width=\linewidth]{radio-placa-densa}\end{column}
+\begin{column}{.34\linewidth}
+\dato{1,624 mm}{de radio interno con el stent, frente a 1,607 mm sin él}\vspace{4mm}\par
+\dato{+4\,\%}{de caudal, frente a +23\,\% con la placa del caso base}\vspace{4mm}\par
+\idea[Cómo convergió]{El alambre se aplasta a saltos. La descarga se resolvió con inercia para poder seguirlos.}
+\end{column}
+\end{columns}
+\end{frame}
+
 \begin{frame}{Un modelo 1D propio confirma la etapa del balón}
 \begin{columns}[c]
 \begin{column}{.5\linewidth}\small
@@ -197,7 +208,7 @@ Densa, 0,35 MPa & 0,218 & 0,222 & −2,2\,\%\\\bottomrule
 
 \begin{frame}{Limitaciones}
 \begin{itemize}\setlength{\itemsep}{8pt}
-\item \textbf{Plasticidad solo en el caso base.} El Nitinol y la placa densa se compararon con un stent elástico.
+\item \textbf{Acero y Nitinol se compararon con stents elásticos.}
 \item \textbf{Nitinol elástico.} No incluye superelasticidad.
 \item \textbf{Colocación simplificada.} El stent aparece en su diámetro final y sin esfuerzos.
 \item \textbf{Geometría ideal.} La placa y la arteria son cilindros concéntricos.
@@ -209,7 +220,7 @@ Densa, 0,35 MPa & 0,218 & 0,222 & −2,2\,\%\\\bottomrule
 \begin{itemize}\setlength{\itemsep}{8pt}
 \item El modelo hecho desde cero reproduce el desplazamiento del vaso a 0,3\,\% con el balón y a 3,0\,\% con el stent.
 \item El acero abre más el vaso. El Nitinol carga menos el tejido.
-\item En una placa densa el stent no cabe con la presión normal del balón.
+\item En una placa densa el stent no cabe con la presión normal del balón y, si se coloca con más presión, la placa lo aplasta.
 \item El acero cede incluso en el caso base. El stent se deforma más, pero el vaso queda casi igual de abierto.
 \end{itemize}\vspace{3mm}
 \idea[Informe, scripts y resultados]{github.com/DavidPirateque/Elementos-Finitos}

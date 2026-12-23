@@ -58,7 +58,7 @@
 \section*{Resumen}
 Se simula la implantación de un stent cardiovascular: un balón abre la arteria obstruida, se coloca el stent y, al bajar la presión, el vaso se cierra sobre el alambre. El caso de referencia es el capítulo 25 del \emph{Technology Showcase} de ANSYS~\cite{showcase}. A diferencia de una réplica con los archivos originales, la geometría, la malla, el contacto y las cargas se construyeron desde cero, lo que permitió refinar la malla y cambiar parámetros.
 
-El desplazamiento máximo del vaso con el stent puesto difiere 3,0\,\% del publicado. El stent de acero deja un radio interno medio de 1,73\mm, frente a 1,64\mm\ sin stent, equivalente a cerca de 25\,\% más caudal según la ley de Poiseuille. Con Nitinol, el esfuerzo máximo en el tejido baja 17\,\%, pero la ganancia de caudal se reduce a 19\,\%. Con una placa densa, la presión normal del balón no abre lo suficiente para que el stent quepa: hacen falta unos 0,26\MPa. Un modelo radial propio en Python reproduce la expansión del balón con diferencias de 1,6 y 2,2\,\%.
+El desplazamiento máximo del vaso con el stent puesto difiere 3,0\,\% del publicado. El stent de acero deja un radio interno medio de 1,73\mm, frente a 1,64\mm\ sin stent, equivalente a cerca de 25\,\% más caudal según la ley de Poiseuille. Con Nitinol, el esfuerzo máximo en el tejido baja 17\,\%, pero la ganancia de caudal se reduce a 19\,\%. Con una placa densa, la presión normal del balón no abre lo suficiente para que el stent quepa: hacen falta unos 0,26\MPa. Al desinflarlo, esa placa aplasta el alambre y el vaso queda en 1,624\mm, casi igual que sin stent. Un modelo radial propio en Python reproduce la expansión del balón con diferencias de 1,6 y 2,2\,\%.
 
 El alambre supera la fluencia del acero 316L incluso en el caso base. Con un acero elastoplástico, el stent cede más en sus extremos, pero en el centro el vaso queda casi igual de abierto y la ganancia de caudal pasa de 25 a 23\,\%.
 
@@ -250,15 +250,6 @@ Caudal frente al vaso sin stent, ec.~\eqref{eq:poiseuille} & $+25$\,\% & $+19$\,
 \begin{figure}[!htb]\centering\includegraphics[width=.78\linewidth]{radio-eje}
 \caption{Radio interno a lo largo del vaso. La línea es el promedio en la circunferencia y la banda va del mínimo al máximo.}\label{fig:radio}\end{figure}
 
-\subsection{Placa densa}
-
-\begin{figure}[!htb]\centering\includegraphics[width=.72\linewidth]{presion-radio}
-\caption{Radio interno según la presión del balón, para las dos placas.}\label{fig:presion}\end{figure}
-
-Con la placa del caso base, 0,05\MPa\ bastan para que el radio interno alcance el del stent. Con la placa densa se necesitan unos 0,26\MPa\ (figura~\ref{fig:presion}). A la presión normal de 0,1\MPa\ el radio llega solo a 1,65\mm: el stent, de 1,75\mm, no cabe. Por eso este caso se resolvió con 0,35\MPa, que abre el vaso hasta 1,82\mm.
-
-Al bajar la presión, la solución dejó de converger cuando faltaba cerca de 14\,\% de la descarga. El esfuerzo en el alambre ya era de unos 1790\MPa, muy por encima de lo que resiste el acero 316L. Los valores del paso 4 de este caso son parciales y no se presentan como resultado. La conclusión práctica es doble: una placa muy calcificada exige más presión para abrir el vaso y, una vez colocado, somete al stent a cargas que un modelo elástico no puede representar.
-
 \subsection{Acero con plasticidad}\label{sec:plastico}
 Con acero elástico, el esfuerzo máximo en el alambre del caso base es de unos 690\MPa. El acero 316L recocido empieza a deformarse de forma permanente cerca de 207\MPa~\cite{comsol}, así que el modelo elástico deja de ser válido para el stent. Se repitió el caso base con un acero elastoplástico bilineal: fluencia de 207\MPa\ y módulo tangente de 692\MPa~\cite{comsol}.
 \begin{table}[!htb]\centering\footnotesize
@@ -276,6 +267,37 @@ Caudal frente al vaso sin stent, ec.~\eqref{eq:poiseuille} & $+25$\,\% & $+23$\,
 \begin{figure}[!htb]\centering\includegraphics[width=.76\linewidth]{radio-plasticidad}
 \caption{Radio interno a lo largo del vaso con acero elástico y elastoplástico.}\label{fig:plastico}\end{figure}
 El alambre se deforma de forma permanente y el stent cede sobre todo en los anillos de los extremos, que no tienen un vecino que los sostenga por ambos lados. Ahí el radio baja unos 0,02\mm; en el centro, apenas 0,006\mm\ (figura~\ref{fig:plastico}). El promedio cambia poco, de modo que las conclusiones sobre la apertura del vaso se mantienen. Las que dependen del esfuerzo en el alambre no se pueden sacar del modelo elástico.
+
+\subsection{Placa densa}
+
+\begin{figure}[!htb]\centering\includegraphics[width=.72\linewidth]{presion-radio}
+\caption{Radio interno según la presión del balón, para las dos placas.}\label{fig:presion}\end{figure}
+
+Con la placa del caso base, 0,05\MPa\ bastan para que el radio interno alcance el del stent. Con la placa densa se necesitan unos 0,26\MPa\ (figura~\ref{fig:presion}). A la presión normal de 0,1\MPa\ el radio llega solo a 1,65\mm: el stent, de 1,75\mm, no cabe. Por eso este caso se resolvió con 0,35\MPa, que abre el vaso hasta 1,82\mm.
+
+Al desinflar el balón con acero elástico, el esfuerzo en el alambre pasaba de 1700\MPa\ y el cálculo dejaba de converger. El caso se resolvió con el acero elastoplástico de la sección~\ref{sec:plastico}.
+
+\textbf{Resultado.} La placa aplasta el stent y el vaso queda casi igual que si no lo tuviera (tabla~\ref{tab:densa} y figura~\ref{fig:densa}).
+
+\begin{table}[!htb]\centering\footnotesize
+\rowcolors{2}{white}{franja}
+\begin{tabular}{lcc}\toprule\rowcolor{carbon}
+\cab{Con el stent puesto} & \cab{Placa del caso base} & \cab{Placa densa}\\\midrule
+Radio interno medio (mm) & 1,722 & 1,624\\
+Radio interno medio sin stent (mm) & 1,635 & 1,607\\
+Caudal frente al vaso sin stent, ec.~\eqref{eq:poiseuille} & $+23$\,\% & $+4$\,\%\\
+Desplazamiento máximo del stent (mm) & 0,076 & 0,215\\
+Esfuerzo máximo en el alambre (MPa) & 230 & 256\\
+Deformación plástica máxima en el alambre & 2,5\,\% & 7,0\,\%\\\bottomrule
+\end{tabular}\caption{Las dos placas con acero elastoplástico, tubo completo.}\label{tab:densa}\end{table}
+
+\begin{figure}[!htb]\centering\includegraphics[width=.8\linewidth]{radio-placa-densa}
+\caption{Radio interno con el stent puesto. La línea es el promedio en la circunferencia y la banda va del mínimo al máximo.}\label{fig:densa}\end{figure}
+
+\textbf{Cómo se logró la convergencia.} Cuando el alambre cede casi no gana resistencia, y se aplasta a saltos. Un cálculo estático no puede seguir un salto: seis intentos se detuvieron antes de terminar la descarga. La descarga se resolvió como un problema dinámico implícito, con la masa multiplicada por $10^4$ para que la inercia frene el salto y con un esquema que disipa las vibraciones. La energía cinética nunca pasó de 0,3\,\% de la energía de deformación y al final es 0,009\,\%, así que el resultado se puede leer como estático. La tolerancia fue de 1\,\% en fuerza.
+
+\textbf{Comprobación.} El caso se resolvió también con un cuarto del tubo y simetría cíclica. El radio medio dio 1,624\mm, frente a 1,624\mm\ del tubo completo. El registro de los intentos está en la carpeta \texttt{iteraciones} del repositorio.
+
 
 \subsection{Modelo 1D en Python}\label{sec:1d}
 Antes del contacto, la zona central del vaso se comporta como un cilindro de dos capas que solo se mueve en dirección radial. Con $R$ el radio inicial, $u(R)$ el desplazamiento y longitud constante, los alargamientos son
@@ -305,7 +327,7 @@ Al duplicar el número de elementos, el error baja unas 4 veces con elementos li
 
 \section{Limitaciones}
 \begin{itemize}
-\item \textbf{Plasticidad solo en el caso base.} La comparación entre acero y Nitinol y el caso de placa densa usan un stent elástico. El modelo elastoplástico es bilineal y no incluye el endurecimiento que deja la fabricación y la expansión del stent.
+\item \textbf{Acero y Nitinol se compararon con stents elásticos.} El modelo elastoplástico es bilineal y no incluye el endurecimiento que deja la fabricación y la expansión del stent.
 \item \textbf{Nitinol elástico.} El modelo no incluye superelasticidad, que es la razón principal por la que se usa este material.
 \item \textbf{Colocación simplificada.} El stent parte de su forma final y sin esfuerzos residuales.
 \item \textbf{Geometría ideal.} Una placa real es irregular y excéntrica, y puede romperse.
@@ -317,7 +339,7 @@ Al duplicar el número de elementos, el error baja unas 4 veces con elementos li
 \item El modelo construido desde cero reproduce el desplazamiento del vaso del Showcase con diferencias de 0,3\,\% con el balón y de 3,0\,\% con el stent. Contar con la geometría permitió el estudio de malla y las extensiones, que no son posibles con la malla importada.
 \item El desplazamiento y el radio interno convergen al refinar. El esfuerzo máximo bajo el alambre depende de la malla y no conviene usarlo como único criterio.
 \item El stent de Nitinol carga menos el tejido que el de acero ($-17$\,\%) y mantiene la mayor parte de la ganancia de caudal ($+19$ frente a $+25$\,\%).
-\item Una placa densa necesita unas cinco veces más presión de balón que la del caso base para que el stent quepa: 0,26 frente a 0,05\MPa.
+\item Una placa densa necesita unas cinco veces más presión de balón que la del caso base para que el stent quepa: 0,26 frente a 0,05\MPa. Aun así, al desinflar el balón la placa aplasta el alambre y la ganancia de caudal queda en 4\,\%.
 \item El alambre supera la fluencia del acero 316L incluso en el caso base. Incluir la plasticidad aumenta 75\,\% el desplazamiento del stent, sobre todo en los extremos, pero reduce el radio medio del vaso solo 0,5\,\%.
 \item El modelo 1D confirma de forma independiente la etapa del balón y, en segundos, permite estimar la presión que necesita cada placa.
 \end{enumerate}
