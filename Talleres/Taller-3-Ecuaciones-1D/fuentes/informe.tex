@@ -1,0 +1,163 @@
+\newcommand{\cabecera}{Taller 3 --- Ecuaciones diferenciales 1D}\newcommand{\numero}{Taller 3}\newcommand{\titulo}{Ecuaciones diferenciales en 1D\\[5pt] con elementos finitos}\newcommand{\titulopdf}{Taller 3: ecuaciones diferenciales en 1D con elementos finitos}\newcommand{\subtitulo}{Reactor de flujo pistón y cable colgante en Python}
+\providecommand{\autores}{David Santiago Pirateque Suárez, Samuel Esteban Bermudez Villarreal}
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{lmodern,microtype,amsmath,amssymb,bm,array,tabularx,booktabs,graphicx,float,enumitem,tikz,pgfplots,caption,subcaption,titlesec,fancyhdr,tocloft}
+\usepackage[table]{xcolor}
+\usepackage[a4paper,left=3cm,right=2.6cm,top=2.7cm,bottom=2.3cm,headheight=16pt,headsep=14pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{arrows.meta}\pgfplotsset{compat=1.17}
+\graphicspath{{../figuras/}{./figuras/}{./}}
+\definecolor{carbon}{HTML}{2B2B2B}\definecolor{franja}{HTML}{F2F2F2}\definecolor{suave}{HTML}{555555}
+% Secciones con línea, como en los demás informes del curso
+\titleformat{\section}{\large\bfseries}{\thesection.}{.6em}{}[\vspace{2pt}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{18pt plus 3pt}{9pt}\titlespacing*{\subsection}{0pt}{13pt plus 2pt}{5pt}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=5pt}
+\setlist{itemsep=2pt,topsep=3pt,parsep=2pt}\setlist[enumerate]{label=\textbf{\arabic*.}}
+\setlength{\parskip}{6pt plus 1pt}\setlength{\parindent}{0pt}
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}\renewcommand{\arraystretch}{1.28}
+\newcommand{\cab}[1]{\textcolor{white}{\bfseries #1}}
+\renewcommand{\cftsecaftersnum}{.}\renewcommand{\cftsubsecaftersnum}{.}\setlength{\cftbeforesecskip}{8pt}\setlength{\cftbeforesubsecskip}{2pt}
+\setlength{\tabcolsep}{5pt}
+% Flotantes: el texto llena la página y no quedan huecos
+\renewcommand{\topfraction}{.92}\renewcommand{\bottomfraction}{.85}\renewcommand{\textfraction}{.06}\renewcommand{\floatpagefraction}{.85}
+\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{5}
+\setlength{\intextsep}{9pt plus 3pt}\setlength{\textfloatsep}{12pt plus 4pt}\setlength{\floatsep}{10pt plus 3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{suave}Aplicaciones de Elementos Finitos}
+\fancyhead[R]{\small\itshape\color{suave}\cabecera}
+\fancyfoot[C]{\small\thepage}
+\newcommand{\MPa}{\,\text{MPa}}\newcommand{\mm}{\,\text{mm}}
+\hypersetup{pdftitle={\titulopdf},pdfauthor={\autores},pdflang={es}}
+
+\providecommand{\estudiantes}{\textbf{Estudiantes:}\\[6pt] David Santiago Pirateque Suárez\\ {\footnotesize\ttfamily dpirateque@unal.edu.co}\\[5pt] Samuel Esteban Bermudez Villarreal\\ {\footnotesize\ttfamily sabermudezv@unal.edu.co}}
+
+\begin{document}
+
+\begin{titlepage}\centering
+\rule{\linewidth}{1pt}\par\vspace{.6cm}
+\includegraphics[width=3.4cm]{escudo}\par\vspace{.55cm}
+{\large\bfseries Universidad Nacional de Colombia\par}\vspace{3pt}
+{\color{suave}Facultad de Ingeniería\\ Departamento de Ingeniería Mecánica y Mecatrónica\par}\vspace{.8cm}
+\rule{\linewidth}{.4pt}\par\vspace{.7cm}
+{\large\color{suave}\numero\par}\vspace{9pt}
+{\LARGE\bfseries \titulo\par}\vspace{11pt}
+{\color{suave}\subtitulo\par}\vspace{.8cm}
+\rule{\linewidth}{.4pt}\par\vspace{.7cm}
+\begin{minipage}[t]{.47\linewidth}\vspace{0pt}\centering\small
+\textbf{Docentes:}\\[6pt] David Felipe Torres Arce\\[5pt] Diego Alexander Garzón Alvarado
+\end{minipage}\hfill\begin{minipage}[t]{1pt}\vspace{0pt}\rule{.8pt}{2.6cm}\end{minipage}\hfill
+\begin{minipage}[t]{.47\linewidth}\vspace{0pt}\centering\small
+\estudiantes
+\end{minipage}\par\vspace{.6cm}
+\vfill
+\rule{\linewidth}{.4pt}\par\vspace{5pt}
+{\small\color{suave}\textbf{Asignatura:} Aplicaciones de Elementos Finitos, 2026-1\par\vspace{9pt}
+\textbf{Fecha:} diciembre de 2026 (versión revisada)\par}\vspace{5pt}
+\rule{\linewidth}{1pt}
+\end{titlepage}
+
+\pagenumbering{arabic}\setcounter{page}{1}
+\section{Método}
+Los dos problemas se resuelven con el método de Galerkin y elementos de Lagrange de orden $p=1$, 2 y 3. En el elemento de referencia, $\xi\in[-1,1]$, las funciones de forma y las de orden 2 son
+\begin{equation}
+\phi_i(\xi)=\prod_{j\neq i}\frac{\xi-\xi_j}{\xi_i-\xi_j},\qquad \phi_1=\tfrac{\xi(\xi-1)}{2},\quad \phi_2=1-\xi^2,\quad \phi_3=\tfrac{\xi(\xi+1)}{2}
+\end{equation}
+Las integrales se calculan con cuadratura de Gauss-Legendre de $p+1$ puntos.
+
+\section{Reactor de flujo pistón}
+\subsection{Planteamiento}
+En un reactor de $L=0{,}5$\,m ocurren dos reacciones reversibles, $A\rightleftharpoons B\rightleftharpoons C$. Cada concentración cumple un balance de difusión, convección y reacción:
+\begin{equation}
+-\frac{d}{dx}\!\left(D(x)\frac{dc_i}{dx}\right)+U(x)\frac{dc_i}{dx}+\sum_j r_{ij}(x)\,c_j=0,\qquad
+\mathbf r=\begin{bmatrix}k_1&-k_{-1}&0\\-k_1&k_{-1}+k_2&-k_{-2}\\0&-k_2&k_{-2}\end{bmatrix}
+\end{equation}
+\begin{table}[!htb]\centering\footnotesize
+\rowcolors{2}{white}{franja}
+\begin{tabular}{lll}\toprule\rowcolor{carbon}
+\cab{Coeficiente} & \cab{Expresión} & \cab{Constantes}\\\midrule
+Difusión & $D_0(1+\alpha_Dx)$ & $D_0=0{,}1$;\; $\alpha_D=0{,}5$\\
+Velocidad & $U_0(1+\alpha_Ux)$ & $U_0=1{,}0$;\; $\alpha_U=0{,}2$\\
+Reacción $A\to B$ & $k_1=k_{10}e^{-\beta_1x}$ & $k_{10}=3{,}0$;\; $\beta_1=1{,}0$\\
+Reacción $B\to A$ & $k_{-1}$ & 0,5\\
+Reacción $B\to C$ & $k_2$ & 1,0\\
+Reacción $C\to B$ & $k_{-2}=k_{-20}e^{-\beta_2x}$ & $k_{-20}=0{,}2$;\; $\beta_2=2{,}0$\\\bottomrule
+\end{tabular}\caption{Coeficientes del reactor.}\label{tab:coef}\end{table}
+
+Entra solo A, con 10\,mol/L. A la entrada se impone una condición de Robin y a la salida la derivada es cero:
+\begin{equation}
+-D\frac{dc_i}{dx}\Big|_{0}+\,[U(0)+0{,}1]\,c_i(0)=U(0)\,c_{i,ent},\qquad \frac{dc_i}{dx}\Big|_{L}=0
+\end{equation}
+\subsection{Formulación}
+Al integrar por partes el término difusivo, la matriz elemental que relaciona el nodo $\ell$ de la especie $i$ con el nodo $m$ de la especie $j$ es
+\begin{equation}
+K_{\ell m}^{ij}=\int_e\left[D\,\phi_\ell'\phi_m'\,\delta_{ij}+U\,\phi_\ell\phi_m'\,\delta_{ij}+r_{ij}\,\phi_\ell\phi_m\right]dx
+\end{equation}
+La condición de Robin suma $U(0)+0{,}1$ en la diagonal del primer nodo y $U(0)\,c_{i,ent}$ en su carga. La de salida no aporta términos. Los grados de libertad se ordenan por nodo, tres por cada uno, y con 10 elementos hay 33, 63 y 93 para $p=1$, 2 y 3.
+\subsection{Resultados}
+\begin{figure}[!htb]\centering\includegraphics[width=.9\linewidth]{reactor}
+\caption{Concentraciones con 10 elementos y error de A en la salida.}\label{fig:reactor}\end{figure}
+\begin{table}[!htb]\centering\footnotesize
+\rowcolors{2}{white}{franja}
+\begin{tabular}{lcccccc}\toprule\rowcolor{carbon}
+\cab{} & \cab{$c_A(0)$} & \cab{$c_B(0)$} & \cab{$c_C(0)$} & \cab{$c_A(L)$} & \cab{$c_B(L)$} & \cab{$c_C(L)$}\\\midrule
+$p=1$ & 7,5665 & 1,3211 & 0,2033 & 3,9115 & 3,7602 & 1,4193\\
+$p=2$ & 7,5759 & 1,3107 & 0,2043 & 3,9123 & 3,7589 & 1,4198\\
+$p=3$ & 7,5759 & 1,3107 & 0,2043 & 3,9123 & 3,7589 & 1,4198\\\bottomrule
+\end{tabular}\caption{Concentraciones en la entrada y la salida, en mol/L.}\label{tab:pfr}\end{table}
+A se consume mientras B y C se forman (figura~\ref{fig:reactor}). La entrada no queda en 10\,mol/L, porque la difusión mezcla los productos hacia atrás y la condición de Robin deja pasar parte del material.
+
+La suma de las tres concentraciones debe ser constante, porque las reacciones solo transforman una especie en otra. De la condición de entrada sale $10/1{,}1=9{,}0909$\,mol/L, y el programa da ese valor en todos los casos.
+\subsection{Convergencia}
+El error de $c_A(L)$ se mide frente a una malla de 40 elementos cúbicos. Las tasas son 2,00 para $p=1$ y 3,95 para $p=2$. La segunda es mayor que el orden 3 esperado para el error global, porque el error se mide en un nodo: allí converge con orden $2p$. Este fenómeno se conoce como superconvergencia nodal.
+
+\section{Cable colgante}
+\subsection{Planteamiento}
+Un cable sale horizontal del punto B y llega al apoyo A, a 60\,m de distancia y 15\,m de altura (figura~\ref{fig:cable}). Se busca la tensión horizontal $T_0$, que es la misma en todo el cable.
+\begin{figure}[!htb]\centering\includegraphics[width=.62\linewidth]{cable}
+\caption{Cable colgante y carga por metro horizontal.}\label{fig:cable}\end{figure}
+\begin{equation}
+T_0\frac{d^2y}{dx^2}=w(x)+\rho_c,\qquad y(0)=0,\quad y'(0)=0,\quad y(l_A)=h_A
+\end{equation}
+Una ecuación de segundo orden pide dos condiciones. La tercera sirve para hallar $T_0$.
+\subsection{Forma débil}
+Al multiplicar por $\phi_\ell$ e integrar por partes, con $y'(0)=0$:
+\begin{equation}\label{eq:debil}
+T_0\int_0^{l_A}\phi_\ell'\,y'\,dx=\phi_\ell(l_A)\,V_A-\int_0^{l_A}\left[w(x)+\rho_c\right]\phi_\ell\,dx,\qquad V_A=T_0\,y'(l_A)
+\end{equation}
+La carga lleva signo negativo porque actúa hacia abajo. El término $V_A$ es la componente vertical de la tensión en A. Como en B el cable es horizontal, el apoyo A sostiene toda la carga: $V_A=\int_0^{l_A}(w+\rho_c)\,dx=47\,189$\,N.
+\subsection{Bisección}
+$T_0$ sale de la matriz como factor, así que $\mathbf y=\mathbf K_0^{-1}\mathbf F/T_0$. El sistema se ensambla una sola vez. El residuo $R(T_0)=y_h(l_A)-h_A$ siempre disminuye al aumentar $T_0$, y por eso tiene una sola raíz. Se buscó entre $10^3$ y $10^6$\,N con tolerancia de $10^{-4}$\,m, y se llegó en 17 iteraciones.
+\subsection{Resultados}
+\begin{table}[!htb]\centering\footnotesize
+\rowcolors{2}{white}{franja}
+\begin{tabular}{lccc}\toprule\rowcolor{carbon}
+\cab{Caso, 60 elementos} & \cab{$T_0$ FEM (N)} & \cab{$T_0$ analítica (N)} & \cab{$y(30\,\text{m})$ (m)}\\\midrule
+Con peso propio, $p=1$, 2 y 3 & 84\,984,2 & 84\,984,18 & 3,252\\
+Sin peso propio, $p=2$ & 78\,984,0 & 78\,984,18 & 3,212\\\bottomrule
+\end{tabular}\caption{Tensión horizontal y altura en la mitad del vano.}\label{tab:t0}\end{table}
+\begin{figure}[!htb]\centering\includegraphics[width=.88\linewidth]{perfil}
+\caption{Perfil del cable y efecto del peso propio en su forma.}\label{fig:perfil}\end{figure}
+La pendiente es cero en B y llega a 0,555 en A. El peso propio añade 6000\,N a la tensión, que es justo $\rho_cl_A^2/(2h_A)$, la de un cable con carga uniforme de 50\,N/m. La forma casi no cambia: la mayor diferencia es de 4,3\,cm, cerca de $x=38$\,m.
+\subsection{Convergencia}
+\begin{figure}[!htb]\centering\includegraphics[width=.8\linewidth]{convergencia}
+\caption{Error del cable en un nodo y en todo el dominio.}\label{fig:conv}\end{figure}
+En esta ecuación la rigidez es constante y los valores en los nodos serían exactos si la carga se integrara sin error. Lo que se mide en $x=30$\,m es solo el error de la cuadratura: con $p=1$ baja con tasa 3,87 y con $p=2$ ya es redondeo. La norma $L_2$ sí recoge lo que pasa entre nodos y recupera el orden $p+1$: 2,00 y 3,00.
+
+\section{Corrección sobre la entrega original}
+La primera versión tenía la carga con signo positivo en la ecuación~\eqref{eq:debil} y omitía $V_A$. Sin ese término, el método impone $y'(l_A)=0$, y la curva sale al revés: inclinada en B y horizontal en A. La tensión daba 103\,771\,N, un 22\,\% más que la correcta. La prueba con carga uniforme no lo detecta si solo se mira $T_0$, porque en ese caso las dos curvas dan la misma tensión.
+
+Las mallas también se ajustaron a las del taller: 10 elementos en el reactor y 60 en el cable.
+
+\section{Conclusiones}
+\begin{enumerate}
+\item El reactor convierte el 61\,\% de A respecto a la alimentación, y las tres especies conservan el balance de masa.
+\item El cable necesita 84\,984\,N de tensión horizontal, igual a la solución analítica. El peso propio aporta 6000\,N.
+\item Los términos de borde no se pueden omitir sin revisar qué condición imponen.
+\item El error en un nodo puede hacer ver el método más preciso de lo que es. Para comparar elementos conviene una norma global.
+\end{enumerate}
+
+\par\vspace{2pt}\noindent\rule{\linewidth}{.4pt}\par\vspace{-3pt}
+{\footnotesize\raggedright\textbf{Código y resultados completos:} \url{https://github.com/DavidPirateque/Elementos-Finitos}, carpeta \texttt{Talleres/Taller-3-Ecuaciones-1D}. Funciones base: guías del curso, prof. David Felipe Torres Arce. Revisión con apoyo de Claude (Anthropic).\par}
+\end{document}
