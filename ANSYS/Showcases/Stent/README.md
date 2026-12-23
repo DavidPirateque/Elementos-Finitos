@@ -137,14 +137,14 @@ Con E = 12 MPa, valor reportado para depósitos calcificados [2], la presión no
 
 | Con el stent puesto, acero elastoplástico | Placa del caso base | Placa densa |
 |---|---|---|
-| Radio interno medio | 1,720 mm | 1,624 mm |
+| Radio interno medio | 1,722 mm | 1,624 mm |
 | Radio interno sin stent | 1,635 mm | 1,607 mm |
-| Caudal frente al vaso sin stent | +22 % | +4 % |
-| Deformación plástica máxima del alambre | 2,2 % | 7,0 % |
+| Caudal frente al vaso sin stent | +23 % | +4 % |
+| Deformación plástica máxima del alambre | 2,5 % | 7,0 % |
 
 ![Radio interno con las dos placas](figuras/radio-placa-densa.png)
 
-Con una placa tan rígida, este stent casi no mantiene abierto el vaso. El resultado es de un [cuarto de tubo](modelo-apdl), que con la placa del caso base reproduce el tubo completo con 0,1 % de diferencia en el radio. Llegar a él tomó siete intentos, que están en el [registro de iteraciones](iteraciones/placa-densa).
+Con una placa tan rígida, este stent casi no mantiene abierto el vaso. El alambre se aplasta a saltos y el cálculo estático no los puede seguir, así que la descarga se resolvió [con inercia](modelo-apdl). Un cuarto de tubo da el mismo radio. Llegar al resultado tomó ocho intentos, que están en el [registro de iteraciones](iteraciones/placa-densa).
 
 ### Acero con plasticidad
 
@@ -164,7 +164,7 @@ El stent cede sobre todo en los extremos. En el centro el vaso queda casi igual 
 
 ## 5. Limitaciones
 
-- **Placa densa en un cuarto de tubo.** Supone que la deformación se repite cada 90 grados.
+- **Placa densa con inercia.** La masa se multiplicó por 10.000 para que el cálculo siga los saltos. La energía cinética es muy pequeña y el resultado se lee como estático.
 - **Nitinol elástico.** No incluye superelasticidad.
 - **Colocación simplificada.** El stent aparece en su diámetro final y sin esfuerzos.
 - **Geometría ideal.** La placa y la arteria son cilindros concéntricos, y el flujo de sangre no se resuelve.
