@@ -2,6 +2,8 @@
 
 Samuel Esteban Bermudez Villarreal y David Santiago Pirateque Suárez
 
+**[Informe en PDF](informe/informe.pdf)** · **[Presentación](presentacion/presentacion.pdf)**
+
 Proyecto del curso Aplicaciones de Elementos Finitos, 2026-1, Universidad Nacional de Colombia, sede Bogotá. Profesores: David Felipe Torres Arce y Diego Alexander Garzón Alvarado.
 
 Una placa calcificada estrecha la arteria. El balón la abre, se coloca el stent y, al bajar la presión, el vaso se cierra sobre el alambre. Este trabajo reproduce el capítulo 25 del *Technology Showcase* de ANSYS con un modelo hecho desde cero (geometría, malla, contacto y cargas) y estudia qué cambia con otro material de stent y con una placa más rígida.
@@ -92,6 +94,8 @@ Se cambió el acero por Nitinol en fase austenítica (E = 75 GPa, ν = 0,33), co
 | Radio interno medio | 1,731 mm | 1,709 mm | −1,3 % |
 | Caudal respecto al vaso sin stent | +25 % | +19 % | |
 
+![Radio interno a lo largo del vaso](figuras/radio-eje.png)
+
 El stent menos rígido carga menos el tejido, a cambio de dejar el vaso un poco más cerrado. El caudal es una estimación con la ley de Poiseuille ($Q \propto r^4$) para una misma caída de presión.
 
 | Acero 316L | Nitinol |
@@ -132,7 +136,8 @@ El modelo 1D supone que el vaso no cambia de longitud. Si se le permite acortars
 
 - [`ansys/`](ansys): scripts de SpaceClaim, Workbench y Mechanical (ANSYS Student 2027 R1). Se corren en orden numérico: `02`, `05` y `07` desde Workbench, que llaman a `01`, `04` y `06`; luego `08`, `09` y `10` desde Mechanical. Antes hay que cambiar la carpeta `DIR` al inicio de cada archivo.
 - [`modelo-1d/`](modelo-1d): modelo en Python y gráficas (`python graficas.py`, con NumPy y Matplotlib).
-- [`resultados/resultados.csv`](resultados/resultados.csv): mínimos, máximos y promedios de cada corrida.
+- [`resultados/`](resultados): mínimos, máximos y promedios de cada corrida, y radio interno a lo largo del vaso.
+- [`informe/`](informe) y [`presentacion/`](presentacion): documentos en PDF y sus fuentes en LaTeX.
 
 ## Referencias
 
@@ -140,3 +145,5 @@ El modelo 1D supone que el vaso no cambia de longitud. Si se le permite acortars
 2. J. Henriques, A. M. Amaro y A. P. Piedade, "Understanding Atherosclerosis Pathophysiology: Can Additive Manufacturing Be Helpful?", *Polymers*, 15(3), 480, 2023. [doi:10.3390/polym15030480](https://doi.org/10.3390/polym15030480)
 3. C. Lally, F. Dolan y P. J. Prendergast, "Cardiovascular stent design and vessel stresses: a finite element analysis", *Journal of Biomechanics*, 38(8), 1574–1581, 2005. [doi:10.1016/j.jbiomech.2004.07.022](https://doi.org/10.1016/j.jbiomech.2004.07.022)
 4. COMSOL, *Biomedical Stent*, Application Library: propiedades del acero inoxidable del stent. [Documentación](https://doc.comsol.com/6.4/doc/com.comsol.help.models.nsm.biomedical_stent/biomedical_stent.html)
+
+<sub>Desarrollado con apoyo de Claude (Anthropic) en los scripts, las simulaciones y la redacción.</sub>
