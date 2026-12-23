@@ -97,3 +97,15 @@ acero_plastico;26398;20612;Expansion radial del lumen - paso 1;mm;0.198987;0.348
 acero_plastico;26398;20612;Expansion radial del lumen - paso 4;mm;-0.00439124;0.137334;0.0993684;completa
 acero_plastico;26398;20612;Alambre: von Mises maximo - paso 4;MPa;;230.357;;completa
 acero_plastico;26398;20612;Alambre: deformacion plastica equivalente maxima - paso 4;mm/mm;;0.024559;;completa
+placa_densa_dinamico;25184;21796;Desplazamiento del vaso - paso 1;mm;0.0925364;0.24753;0.202943;completa
+placa_densa_dinamico;25184;21796;Von Mises vaso - paso 1;MPa;0.0266465;1.65424;0.689926;completa
+placa_densa_dinamico;25184;21796;Von Mises arteria - paso 1;MPa;0.0266465;0.586223;0.169455;completa
+placa_densa_dinamico;25184;21796;Desplazamiento del stent - paso 1;mm;1.12211e-16;1.21914e-14;4.29591e-15;completa
+placa_densa_dinamico;25184;21796;Expansion radial del lumen - paso 1;mm;0.154256;0.230727;0.220592;completa
+placa_densa_dinamico;25184;21796;Desplazamiento del vaso - paso 4;mm;0.00192319;0.0381753;0.0219912;completa
+placa_densa_dinamico;25184;21796;Von Mises vaso - paso 4;MPa;0.000233037;0.302927;0.0624394;completa
+placa_densa_dinamico;25184;21796;Von Mises arteria - paso 4;MPa;0.000233037;0.0985405;0.0134084;completa
+placa_densa_dinamico;25184;21796;Desplazamiento del stent - paso 4;mm;0.125319;0.215094;0.165034;completa
+placa_densa_dinamico;25184;21796;Expansion radial del lumen - paso 4;mm;0.0041766;0.0350866;0.0188038;completa
+placa_densa_dinamico;25184;21796;Alambre: von Mises maximo - paso 4;MPa;;255.526;;completa
+placa_densa_dinamico;25184;21796;Alambre: deformacion plastica equivalente maxima - paso 4;mm/mm;;0.0699728;;completa
