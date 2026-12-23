@@ -1,0 +1,146 @@
+\newcommand{\cabecera}{Parcial 1 --- FRAME y TRUSS}\newcommand{\numero}{Parcial 1}\newcommand{\titulo}{Estructuras con elementos\\[5pt] FRAME y TRUSS}\newcommand{\titulopdf}{Parcial 1: estructuras con elementos FRAME y TRUSS}\newcommand{\subtitulo}{Solución en Python y comparación con ANSYS}
+\newcommand{\autores}{David Santiago Pirateque Suárez}\newcommand{\estudiantes}{\textbf{Estudiante:}\\[6pt] David Santiago Pirateque Suárez\\ {\footnotesize\ttfamily dpirateque@unal.edu.co}}
+\providecommand{\autores}{David Santiago Pirateque Suárez, Samuel Esteban Bermudez Villarreal}
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{lmodern,microtype,amsmath,amssymb,bm,array,tabularx,booktabs,graphicx,float,enumitem,tikz,pgfplots,caption,subcaption,titlesec,fancyhdr,tocloft}
+\usepackage[table]{xcolor}
+\usepackage[a4paper,left=3cm,right=2.6cm,top=2.7cm,bottom=2.3cm,headheight=16pt,headsep=14pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{arrows.meta}\pgfplotsset{compat=1.17}
+\graphicspath{{../figuras/}{./figuras/}{./}}
+\definecolor{carbon}{HTML}{2B2B2B}\definecolor{franja}{HTML}{F2F2F2}\definecolor{suave}{HTML}{555555}
+% Secciones con línea, como en los demás informes del curso
+\titleformat{\section}{\large\bfseries}{\thesection.}{.6em}{}[\vspace{2pt}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{18pt plus 3pt}{9pt}\titlespacing*{\subsection}{0pt}{13pt plus 2pt}{5pt}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=5pt}
+\setlist{itemsep=2pt,topsep=3pt,parsep=2pt}\setlist[enumerate]{label=\textbf{\arabic*.}}
+\setlength{\parskip}{6pt plus 1pt}\setlength{\parindent}{0pt}
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}\renewcommand{\arraystretch}{1.28}
+\newcommand{\cab}[1]{\textcolor{white}{\bfseries #1}}
+\renewcommand{\cftsecaftersnum}{.}\renewcommand{\cftsubsecaftersnum}{.}\setlength{\cftbeforesecskip}{8pt}\setlength{\cftbeforesubsecskip}{2pt}
+\setlength{\tabcolsep}{5pt}
+% Flotantes: el texto llena la página y no quedan huecos
+\renewcommand{\topfraction}{.92}\renewcommand{\bottomfraction}{.85}\renewcommand{\textfraction}{.06}\renewcommand{\floatpagefraction}{.85}
+\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{5}
+\setlength{\intextsep}{9pt plus 3pt}\setlength{\textfloatsep}{12pt plus 4pt}\setlength{\floatsep}{10pt plus 3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{suave}Aplicaciones de Elementos Finitos}
+\fancyhead[R]{\small\itshape\color{suave}\cabecera}
+\fancyfoot[C]{\small\thepage}
+\newcommand{\MPa}{\,\text{MPa}}\newcommand{\mm}{\,\text{mm}}
+\hypersetup{pdftitle={\titulopdf},pdfauthor={\autores},pdflang={es}}
+
+\providecommand{\estudiantes}{\textbf{Estudiantes:}\\[6pt] David Santiago Pirateque Suárez\\ {\footnotesize\ttfamily dpirateque@unal.edu.co}\\[5pt] Samuel Esteban Bermudez Villarreal\\ {\footnotesize\ttfamily sabermudezv@unal.edu.co}}
+
+\begin{document}
+
+\begin{titlepage}\centering
+\rule{\linewidth}{1pt}\par\vspace{.6cm}
+\includegraphics[width=3.4cm]{escudo}\par\vspace{.55cm}
+{\large\bfseries Universidad Nacional de Colombia\par}\vspace{3pt}
+{\color{suave}Facultad de Ingeniería\\ Departamento de Ingeniería Mecánica y Mecatrónica\par}\vspace{.8cm}
+\rule{\linewidth}{.4pt}\par\vspace{.7cm}
+{\large\color{suave}\numero\par}\vspace{9pt}
+{\LARGE\bfseries \titulo\par}\vspace{11pt}
+{\color{suave}\subtitulo\par}\vspace{.8cm}
+\rule{\linewidth}{.4pt}\par\vspace{.7cm}
+\begin{minipage}[t]{.47\linewidth}\vspace{0pt}\centering\small
+\textbf{Docentes:}\\[6pt] David Felipe Torres Arce\\[5pt] Diego Alexander Garzón Alvarado
+\end{minipage}\hfill\begin{minipage}[t]{1pt}\vspace{0pt}\rule{.8pt}{2.6cm}\end{minipage}\hfill
+\begin{minipage}[t]{.47\linewidth}\vspace{0pt}\centering\small
+\estudiantes
+\end{minipage}\par\vspace{.6cm}
+\vfill
+\rule{\linewidth}{.4pt}\par\vspace{5pt}
+{\small\color{suave}\textbf{Asignatura:} Aplicaciones de Elementos Finitos, 2026-1\par\vspace{9pt}
+\textbf{Fecha:} diciembre de 2026 (versión revisada)\par}\vspace{5pt}
+\rule{\linewidth}{1pt}
+\end{titlepage}
+
+\pagenumbering{arabic}\setcounter{page}{1}
+\section{Enunciado}
+\emph{El texto original no se conserva. Los datos salen de la solución entregada, y lo que se pide se reconstruyó a partir de ella y de la estructura del parcial.}
+
+Para cada estructura de la figura~\ref{fig:enun}, con $E=200$\,GPa, encuentre:
+\begin{enumerate}
+\item el número de elementos, nodos y grados de libertad;
+\item las matrices de rigidez elementales y la traza de la matriz global;
+\item los desplazamientos del nodo libre y las reacciones en los apoyos;
+\item la solución en ANSYS y el error del desplazamiento.
+\end{enumerate}
+\begin{figure}[!htb]\centering
+\begin{subfigure}{.49\linewidth}\centering\includegraphics[height=4.9cm]{punto1}\caption{Punto 1}\end{subfigure}\hfill
+\begin{subfigure}{.49\linewidth}\centering\includegraphics[height=4.9cm]{punto2}\caption{Punto 2}\end{subfigure}
+\caption{Estructuras del parcial. Azul: FRAME. Rojo: TRUSS.}\label{fig:enun}\end{figure}
+
+\textbf{Punto 1.} Marco de sección circular de 25\mm, empotrado en A y en C. Actúan 250\,kN/m hacia abajo sobre B--C y un momento de 30\,kN$\cdot$m antihorario en B.
+
+\textbf{Punto 2.} Viga de sección cuadrada de 25\mm, empotrada en A. Dos barras circulares de 10\mm\ unen los nodos 2 y 3 con el patín B, que solo se mueve en vertical. Actúan 100\,kN/m hacia abajo sobre el tramo 2--3.
+
+\section{Método}
+Cada nodo tiene tres grados de libertad: $u$, $v$ y el giro $\theta$. El elemento FRAME combina rigidez axial y de flexión, y el TRUSS solo axial. Cada matriz se pasa a coordenadas globales con la matriz de rotación, $\mathbf K_e=\mathbf T^T\bar{\mathbf k}_e\mathbf T$. La carga distribuida se reemplaza por sus fuerzas y momentos de empotramiento, que también se rotan: $\mathbf f_e=\mathbf T^T\bar{\mathbf f}_e$. Así sirve para elementos con cualquier inclinación.
+
+Los apoyos se imponen por penalización, con $\kappa=10^{15}$. Las reacciones salen de $\mathbf R=\mathbf K_G\mathbf U-\mathbf F$. Las matrices elementales completas están en el cuaderno.
+
+\section{Punto 1: marco}
+El modelo tiene 2 elementos, 3 nodos y 9 grados de libertad, 6 de ellos restringidos. La traza de $\mathbf K_G$ es $7{,}977\times10^{7}$.
+\begin{table}[!htb]\centering\footnotesize
+\setlength{\tabcolsep}{4pt}\rowcolors{2}{white}{franja}
+\begin{tabular}{lcccccc}\toprule\rowcolor{carbon}
+\cab{Nodo} & \cab{$u$ (m)} & \cab{$v$ (m)} & \cab{$\theta$ (rad)} & \cab{$R_x$ (kN)} & \cab{$R_y$ (kN)} & \cab{$M$ (kN$\cdot$m)}\\\midrule
+A & 0 & 0 & 0 & $-378{,}94$ & 429,96 & $-58{,}28$\\
+B & $-0{,}01544$ & $-0{,}06017$ & $-48{,}67$ & & & \\
+C & 0 & 0 & 0 & 378,94 & 570,04 & $-426{,}75$\\\bottomrule
+\end{tabular}\caption{Resultados del punto 1.}\label{tab:p1}\end{table}
+
+Las reacciones verticales suman 1000\,kN, igual a la carga, $250\times4$. Las horizontales se anulan. Los dos elementos trabajan a tracción: 572,5\,kN en A--B y 378,9\,kN en B--C.
+
+\section{Punto 2: viga con dos barras}
+El modelo tiene 4 elementos, 4 nodos y 12 grados de libertad, 5 de ellos restringidos. El giro de B se fija porque a ese nodo solo llegan barras. La traza de $\mathbf K_G$ es $2{,}135\times10^{8}$.
+\begin{table}[!htb]\centering\footnotesize
+\setlength{\tabcolsep}{4pt}\rowcolors{2}{white}{franja}
+\begin{tabular}{lcccccc}\toprule\rowcolor{carbon}
+\cab{Nodo} & \cab{$u$ (m)} & \cab{$v$ (m)} & \cab{$\theta$ (rad)} & \cab{$R_x$ (kN)} & \cab{$R_y$ (kN)} & \cab{$M$ (kN$\cdot$m)}\\\midrule
+A & 0 & 0 & 0 & $-175{,}68$ & 250,00 & 410,47\\
+2 & 0,00351 & $-97{,}0247$ & $-37{,}62$ & & & \\
+3 & 0,01054 & $-97{,}4237$ & 23,57 & & & \\
+B & 0 & $-97{,}1105$ & 0 & 175,68 & 0 & \\\bottomrule
+\end{tabular}\caption{Resultados del punto 2.}\label{tab:p2}\end{table}
+
+B puede moverse en vertical, así que las barras no sostienen la viga. Toda la carga vertical, 250\,kN, llega a A, que trabaja como el empotramiento de un voladizo. El momento se comprueba por equilibrio: $250\cdot3{,}75-175{,}68\cdot3=410{,}5$\,kN$\cdot$m.
+
+La barra B--2 trabaja a tracción, con 274,4\,kN, y la B--3 a compresión, con 409,8\,kN. Deben tener signos contrarios para que sus componentes verticales se anulen en B.
+
+\section{Comparación con ANSYS}
+\begin{figure}[!htb]\centering
+\begin{subfigure}{.49\linewidth}\includegraphics[width=\linewidth]{ansys-punto1}\caption{Punto 1}\end{subfigure}\hfill
+\begin{subfigure}{.49\linewidth}\includegraphics[width=\linewidth]{ansys-punto2}\caption{Punto 2}\end{subfigure}
+\caption{Deformación total en ANSYS, en metros.}\label{fig:ansys}\end{figure}
+\begin{table}[!htb]\centering\footnotesize
+\rowcolors{2}{white}{franja}
+\begin{tabular}{lccc}\toprule\rowcolor{carbon}
+\cab{Desplazamiento máximo en los nodos} & \cab{Python (m)} & \cab{ANSYS (m)} & \cab{Error}\\\midrule
+Punto 1, nodo B & 0,062115 & 0,062164 & 0,08\,\%\\
+Punto 2, nodo 3 & 97,424 & 97,046 & 0,39\,\%\\\bottomrule
+\end{tabular}\caption{Python frente a ANSYS.}\label{tab:comp}\end{table}
+ANSYS recibió las mismas fuerzas y momentos equivalentes en los nodos. La comparación verifica el ensamble, no lo que pasa dentro de cada tramo.
+
+\section{Alcance y corrección}
+Son estructuras de ejercicio, con secciones muy pequeñas para la carga. Los giros de decenas de radianes y el descenso de 97\,m están fuera de la teoría lineal. Los resultados sirven para comprobar el método, no como diseño.
+
+El apoyo A del punto 2 se toma empotrado, como en el cálculo y en el modelo de ANSYS que se entregaron, aunque algunos comentarios del código lo llamaban rótula. B es un patín, no un apoyo fijo.
+
+En la entrega original de ese punto se había fijado también el desplazamiento horizontal del nodo 2, que es libre. Por eso la reacción horizontal en A daba cero y no se equilibraba con la de B. El descenso del nodo 3 casi no cambia: pasa de 97,420 a 97,424\,m.
+
+\section{Conclusiones}
+\begin{enumerate}
+\item Los desplazamientos difieren de ANSYS en 0,08 y 0,39\,\%, y las reacciones equilibran las cargas en los dos puntos.
+\item El tipo de apoyo decide cómo trabaja la estructura: con B libre en vertical, las barras no descargan la viga.
+\item Revisar el equilibrio en $x$, y no solo en $y$, habría mostrado la restricción que sobraba.
+\end{enumerate}
+
+\par\vspace{2pt}\noindent\rule{\linewidth}{.4pt}\par\vspace{-3pt}
+{\footnotesize\raggedright\textbf{Código y resultados completos:} \url{https://github.com/DavidPirateque/Elementos-Finitos}, carpeta \texttt{Parcial-1}. Funciones base: guías del curso, prof. David Felipe Torres Arce. Revisión con apoyo de Claude (Anthropic).\par}
+\end{document}
