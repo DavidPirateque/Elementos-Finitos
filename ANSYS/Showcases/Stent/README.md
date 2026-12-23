@@ -6,7 +6,7 @@
 
 Samuel Esteban Bermudez Villarreal y David Santiago Pirateque Suárez
 
-**[Informe (PDF)](documentos/Informe.pdf)** · **[Presentación (PDF)](documentos/Presentacion.pdf)**
+**[Informe (PDF)](documentos/Informe.pdf)** · **[Fundamento teórico (PDF)](documentos/Teoria.pdf)** · **[Presentación (PDF)](documentos/Presentacion.pdf)**
 
 ![Desplazamiento del vaso con el stent puesto](figuras/desplazamiento-stent.jpg)
 
@@ -65,7 +65,7 @@ Samuel Esteban Bermudez Villarreal y David Santiago Pirateque Suárez
 - **Naturales:** la presión actúa sobre la pared interna y sigue su deformación. La superficie externa está libre.
 - **Contacto:** sin fricción, entre el eje del alambre y la pared interna de la placa.
 
-La formulación completa está en el [informe](documentos/Informe.pdf).
+Las ecuaciones, con su deducción y sus comprobaciones, están en el [fundamento teórico](documentos/Teoria.pdf).
 
 ## 3. Verificación
 
@@ -162,7 +162,7 @@ El stent cede sobre todo en los extremos. En el centro el vaso queda casi igual 
 
 | Carpeta | Contenido |
 |---|---|
-| [`documentos`](documentos) | Informe y presentación en PDF. Las fuentes en LaTeX están en `fuentes`. |
+| [`documentos`](documentos) | Informe, fundamento teórico y presentación en PDF. Las fuentes en LaTeX están en `fuentes`. |
 | [`modelo-ansys`](modelo-ansys) | Scripts de SpaceClaim, Workbench y Mechanical, con instrucciones para correrlos |
 | [`modelo-python`](modelo-python) | Modelo 1D y gráficas |
 | [`resultados`](resultados) | Tablas de cada corrida |
