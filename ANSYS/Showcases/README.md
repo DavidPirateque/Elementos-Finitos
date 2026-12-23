@@ -8,7 +8,7 @@ El *Technology Showcase* es una colección de problemas de ingeniería resueltos
 
 | Capítulo | Caso | Qué se estudia | Autores |
 |---|---|---|---|
-| 25 | [Stent](Stent) | Cómo un stent mantiene abierta una arteria con placa | Samuel Esteban Bermudez Villarreal y David Santiago Pirateque Suárez |
+| 25 | [Effect of Stent Placement in Increasing Blood Flow](Stent) | Cómo un stent mantiene abierta una arteria con placa | Samuel Esteban Bermudez Villarreal y David Santiago Pirateque Suárez |
 
 ## Organización de cada caso
 
