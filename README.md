@@ -10,6 +10,6 @@ Proyectos y casos de estudio de elementos finitos, resueltos con software comerc
 
 | Caso | Tipo de análisis | Documentos |
 |---|---|---|
-| [Colocación de un stent en una arteria con placa](ANSYS/Showcases/Stent) | Estático no lineal con contacto e hiperelasticidad | [Informe](ANSYS/Showcases/Stent/documentos/Informe.pdf) · [Presentación](ANSYS/Showcases/Stent/documentos/Presentacion.pdf) |
+| [Effect of Stent Placement in Increasing Blood Flow](ANSYS/Showcases/Stent) | Estático no lineal con contacto e hiperelasticidad | [Informe](ANSYS/Showcases/Stent/documentos/Informe.pdf) · [Presentación](ANSYS/Showcases/Stent/documentos/Presentacion.pdf) |
 
 [![Stent en una arteria con placa](ANSYS/Showcases/Stent/figuras/desplazamiento-stent.jpg)](ANSYS/Showcases/Stent)
