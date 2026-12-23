@@ -34,7 +34,9 @@ La placa y la arteria miden 21 mm y comparten los nodos de su interfaz. El anál
 
 El equilibrio sin fuerzas de cuerpo, $\nabla\cdot\boldsymbol\sigma = \mathbf 0$, se resuelve en su forma débil sobre la configuración deformada:
 
-$$\int_{v} \boldsymbol\sigma : \delta\boldsymbol\varepsilon \; dv \;=\; -\int_{a_i} p\,\mathbf n\cdot\delta\mathbf u \; da \;+\; \delta W_{\text{contacto}}$$
+```math
+\int_{v} \boldsymbol\sigma : \delta\boldsymbol\varepsilon \, dv = -\int_{a_i} p \, \mathbf n\cdot\delta\mathbf u \, da + \delta W_{\text{contacto}}
+```
 
 - **Condiciones esenciales:** el desplazamiento y el giro promedio son nulos en los extremos de la arteria y del stent. La restricción es distribuida (MPC), de modo que los extremos pueden abrirse en dirección radial.
 - **Condiciones naturales:** la presión $p$ actúa sobre la pared interna y sigue su deformación. La superficie externa está libre.
@@ -47,8 +49,12 @@ $$\int_{v} \boldsymbol\sigma : \delta\boldsymbol\varepsilon \; dv \;=\; -\int_{a
 | Desplazamiento máximo con el balón | 0,356 mm | 0,355 mm | 0,3 % |
 | Desplazamiento máximo con el stent | 0,147 mm | 0,151 mm | −3,0 % |
 | Esfuerzo de von Mises máximo con el stent | 0,224 MPa | 0,263 MPa | −15 % |
+| Desplazamiento máximo del stent | 0,041 mm | 0,024 mm | +73 % |
 
-El esfuerzo máximo es la única cifra que no coincide. Al resolver el archivo de entrada original del Showcase obtuvimos 0,214 MPa, prácticamente lo mismo que da este modelo con una malla de densidad parecida (0,215 MPa). La diferencia está entonces en el valor publicado y no en el modelo nuevo.
+El desplazamiento del vaso, que es la variable principal, queda dentro del 5 %. Hay dos cifras que no coinciden:
+
+- **Esfuerzo máximo.** Al resolver el archivo de entrada original del Showcase obtuvimos 0,214 MPa, prácticamente lo mismo que da este modelo con una malla de densidad parecida (0,215 MPa). La diferencia no viene entonces de haber rehecho el modelo.
+- **Desplazamiento del stent.** El máximo aparece en las coronas de los dos extremos; el promedio en todo el stent es 0,026 mm. No identificamos la causa de esta diferencia.
 
 ![Esfuerzo de von Mises en el vaso](figuras/von-mises-acero.jpg)
 
