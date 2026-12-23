@@ -1,4 +1,6 @@
-# Colocación de un stent en una arteria con placa
+# Effect of Stent Placement in Increasing Blood Flow
+
+*Simulación no lineal de la colocación de un stent en una arteria con placa*
 
 [Elementos Finitos](../../..) / [ANSYS](../..) / [Showcases](..) / **Stent**
 
