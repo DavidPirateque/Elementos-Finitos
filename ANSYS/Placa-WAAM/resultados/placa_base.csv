@@ -1,0 +1,13 @@
+caso;modelo;w_min_mm;w_max_mm;von_mises_superior_MPa;von_mises_inferior_MPa
+peso y pieza;ansys;-0.01646;0.00143;1.94;1.94
+peso y pieza;nicolas;-0.01647;0.00143;1.94;1.94
+calor 370 s;ansys;-0.02464;0.02762;203.66;183.50
+calor 370 s;nicolas;-0.02466;0.02763;203.67;183.52
+calor 370 s y pieza;ansys;-0.04666;0.02273;204.23;183.00
+calor 370 s y pieza;nicolas;-0.04669;0.02274;204.24;183.02
+calor 620 s;ansys;-0.02456;0.02763;201.38;180.47
+calor 620 s;nicolas;-0.02458;0.02763;201.39;180.48
+calor 1250 s;ansys;-0.02395;0.02604;193.32;173.54
+calor 1250 s;nicolas;-0.02397;0.02605;193.33;173.55
+peso y pieza, borde apoyado;ansys;-0.00479;0.00145;1.05;1.05
+peso y pieza, borde apoyado;nicolas;-0.00479;0.00145;1.05;1.05
