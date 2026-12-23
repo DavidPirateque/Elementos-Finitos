@@ -1,0 +1,149 @@
+\newcommand{\cabecera}{Taller 2 --- Pórtico y barras}\newcommand{\numero}{Taller 2}\newcommand{\titulo}{Pórtico plano con\\[5pt] elementos FRAME y TRUSS}\newcommand{\titulopdf}{Taller 2: pórtico plano con elementos FRAME y TRUSS}\newcommand{\subtitulo}{Método matricial de la rigidez en Python y ANSYS}
+\providecommand{\autores}{David Santiago Pirateque Suárez, Samuel Esteban Bermudez Villarreal}
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{lmodern,microtype,amsmath,amssymb,bm,array,tabularx,booktabs,graphicx,float,enumitem,tikz,pgfplots,caption,subcaption,titlesec,fancyhdr,tocloft}
+\usepackage[table]{xcolor}
+\usepackage[a4paper,left=3cm,right=2.6cm,top=2.7cm,bottom=2.3cm,headheight=16pt,headsep=14pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{arrows.meta}\pgfplotsset{compat=1.17}
+\graphicspath{{../figuras/}{./figuras/}{./}}
+\definecolor{carbon}{HTML}{2B2B2B}\definecolor{franja}{HTML}{F2F2F2}\definecolor{suave}{HTML}{555555}
+% Secciones con línea, como en los demás informes del curso
+\titleformat{\section}{\large\bfseries}{\thesection.}{.6em}{}[\vspace{2pt}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{18pt plus 3pt}{9pt}\titlespacing*{\subsection}{0pt}{13pt plus 2pt}{5pt}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=5pt}
+\setlist{itemsep=2pt,topsep=3pt,parsep=2pt}\setlist[enumerate]{label=\textbf{\arabic*.}}
+\setlength{\parskip}{6pt plus 1pt}\setlength{\parindent}{0pt}
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}\renewcommand{\arraystretch}{1.28}
+\newcommand{\cab}[1]{\textcolor{white}{\bfseries #1}}
+\renewcommand{\cftsecaftersnum}{.}\renewcommand{\cftsubsecaftersnum}{.}\setlength{\cftbeforesecskip}{8pt}\setlength{\cftbeforesubsecskip}{2pt}
+\setlength{\tabcolsep}{5pt}
+% Flotantes: el texto llena la página y no quedan huecos
+\renewcommand{\topfraction}{.92}\renewcommand{\bottomfraction}{.85}\renewcommand{\textfraction}{.06}\renewcommand{\floatpagefraction}{.85}
+\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{5}
+\setlength{\intextsep}{9pt plus 3pt}\setlength{\textfloatsep}{12pt plus 4pt}\setlength{\floatsep}{10pt plus 3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{suave}Aplicaciones de Elementos Finitos}
+\fancyhead[R]{\small\itshape\color{suave}\cabecera}
+\fancyfoot[C]{\small\thepage}
+\newcommand{\MPa}{\,\text{MPa}}\newcommand{\mm}{\,\text{mm}}
+\hypersetup{pdftitle={\titulopdf},pdfauthor={\autores},pdflang={es}}
+
+\providecommand{\estudiantes}{\textbf{Estudiantes:}\\[6pt] David Santiago Pirateque Suárez\\ {\footnotesize\ttfamily dpirateque@unal.edu.co}\\[5pt] Samuel Esteban Bermudez Villarreal\\ {\footnotesize\ttfamily sabermudezv@unal.edu.co}}
+
+\begin{document}
+
+\begin{titlepage}\centering
+\rule{\linewidth}{1pt}\par\vspace{.6cm}
+\includegraphics[width=3.4cm]{escudo}\par\vspace{.55cm}
+{\large\bfseries Universidad Nacional de Colombia\par}\vspace{3pt}
+{\color{suave}Facultad de Ingeniería\\ Departamento de Ingeniería Mecánica y Mecatrónica\par}\vspace{.8cm}
+\rule{\linewidth}{.4pt}\par\vspace{.7cm}
+{\large\color{suave}\numero\par}\vspace{9pt}
+{\LARGE\bfseries \titulo\par}\vspace{11pt}
+{\color{suave}\subtitulo\par}\vspace{.8cm}
+\rule{\linewidth}{.4pt}\par\vspace{.7cm}
+\begin{minipage}[t]{.47\linewidth}\vspace{0pt}\centering\small
+\textbf{Docentes:}\\[6pt] David Felipe Torres Arce\\[5pt] Diego Alexander Garzón Alvarado
+\end{minipage}\hfill\begin{minipage}[t]{1pt}\vspace{0pt}\rule{.8pt}{2.6cm}\end{minipage}\hfill
+\begin{minipage}[t]{.47\linewidth}\vspace{0pt}\centering\small
+\estudiantes
+\end{minipage}\par\vspace{.6cm}
+\vfill
+\rule{\linewidth}{.4pt}\par\vspace{5pt}
+{\small\color{suave}\textbf{Asignatura:} Aplicaciones de Elementos Finitos, 2026-1\par\vspace{9pt}
+\textbf{Fecha:} diciembre de 2026 (versión revisada)\par}\vspace{5pt}
+\rule{\linewidth}{1pt}
+\end{titlepage}
+
+\pagenumbering{arabic}\setcounter{page}{1}
+\section{Planteamiento del problema}
+La estructura combina una viga quebrada A--B--C--D, que resiste flexión y carga axial, con dos barras verticales que solo resisten carga axial (figura~\ref{fig:modelo}). Una carga de 10\,kN/m actúa sobre los tramos A--B y B--C.
+\begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{modelo}
+\caption{Nodos, elementos, carga y apoyos.}\label{fig:modelo}\end{figure}
+
+El apoyo C está fijo pero deja girar la viga. D es un patín: solo impide el movimiento en $x$. Las bases de las barras, nodos 5 y 6, están fijas.
+\begin{table}[!htb]\centering\footnotesize
+\rowcolors{2}{white}{franja}
+\begin{tabular}{lcc}\toprule\rowcolor{carbon}
+\cab{Propiedad} & \cab{Viga (FRAME)} & \cab{Barras (TRUSS)}\\\midrule
+Sección & cuadrada, 20\mm & circular, 10\mm\\
+Módulo de Young, $E$ & 200\,GPa & 200\,GPa\\
+Área, $A$ & $4{,}000\times10^{-4}$\,m$^2$ & $7{,}854\times10^{-5}$\,m$^2$\\
+Inercia, $I$ & $1{,}333\times10^{-8}$\,m$^4$ & no aplica\\\bottomrule
+\end{tabular}\caption{Propiedades por tipo de elemento.}\label{tab:prop}\end{table}
+
+\section{Solución en Python}
+\subsection{Rigidez elemental}
+Cada nodo tiene tres grados de libertad: $u_x$, $u_y$ y el giro $\theta_z$. En los ejes locales, el elemento FRAME combina rigidez axial y de flexión:
+\begin{equation}\renewcommand{\arraystretch}{1.5}
+\bar{\mathbf k}_e=\begin{bmatrix}
+\frac{EA}{L}&0&0&-\frac{EA}{L}&0&0\\
+0&\frac{12EI}{L^3}&\frac{6EI}{L^2}&0&-\frac{12EI}{L^3}&\frac{6EI}{L^2}\\
+0&\frac{6EI}{L^2}&\frac{4EI}{L}&0&-\frac{6EI}{L^2}&\frac{2EI}{L}\\
+-\frac{EA}{L}&0&0&\frac{EA}{L}&0&0\\
+0&-\frac{12EI}{L^3}&-\frac{6EI}{L^2}&0&\frac{12EI}{L^3}&-\frac{6EI}{L^2}\\
+0&\frac{6EI}{L^2}&\frac{2EI}{L}&0&-\frac{6EI}{L^2}&\frac{4EI}{L}\end{bmatrix}
+\end{equation}
+En las barras TRUSS solo quedan los términos axiales. Con la matriz de rotación $\mathbf T$ se pasa a coordenadas globales: $\mathbf K_e=\mathbf T^{-1}\bar{\mathbf k}_e\mathbf T$.
+\subsection{Carga distribuida}
+La carga $w=-10$\,kN/m se reemplaza por las fuerzas y momentos equivalentes en los extremos de cada tramo:
+\begin{equation}
+\mathbf f_w=\Big[\,0,\;\tfrac{wL}{2},\;\tfrac{wL^2}{12},\;0,\;\tfrac{wL}{2},\;-\tfrac{wL^2}{12}\,\Big]^T
+\end{equation}
+Para A--B, de 3\,m, son 15\,000\,N y 7500\,N$\cdot$m. Para B--C, de 1,5\,m, son 7500\,N y 1875\,N$\cdot$m.
+\subsection{Solución por penalización}
+La matriz global es de $18\times18$. Los apoyos se imponen con $\kappa=10^{12}$. También se fija el giro de los nodos 5 y 6, porque una barra TRUSS no aporta rigidez al giro y la matriz quedaría singular. Se resuelve $(\mathbf K_G+\mathbf M_{pen})\mathbf U=\mathbf F_G$ y las reacciones son $\mathbf R=\mathbf K_G\mathbf U-\mathbf F_G$.
+
+\section{Resultados}
+\begin{table}[!htb]\centering\footnotesize
+\rowcolors{2}{white}{franja}
+\begin{tabular}{cccccc}\toprule\rowcolor{carbon}
+\cab{Nodo} & \cab{$u_x$ (mm)} & \cab{$u_y$ (mm)} & \cab{$\theta_z$ (rad)} & \cab{$R_x$ (N)} & \cab{$R_y$ (N)}\\\midrule
+1 (A) & 0,0000 & $-1{,}1622$ & $-2{,}6279$ & & \\
+2 (B) & 0,0000 & $-2{,}9800$ & $1{,}0353$ & & \\
+3 (C) & 0 & 0 & $-0{,}2049$ & 109,28 & 1623,08\\
+4 (D) & 0 & $-0{,}0091$ & $0{,}1025$ & $-109{,}28$ & \\
+5 & 0 & 0 & & 0,00 & 12\,170,82\\
+6 & 0 & 0 & & 0,00 & 31\,206,10\\\bottomrule
+\end{tabular}\caption{Desplazamientos y reacciones.}\label{tab:u}\end{table}
+Las reacciones verticales suman $1623{,}08+12\,170{,}82+31\,206{,}10=45\,000$\,N, igual a la carga aplicada, $10\,000\times4{,}5$. Las horizontales de C y D se anulan entre sí.
+
+\section{Comparación con ANSYS}
+En ANSYS se usó un elemento por tramo y se aplicaron en A, B y C las mismas fuerzas y momentos equivalentes.
+\begin{figure}[!htb]\centering\includegraphics[width=.72\linewidth]{ansys-deformacion}
+\caption{Deformación total en ANSYS, en metros.}\label{fig:ansys}\end{figure}
+\begin{table}[!htb]\centering\footnotesize
+\rowcolors{2}{white}{franja}
+\begin{tabular}{lccc}\toprule\rowcolor{carbon}
+\cab{Resultado} & \cab{Python} & \cab{ANSYS} & \cab{Error}\\\midrule
+Descenso del nodo 2 (mm) & 2,980 & 2,980 & 0,00\,\%\\
+$R_y$ en el nodo 6 (N) & 31\,206,1 & 31\,205 & $<0{,}01$\,\%\\
+$R_y$ en el nodo 5 (N) & 12\,170,8 & 12\,171 & $<0{,}01$\,\%\\
+$R_y$ en C (N) & 1623,1 & 1623,8 & 0,04\,\%\\\bottomrule
+\end{tabular}\caption{Python frente a ANSYS.}\label{tab:comp}\end{table}
+
+\section{Deflexión dentro del vano}
+Los 2,98\mm\ son el descenso del nodo B, no la deflexión máxima de la viga. Con un elemento por tramo solo se conocen los desplazamientos de los nodos. Al dividir cada tramo aparece lo que pasa en el vano (figura~\ref{fig:vano}).
+\begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{vano}
+\caption{Descenso de la viga con 32 elementos por tramo y momento flector.}\label{fig:vano}\end{figure}
+
+El descenso llega a 2,19\,m cerca de $x=1{,}3$\,m, y el momento máximo es de 8488\,N$\cdot$m en B. Para una sección de 20\mm\ eso equivale a un esfuerzo de flexión de 6,4\,GPa. Las reacciones no cambian al refinar.
+
+Estos valores quedan fuera de la teoría de pequeñas deformaciones y de la resistencia de cualquier acero. La coincidencia con ANSYS valida el ensamble y las reacciones, pero no significa que la viga sea viable: con esa sección fallaría.
+
+\section{Cambios sobre la entrega original}
+El código usaba en el tramo C--D el área de las barras y no la de la viga, distinta de la que indicaba el informe. Al corregirla, el desplazamiento vertical de D pasa de $-0{,}0464$ a $-0{,}0091$\mm\ y las reacciones cambian menos de 0,01\,N. También es nueva la sección sobre la deflexión dentro del vano.
+
+\section{Conclusiones}
+\begin{enumerate}
+\item Las reacciones equilibran los 45\,000\,N aplicados y difieren menos de 0,05\,\% de las de ANSYS.
+\item Combinar FRAME y TRUSS exige fijar el giro de los nodos que solo conectan barras.
+\item El desplazamiento de los nodos no describe la viga entre ellos. Con cargas distribuidas hay que dividir los tramos o recuperar la deflexión dentro del elemento.
+\end{enumerate}
+
+\par\vspace{2pt}\noindent\rule{\linewidth}{.4pt}\par\vspace{-3pt}
+{\footnotesize\raggedright\textbf{Código y resultados completos:} \url{https://github.com/DavidPirateque/Elementos-Finitos}, carpeta \texttt{Talleres/Taller-2-Portico}. Funciones base: guías del curso, prof. David Felipe Torres Arce. Revisión con apoyo de Claude (Anthropic).\par}
+\end{document}
