@@ -7,7 +7,7 @@ Registro de todas las corridas del modelo, también las que no convergieron: qu�
 | Carpeta | Corridas | Estado |
 |---|---|---|
 | [`placa-normal`](placa-normal) | 8, con la placa del Showcase (E = 2,19 MPa) | Convergió |
-| [`placa-densa`](placa-densa) | 4, con una placa calcificada (E = 12 MPa) | Intento 4 en curso |
+| [`placa-densa`](placa-densa) | 7, con una placa calcificada (E = 12 MPa) | Convergió en un cuarto de tubo; falta el tubo completo |
 
 ## Cómo leer las tablas
 
