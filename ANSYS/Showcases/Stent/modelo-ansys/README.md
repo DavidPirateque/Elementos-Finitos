@@ -13,6 +13,7 @@ Los scripts construyen el modelo completo, lo resuelven y exportan las figuras. 
 | `07_figuras.py` | Mechanical | Exporta las figuras y los datos |
 | `08_mallas_y_extensiones.py` | Mechanical | Tres mallas, Nitinol y placa densa |
 | `09_contacto_aumentado.py` | Mechanical | Placa densa y caso base con otra formulación de contacto |
+| `10_plasticidad.py` | Mechanical | Caso base y placa densa con acero elastoplástico |
 | `materiales.xml` | | Propiedades de los cinco materiales |
 
 ## Cómo correrlos
@@ -20,6 +21,6 @@ Los scripts construyen el modelo completo, lo resuelven y exportan las figuras. 
 1. Cree una carpeta de trabajo y copie estos archivos dentro de una subcarpeta llamada `scripts`.
 2. Cambie la variable `DIR`, al inicio de cada archivo, por la ruta de su carpeta de trabajo.
 3. En Workbench, use *File > Scripting > Run Script File* con `02`, `04` y `06`, en ese orden.
-4. En Mechanical, use *Automation > Run Macro* con `07`, `08` y `09`.
+4. En Mechanical, use *Automation > Run Macro* con `07`, `08`, `09` y `10`.
 
-En un portátil de 4 núcleos, el caso base tarda unos 25 minutos y la malla fina cerca de 80.
+En un portátil de 4 núcleos, el caso base tarda unos 25 minutos, la malla fina cerca de 80 y el caso elastoplástico cerca de 65.
