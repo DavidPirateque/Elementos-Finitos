@@ -60,14 +60,18 @@ plt.close(fig)
 # Radio interno a lo largo del vaso con el stent puesto (resultados de ANSYS)
 filas = list(csv.DictReader(open(os.path.join(SAL, '..', 'resultados', 'radio_eje.csv')), delimiter=';'))
 sin = 1.6 + Cilindro(8, 2).resolver(.0133)[0]
-fig, a = plt.subplots(figsize=(8.2, 3.9))
-a.axvspan(0, 15, color='#f4f4f4', lw=0); a.text(7.5, 1.762, 'Largo del stent', ha='center', va='center', color=GRIS, fontsize=9)
-a.axhline(sin, color=GRIS, lw=1.5, ls=(0, (4, 2.7))); a.text(7.5, sin + .003, 'Sin stent ' + coma('%.3f')(sin), ha='center', va='bottom', color=GRIS, fontsize=9)
-for caso, col, nom, y in (('acero', AZUL, 'Acero 316L', 1.738), ('nitinol', NARANJA, 'Nitinol', 1.697)):
-    f = [r for r in filas if r['caso'] == caso]; z = [float(r['z_mm']) for r in f]
-    a.fill_between(z, [float(r['radio_min_mm']) for r in f], [float(r['radio_max_mm']) for r in f], color=col, alpha=.12, lw=0)
-    a.plot(z, [float(r['radio_medio_mm']) for r in f], color=col, lw=2, label=nom)
-a.legend(frameon=False, loc='lower center', ncol=2, fontsize=9)
-a.set(title='Radio interno a presión sanguínea (mm)', xlabel='Posición a lo largo del vaso (mm)', xlim=(-3, 18), ylim=(1.59, 1.77), xticks=range(-3, 19, 3))
-a.yaxis.set_major_formatter(coma('%.2f')); a.grid(axis='x', visible=False)
-fig.tight_layout(); fig.savefig(SAL + '/radio-eje.png')
+def radio(casos, nombre):
+    fig, a = plt.subplots(figsize=(8.2, 3.9))
+    a.axvspan(0, 15, color='#f4f4f4', lw=0); a.text(7.5, 1.762, 'Largo del stent', ha='center', va='center', color=GRIS, fontsize=9)
+    a.axhline(sin, color=GRIS, lw=1.5, ls=(0, (4, 2.7))); a.text(7.5, sin + .003, 'Sin stent ' + coma('%.3f')(sin), ha='center', va='bottom', color=GRIS, fontsize=9)
+    for caso, col, nom in casos:
+        f = [r for r in filas if r['caso'] == caso]; z = [float(r['z_mm']) for r in f]
+        a.fill_between(z, [float(r['radio_min_mm']) for r in f], [float(r['radio_max_mm']) for r in f], color=col, alpha=.12, lw=0)
+        a.plot(z, [float(r['radio_medio_mm']) for r in f], color=col, lw=2, label=nom)
+    a.legend(frameon=False, loc='lower center', ncol=len(casos), fontsize=9)
+    a.set(title='Radio interno a presión sanguínea (mm)', xlabel='Posición a lo largo del vaso (mm)', xlim=(-3, 18), ylim=(1.59, 1.77), xticks=range(-3, 19, 3))
+    a.yaxis.set_major_formatter(coma('%.2f')); a.grid(axis='x', visible=False)
+    fig.tight_layout(); fig.savefig(SAL + '/' + nombre); plt.close(fig)
+
+radio((('acero', AZUL, 'Acero 316L'), ('nitinol', NARANJA, 'Nitinol')), 'radio-eje.png')
+radio((('acero', AZUL, 'Acero elástico'), ('acero_plastico', AGUA, 'Acero elastoplástico')), 'radio-plasticidad.png')
