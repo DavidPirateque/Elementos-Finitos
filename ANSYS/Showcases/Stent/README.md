@@ -133,7 +133,7 @@ El Nitinol cede más: carga menos el tejido, a cambio de un paso de sangre un po
 
 ![Radio interno según la presión del balón](figuras/presion-radio.png)
 
-Con E = 12 MPa, valor reportado para depósitos calcificados [2], la presión normal del balón lleva el radio interno solo a 1,65 mm y el stent, de 1,75 mm, no cabe. Con 0,35 MPa sí cabe, pero al bajar la presión la solución dejó de converger cuando faltaba cerca de 14 % de la descarga. El esfuerzo en el alambre ya era de unos 1.790 MPa. Ese último paso es parcial y no se usa como resultado.
+Con E = 12 MPa, valor reportado para depósitos calcificados [2], la presión normal del balón lleva el radio interno solo a 1,65 mm y el stent, de 1,75 mm, no cabe. Con 0,35 MPa sí cabe, pero al bajar la presión la solución dejó de converger cuando faltaba cerca de 14 % de la descarga. El esfuerzo en el alambre ya era de unos 1.790 MPa. Ese último paso es parcial y no se usa como resultado. Los intentos siguientes están en el [registro de iteraciones](iteraciones/placa-densa).
 
 ### Acero con plasticidad
 
@@ -166,6 +166,7 @@ El stent cede sobre todo en los extremos. En el centro el vaso queda casi igual 
 | [`modelo-ansys`](modelo-ansys) | Scripts de SpaceClaim, Workbench y Mechanical, con instrucciones para correrlos |
 | [`modelo-python`](modelo-python) | Modelo 1D y gráficas |
 | [`resultados`](resultados) | Tablas de cada corrida |
+| [`iteraciones`](iteraciones) | Registro de cada intento con la placa normal y la densa, hasta converger |
 | [`figuras`](figuras) | Imágenes del informe y de la presentación |
 
 ## Referencias
