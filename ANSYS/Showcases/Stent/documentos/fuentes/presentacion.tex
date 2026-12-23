@@ -13,7 +13,7 @@
 \setbeamertemplate{frametitle}{\vspace{5mm}\insertframetitle\par\vspace{1mm}}
 \setbeamertemplate{footline}{\hfill{\color{gris}\scriptsize\insertframenumber\hspace{9mm}}\vspace{4mm}}
 \setlength{\leftmargini}{4mm}
-\newcommand{\dato}[2]{{\color{azul}\fontsize{25}{28}\selectfont\bfseries #1}\\[1pt]{\small #2}}
+\newcommand{\dato}[2]{{\color{azul}\fontsize{21}{25}\selectfont\bfseries #1}\\[1pt]{\small #2}}
 \newcommand{\pie}[1]{{\scriptsize\color{gris}#1}}
 \hypersetup{pdftitle={Colocación de un stent en una arteria con placa},pdfauthor={Samuel Esteban Bermudez Villarreal, David Santiago Pirateque Suárez},pdflang={es}}
 \begin{document}
@@ -146,6 +146,16 @@ Desplazamiento del stent (mm) & 0,0408 & 0,0236 & +73\,\%\\\bottomrule
 \end{columns}
 \end{frame}
 
+\begin{frame}{El acero cede, sobre todo en los extremos del stent}
+\begin{columns}[c]
+\begin{column}{.63\linewidth}\includegraphics[width=\linewidth]{radio-plasticidad}\end{column}
+\begin{column}{.34\linewidth}
+\dato{230 MPa}{en el alambre con plasticidad. Con acero elástico eran 690 MPa, más de lo que resiste el 316L}\vspace{4mm}\par
+\dato{+23\,\%}{de caudal, frente a +25\,\% con acero elástico}
+\end{column}
+\end{columns}
+\end{frame}
+
 \begin{frame}{Un modelo 1D propio confirma la etapa del balón}
 \begin{columns}[c]
 \begin{column}{.5\linewidth}\small
@@ -163,7 +173,7 @@ Densa, 0,35 MPa & 0,218 & 0,222 & −2,2\,\%\\\bottomrule
 
 \begin{frame}{Limitaciones}
 \begin{itemize}\setlength{\itemsep}{8pt}
-\item \textbf{Stent elástico.} El alambre llega a unos 690 MPa y el 316L recocido cede cerca de 207 MPa. Falta incluir plasticidad.
+\item \textbf{Plasticidad solo en el caso base.} El Nitinol y la placa densa se compararon con un stent elástico.
 \item \textbf{Nitinol elástico.} No incluye superelasticidad.
 \item \textbf{Colocación simplificada.} El stent aparece en su diámetro final y sin esfuerzos.
 \item \textbf{Geometría ideal.} La placa y la arteria son cilindros concéntricos.
@@ -176,7 +186,7 @@ Densa, 0,35 MPa & 0,218 & 0,222 & −2,2\,\%\\\bottomrule
 \item El modelo hecho desde cero reproduce el desplazamiento del vaso a 0,3\,\% con el balón y a 3,0\,\% con el stent.
 \item El acero abre más el vaso. El Nitinol carga menos el tejido.
 \item En una placa densa el stent no cabe con la presión normal del balón.
-\item El alambre supera la fluencia del acero: el stent elástico es la simplificación más importante.
+\item El acero cede incluso en el caso base. El stent se deforma más, pero el vaso queda casi igual de abierto.
 \end{itemize}\vspace{7mm}
 {\small Informe, scripts y resultados: \textcolor{azul}{github.com/DavidPirateque/Elementos-Finitos}}
 \end{frame}
