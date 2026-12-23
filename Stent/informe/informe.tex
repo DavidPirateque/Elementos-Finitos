@@ -1,0 +1,258 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{lmodern,microtype,amsmath,amssymb,bm,booktabs,tabularx,graphicx,float,enumitem,xcolor,tikz,pgfplots,caption,subcaption}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{arrows.meta}\pgfplotsset{compat=1.17}
+\graphicspath{{../figuras/}{./}}
+\captionsetup{font=small,labelfont=bf}\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{5pt plus 1pt}\setlength{\parindent}{0pt}
+\input{esquemas}
+\newcommand{\MPa}{\,\text{MPa}}\newcommand{\mm}{\,\text{mm}}
+\hypersetup{pdftitle={Colocación de un stent en una arteria con placa},pdfauthor={Samuel Esteban Bermudez Villarreal, David Santiago Pirateque Suárez},pdflang={es}}
+\begin{document}
+\begin{titlepage}\centering
+\includegraphics[width=4.6cm]{escudo}\par\vspace{1.1cm}
+{\LARGE\bfseries Colocación de un stent en una arteria con placa\par}\vspace{.35cm}
+{\large Simulación no lineal por elementos finitos en ANSYS y Python\par}\vspace{1.3cm}
+{\large Samuel Esteban Bermudez Villarreal\\[3pt] David Santiago Pirateque Suárez\par}\vspace{1.1cm}
+Programas de Ingeniería Mecánica e Ingeniería Mecatrónica\par\vspace{.9cm}
+Aplicaciones de Elementos Finitos, 2026-1\\[3pt] Profesores: David Felipe Torres Arce y Diego Alexander Garzón Alvarado\par
+\vfill
+Universidad Nacional de Colombia\\ Facultad de Ingeniería, sede Bogotá\par\vspace{.5cm}
+Versión revisada, diciembre de 2026
+\end{titlepage}
+
+\section*{Resumen}
+Se simula la implantación de un stent cardiovascular: un balón abre la arteria obstruida, se coloca el stent y, al bajar la presión, el vaso se cierra sobre el alambre. El caso de referencia es el capítulo 25 del \emph{Technology Showcase} de ANSYS~\cite{showcase}. A diferencia de una réplica con los archivos originales, la geometría, la malla, el contacto y las cargas se construyeron desde cero, lo que permitió refinar la malla y cambiar parámetros.
+
+El desplazamiento máximo del vaso con el stent puesto difiere 3,0\,\% del publicado. El stent de acero deja un radio interno medio de 1,73\mm, frente a 1,64\mm\ sin stent, equivalente a cerca de 25\,\% más caudal según la ley de Poiseuille. Con Nitinol, el esfuerzo máximo en el tejido baja 17\,\%, pero la ganancia de caudal se reduce a 19\,\%. Con una placa densa, la presión normal del balón no abre lo suficiente para que el stent quepa: hacen falta unos 0,26\MPa. Un modelo radial propio en Python reproduce la expansión del balón con diferencias de 1,6 y 2,2\,\%.
+
+\tableofcontents
+\clearpage
+
+\section{Comprensión del caso}
+\subsection{Descripción del problema}
+En la aterosclerosis, una placa se acumula en la pared de la arteria y reduce el paso de sangre. La angioplastia con stent lo restablece en tres etapas:
+\begin{enumerate}
+\item \textbf{Balón.} Un balón se infla dentro de la arteria y empuja la placa hacia afuera.
+\item \textbf{Colocación.} Se deja un stent, una malla cilíndrica de alambre, en la zona abierta.
+\item \textbf{Retiro del balón.} La arteria tiende a cerrarse y queda apoyada en el stent.
+\end{enumerate}
+Interesan dos respuestas: cuánto queda abierto el vaso y qué esfuerzo soporta el tejido donde toca el alambre. El esfuerzo permite comparar diseños: Lally \emph{et al.}~\cite{lally} encontraron que, entre dos stents, el que más esfuerzo causa en la arteria es también el que más se vuelve a obstruir según datos clínicos. La apertura define el caudal. Para flujo laminar y una misma caída de presión, la ley de Poiseuille da
+\begin{equation}
+Q=\frac{\pi r^4\,\Delta P}{8\mu L}\quad\Longrightarrow\quad \frac{Q_2}{Q_1}=\left(\frac{r_2}{r_1}\right)^4,\label{eq:poiseuille}
+\end{equation}
+de modo que un aumento de 5\,\% en el radio equivale a 22\,\% más caudal. El flujo no se resuelve en este trabajo; la ecuación~\eqref{eq:poiseuille} se usa para interpretar el radio obtenido.
+
+El problema es no lineal por tres razones: los desplazamientos son grandes frente al espesor de la pared, la arteria es hiperelástica y el contacto entre el stent y la placa aparece durante el análisis.
+
+\subsection{Ecuación diferencial gobernante}
+El proceso es lento, así que las fuerzas de inercia son despreciables, y el peso propio también. El equilibrio en la configuración deformada es
+\begin{equation}
+\nabla\cdot\bm\sigma=\bm 0,\label{eq:fuerte}
+\end{equation}
+donde $\bm\sigma$ es el tensor de esfuerzos de Cauchy. Al multiplicar por un desplazamiento virtual $\delta\bm u$ e integrar por partes se obtiene la forma débil:
+\begin{equation}
+\int_{v}\bm\sigma:\delta\bm\varepsilon\,dv=-\int_{a_i}p\,\bm n\cdot\delta\bm u\,da+\delta W_c ,\label{eq:debil}
+\end{equation}
+con $p$ la presión sobre la pared interna $a_i$, $\bm n$ su normal exterior y $\delta W_c$ el trabajo virtual del contacto. Es la ecuación que se discretiza con elementos finitos.
+
+\subsection{Condiciones de contorno}
+\begin{itemize}
+\item \textbf{Esenciales (Dirichlet).} En los extremos de la arteria y del stent, el desplazamiento y el giro promedio son nulos. La restricción es distribuida, de modo que los extremos pueden abrirse en dirección radial.
+\item \textbf{Naturales (Neumann).} La presión $p$ actúa sobre la pared interna de la placa y sigue su deformación. La superficie externa de la arteria está libre de carga.
+\item \textbf{Contacto.} El stent no puede atravesar la placa. Con $g_n$ la separación y $p_n$ la presión de contacto, $g_n\ge 0$, $p_n\ge 0$ y $g_n\,p_n=0$. No se considera fricción.
+\end{itemize}
+
+\subsection{Formulación de elementos finitos}
+\begin{table}[H]\centering\small
+\caption{Elementos usados en el modelo.}\label{tab:elementos}
+\begin{tabularx}{\linewidth}{@{}llX@{}}\toprule
+Parte & Elemento & Formulación\\\midrule
+Stent & BEAM188 & Viga de Timoshenko con interpolación cuadrática. El alambre es esbelto y una viga cuesta mucho menos que un sólido.\\
+Placa & SOLID185 & Hexaedro lineal con integración selectiva (B-bar), para evitar el bloqueo volumétrico con $\nu=0{,}49$.\\
+Arteria & SOLID185 & Hexaedro lineal con deformación mejorada y formulación mixta desplazamiento--presión (u--P), adecuada para un tejido casi incompresible.\\
+Contacto & CONTA177 y TARGE170 & Contacto de línea a superficie entre el eje del alambre y la pared interna de la placa.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Solución de referencia}
+No hay solución analítica para el conjunto de stent, placa y arteria. Sí se puede reducir la primera etapa, antes del contacto, a un cilindro de dos capas bajo presión interna. Ese problema radial se resolvió con un programa propio (sección~\ref{sec:1d}) y sirve como verificación independiente.
+
+\section{Modelo en ANSYS}
+\subsection{Geometría y simplificaciones}
+La geometría se generó con un script de SpaceClaim a partir de sus dimensiones (figura~\ref{fig:seccion}). El texto del Showcase menciona un radio exterior de 2,6\mm, pero su archivo de entrada usa 2,5\mm; aquí se usa 2,5\mm.
+\begin{figure}[H]\centering
+\begin{subfigure}[c]{.55\linewidth}\centering\seccionvaso[.84]\end{subfigure}\hfill
+\begin{subfigure}[c]{.42\linewidth}\centering\includegraphics[width=\linewidth]{stent}\end{subfigure}
+\caption{Izquierda: sección transversal, con radios en mm. Derecha: stent, coloreado según su desplazamiento final.}\label{fig:seccion}
+\end{figure}
+El stent mide 15\mm\ de largo y tiene 10 anillos de 8 coronas, unidos por 4 puentes entre anillos vecinos. La arteria y la placa miden 21\mm, 3\mm\ más que el stent a cada lado, y comparten los nodos de su interfaz. Se adoptaron estas simplificaciones:
+\begin{itemize}
+\item La placa y la arteria son cilindros concéntricos de espesor uniforme.
+\item El stent aparece en su diámetro final y sin esfuerzos. No se simula cómo se comprime en el catéter ni cómo lo abre el balón.
+\item El balón se representa con una presión uniforme.
+\end{itemize}
+
+\subsection{Propiedades de los materiales}
+\begin{table}[H]\centering\small
+\caption{Materiales del caso base~\cite{showcase} y de las extensiones.}\label{tab:materiales}
+\begin{tabular}{@{}llcc@{}}\toprule
+Material & Modelo & $E$ (MPa) & $\nu$\\\midrule
+Acero 316L (stent) & Elástico lineal & 200\,000 & 0,30\\
+Placa calcificada & Elástico lineal & 2,19 & 0,49\\
+Arteria & Mooney--Rivlin de 5 parámetros & \multicolumn{2}{c}{ecuación \eqref{eq:mooney}}\\\midrule
+Nitinol austenítico (extensión 1) & Elástico lineal & 75\,000 & 0,33\\
+Placa densa (extensión 2)~\cite{henriques} & Elástico lineal & 12 & 0,30\\\bottomrule
+\end{tabular}
+\end{table}
+La energía de deformación de la arteria por unidad de volumen es
+\begin{equation}
+W=C_{10}(\bar I_1-3)+C_{01}(\bar I_2-3)+C_{20}(\bar I_1-3)^2+C_{11}(\bar I_1-3)(\bar I_2-3)+\frac{1}{D_1}(J-1)^2,\label{eq:mooney}
+\end{equation}
+con $C_{10}=0{,}0189$, $C_{01}=0{,}00275$, $C_{20}=0{,}59043$ y $C_{11}=0{,}8572\MPa$, y $D_1=1{,}848\MPa^{-1}$. Los términos de segundo orden hacen que la pared se rigidice al estirarse, como ocurre en el tejido real.
+
+\subsection{Cargas y secuencia de análisis}
+\begin{figure}[H]\centering\historiacarga{.78\linewidth}{5.2cm}
+\caption{Presión sobre la pared interna en los cuatro pasos de carga.}\label{fig:carga}\end{figure}
+\begin{enumerate}
+\item \textbf{Paso 1.} La presión sube a 0,1\MPa. El contacto está apagado, por lo que el vaso se expande sin tocar el stent.
+\item \textbf{Pasos 2 y 3.} La presión se mantiene y se activa el contacto. En ese momento el radio interno supera el del stent.
+\item \textbf{Paso 4.} La presión baja a 13,3\,kPa (100\,mmHg), la presión sanguínea media. El vaso se cierra hasta apoyarse en el stent.
+\end{enumerate}
+El paso 4 es el más difícil: los nodos entran en contacto uno tras otro y la rigidez cambia de golpe. Se resolvió con subpasos automáticos, entre 30 y 3000, y con estabilización por disipación de energía de 10\,\%, igual que en el caso de referencia.
+
+\subsection{Convergencia de malla}\label{sec:malla}
+Se usaron tres mallas estructuradas de hexaedros (figura~\ref{fig:mallas}). La malla media tiene una densidad parecida a la del Showcase.
+\begin{figure}[H]\centering
+\begin{subfigure}{.49\linewidth}\includegraphics[width=\linewidth]{malla-gruesa}\caption{Gruesa}\end{subfigure}\hfill
+\begin{subfigure}{.49\linewidth}\includegraphics[width=\linewidth]{malla-fina}\caption{Fina}\end{subfigure}
+\caption{Corte longitudinal de la malla más gruesa y la más fina.}\label{fig:mallas}\end{figure}
+\begin{table}[H]\centering\small
+\caption{Convergencia con el stent puesto (paso 4). Divisiones: circunferencia $\times$ espesor de cada capa $\times$ largo.}\label{tab:malla}
+\begin{tabular}{@{}lccccc@{}}\toprule
+Malla & Divisiones & Nodos & \shortstack{Desplazamiento\\máximo (mm)} & \shortstack{Radio interno\\medio (mm)} & \shortstack{Von Mises\\máximo (MPa)}\\\midrule
+Gruesa & $20\times2\times66$ & 11\,888 & 0,1592 & 1,7409 & 0,2134\\
+Media & $30\times3\times100$ & 26\,398 & 0,1507 & 1,7311 & 0,2147\\
+Fina & $44\times4\times150$ & 64\,984 & 0,1468 & 1,7265 & 0,2237\\\midrule
+\multicolumn{3}{@{}l}{Cambio de la media a la fina} & $-2{,}6$\,\% & $-0{,}3$\,\% & $+4{,}2$\,\%\\\bottomrule
+\end{tabular}\end{table}
+\begin{figure}[H]\centering\includegraphics[width=.8\linewidth]{convergencia-malla}
+\caption{Desplazamiento y esfuerzo máximos según el número de nodos.}\label{fig:conv}\end{figure}
+El desplazamiento y el radio interno se estabilizan. El esfuerzo máximo no: aparece justo bajo el alambre, que en el modelo toca la placa a lo largo de una línea, y por eso sigue creciendo al refinar. Debe leerse como un valor local que depende de la malla.
+
+También se cambió la formulación del contacto, de Lagrange normal a Lagrange aumentado. En la malla media el desplazamiento varió 0,1\,\% y el esfuerzo 0,3\,\%, así que la elección no afecta los resultados.
+
+\subsection{Resultados}
+\begin{figure}[H]\centering
+\begin{subfigure}{.49\linewidth}\includegraphics[width=\linewidth]{desplazamiento-balon}\caption{Con el balón inflado (paso 1)}\end{subfigure}\hfill
+\begin{subfigure}{.49\linewidth}\includegraphics[width=\linewidth]{desplazamiento-stent}\caption{Con el stent puesto (paso 4)}\end{subfigure}
+\caption{Desplazamiento total del vaso, en mm.}\label{fig:desp}\end{figure}
+Con el balón inflado, el vaso se expande de forma uniforme salvo cerca de los extremos (figura~\ref{fig:desp}a). Con el stent puesto, el alambre sostiene la pared y el tejido se mete en las celdas (figura~\ref{fig:desp}b). Este efecto se conoce como prolapso.
+\begin{figure}[H]\centering
+\begin{subfigure}{.49\linewidth}\includegraphics[width=\linewidth]{von-mises-acero}\caption{Placa y arteria}\end{subfigure}\hfill
+\begin{subfigure}{.49\linewidth}\includegraphics[width=\linewidth]{von-mises-arteria}\caption{Solo la arteria}\end{subfigure}
+\caption{Esfuerzo de von Mises con el stent puesto, en MPa.}\label{fig:vm}\end{figure}
+Los esfuerzos más altos siguen la huella del alambre sobre la placa (figura~\ref{fig:vm}a). La arteria trabaja a un nivel mucho menor: su máximo es 0,056\MPa\ y está en los extremos sujetos, no bajo el stent. La placa, más rígida y en contacto directo, absorbe la mayor parte de la carga.
+
+\subsection{Comparación con el Technology Showcase}
+\begin{table}[H]\centering\small
+\caption{Malla fina frente a los valores publicados~\cite{showcase}.}\label{tab:error}
+\begin{tabular}{@{}lccc@{}}\toprule
+Resultado & Este modelo & Showcase & Diferencia\\\midrule
+Desplazamiento máximo del vaso, paso 1 (mm) & 0,3565 & 0,3554 & $+0{,}3$\,\%\\
+Desplazamiento máximo del vaso, paso 4 (mm) & 0,1468 & 0,1512 & $-3{,}0$\,\%\\
+Von Mises máximo en el vaso, paso 4 (MPa) & 0,2237 & 0,2634 & $-15$\,\%\\
+Desplazamiento máximo del stent, paso 4 (mm) & 0,0408 & 0,0236 & $+73$\,\%\\\bottomrule
+\end{tabular}\end{table}
+La variable principal, el desplazamiento del vaso, cumple el criterio de 5\,\%. Hay dos valores que no coinciden:
+\begin{itemize}
+\item \textbf{Esfuerzo máximo.} Al resolver el archivo de entrada original del Showcase obtuvimos 0,214\MPa, casi igual a los 0,215\MPa\ de este modelo con la malla media. La diferencia no viene entonces de haber rehecho el modelo.
+\item \textbf{Desplazamiento del stent.} El máximo está en las coronas de los dos extremos; el promedio en todo el stent es 0,026\mm. No identificamos la causa de esta diferencia.
+\end{itemize}
+
+\section{Extensión propia}
+\subsection{Planteamiento}
+Se cambiaron dos parámetros, uno a la vez, con la malla media y todo lo demás igual:
+\begin{itemize}
+\item \textbf{Material del stent}, una decisión de diseño: acero 316L o Nitinol.
+\item \textbf{Rigidez de la placa}, una condición del paciente: de 2,19 a 12\MPa, el valor reportado para depósitos calcificados~\cite{henriques}.
+\end{itemize}
+Además se programó un modelo 1D para verificar la etapa del balón y para saber qué presión necesita cada placa.
+
+\subsection{Stent de Nitinol}
+\begin{table}[H]\centering\small
+\caption{Acero y Nitinol con el stent puesto, malla media.}\label{tab:nitinol}
+\begin{tabular}{@{}lccc@{}}\toprule
+Resultado & Acero 316L & Nitinol & Cambio\\\midrule
+Desplazamiento máximo del vaso (mm) & 0,1507 & 0,1291 & $-14$\,\%\\
+Von Mises máximo en el vaso (MPa) & 0,2147 & 0,1781 & $-17$\,\%\\
+Desplazamiento máximo del stent (mm) & 0,0432 & 0,0765 & $+77$\,\%\\
+Radio interno medio (mm) & 1,7311 & 1,7090 & $-1{,}3$\,\%\\
+Caudal frente al vaso sin stent, ec.~\eqref{eq:poiseuille} & $+25$\,\% & $+19$\,\% &\\\bottomrule
+\end{tabular}\end{table}
+\begin{figure}[H]\centering\includegraphics[width=.86\linewidth]{radio-eje}
+\caption{Radio interno a lo largo del vaso. La línea es el promedio en la circunferencia y la banda va del mínimo al máximo.}\label{fig:radio}\end{figure}
+El Nitinol tiene menos de la mitad de la rigidez del acero, así que el stent cede más ante la presión del vaso. El tejido queda menos cargado, a cambio de un paso de sangre un poco más estrecho en toda la longitud del stent (figura~\ref{fig:radio}). La ondulación de las curvas sigue los anillos: el radio es mayor a la altura de cada anillo y menor entre anillos, donde el tejido se mete en las celdas. El radio sin stent, 1,635\mm, viene del modelo 1D a presión sanguínea.
+
+\subsection{Placa densa}
+\begin{figure}[H]\centering\includegraphics[width=.8\linewidth]{presion-radio}
+\caption{Radio interno según la presión del balón, para las dos placas.}\label{fig:presion}\end{figure}
+Con la placa del caso base, 0,05\MPa\ bastan para que el radio interno alcance el del stent. Con la placa densa se necesitan unos 0,26\MPa\ (figura~\ref{fig:presion}). A la presión normal de 0,1\MPa\ el radio llega solo a 1,65\mm: el stent, de 1,75\mm, no cabe. Por eso este caso se resolvió con 0,35\MPa, que abre el vaso hasta 1,82\mm.
+
+Al bajar la presión, la solución dejó de converger cuando faltaba cerca de 14\,\% de la descarga. El esfuerzo en el alambre ya era de unos 1790\MPa, muy por encima de lo que resiste el acero 316L. Los valores del paso 4 de este caso son parciales y no se presentan como resultado. La conclusión práctica es doble: una placa muy calcificada exige más presión para abrir el vaso y, una vez colocado, somete al stent a cargas que un modelo elástico no puede representar.
+
+\subsection{Modelo 1D en Python}\label{sec:1d}
+Antes del contacto, la zona central del vaso se comporta como un cilindro de dos capas que solo se mueve en dirección radial. Con $R$ el radio inicial, $u(R)$ el desplazamiento y longitud constante, los alargamientos son
+\begin{equation}
+\lambda_r=1+\frac{du}{dR},\qquad \lambda_\theta=1+\frac{u}{R},\qquad \lambda_z=1,
+\end{equation}
+y la forma débil, con los esfuerzos nominales $P_r$ y $P_\theta$, queda
+\begin{equation}
+\int_{R_i}^{R_o}\left(P_r\frac{d\,\delta u}{dR}+P_\theta\frac{\delta u}{R}\right)R\,dR=p\,(R_i+u_i)\,\delta u_i .
+\end{equation}
+El programa usa el método de Galerkin con elementos de Lagrange lineales, cuadráticos o cúbicos, cuadratura de Gauss--Legendre y Newton--Raphson. Los materiales son los mismos de ANSYS.
+\begin{table}[H]\centering\small
+\caption{Expansión de la pared interna con el balón inflado.}\label{tab:1d}
+\begin{tabular}{@{}lccc@{}}\toprule
+Caso & Modelo 1D (mm) & ANSYS, zona central (mm) & Diferencia\\\midrule
+Placa del Showcase, 0,10\MPa & 0,3326 & 0,3380 & $-1{,}6$\,\%\\
+Placa densa, 0,35\MPa & 0,2176 & 0,2224 & $-2{,}2$\,\%\\\bottomrule
+\end{tabular}\end{table}
+Parte de la diferencia se explica por la longitud. El modelo 1D supone que el vaso no se acorta. Si se le permite acortarse sin fuerza axial, la expansión del primer caso sube a 0,370\mm. El valor de ANSYS queda entre los dos extremos, como corresponde a un vaso sujeto solo en sus puntas.
+\begin{figure}[H]\centering\includegraphics[width=.66\linewidth]{convergencia-1d}
+\caption{Error del modelo 1D frente a una solución cúbica con 32 elementos.}\label{fig:conv1d}\end{figure}
+Al duplicar el número de elementos, el error baja unas 4 veces con elementos lineales y unas 16 con cuadráticos (figura~\ref{fig:conv1d}), que es el comportamiento esperado del método.
+
+\section{Limitaciones}
+\begin{itemize}
+\item \textbf{Stent elástico.} En el caso base, el esfuerzo máximo en el alambre es de unos 690\MPa\ y el 316L recocido empieza a ceder cerca de 207\MPa~\cite{comsol}. Un stent elástico, como el del caso de referencia, sobrestima su capacidad de mantener abierto el vaso. El siguiente paso es incluir plasticidad.
+\item \textbf{Nitinol elástico.} El modelo no incluye superelasticidad, que es la razón principal por la que se usa este material.
+\item \textbf{Colocación simplificada.} El stent parte de su forma final y sin esfuerzos residuales.
+\item \textbf{Geometría ideal.} Una placa real es irregular y excéntrica, y puede romperse.
+\item \textbf{Caudal estimado.} La ley de Poiseuille da un orden de magnitud; no se resolvió el flujo ni su interacción con la pared.
+\end{itemize}
+
+\section{Conclusiones}
+\begin{enumerate}
+\item El modelo construido desde cero reproduce el desplazamiento del vaso del Showcase con diferencias de 0,3\,\% con el balón y de 3,0\,\% con el stent. Contar con la geometría permitió el estudio de malla y las extensiones, que no son posibles con la malla importada.
+\item El desplazamiento y el radio interno convergen al refinar. El esfuerzo máximo bajo el alambre depende de la malla y no conviene usarlo como único criterio.
+\item El stent de Nitinol carga menos el tejido que el de acero ($-17$\,\%) y mantiene la mayor parte de la ganancia de caudal ($+19$ frente a $+25$\,\%).
+\item Una placa densa necesita unas cinco veces más presión de balón que la del caso base para que el stent quepa: 0,26 frente a 0,05\MPa.
+\item El alambre supera la fluencia del acero 316L incluso en el caso base, así que el stent elástico es la simplificación más importante del modelo.
+\item El modelo 1D confirma de forma independiente la etapa del balón y, en segundos, permite estimar la presión que necesita cada placa.
+\end{enumerate}
+
+\section*{Archivos y reproducibilidad}
+El modelo se corrió en ANSYS Student 2027 R1. Los scripts, los resultados y el modelo 1D están en \url{https://github.com/DavidPirateque/Elementos-Finitos}.
+
+{\small Esta versión se desarrolló con apoyo de Claude (Anthropic) en los scripts, las simulaciones y la redacción.}
+
+\begin{thebibliography}{9}
+\bibitem{showcase} ANSYS, Inc. \emph{Mechanical APDL Technology Showcase: Example Problems}, cap.~25, ``Cardiovascular Stent Simulation''.
+\bibitem{henriques} J. Henriques, A. M. Amaro y A. P. Piedade. ``Understanding Atherosclerosis Pathophysiology: Can Additive Manufacturing Be Helpful?'' \emph{Polymers} 15(3), 480, 2023. \href{https://doi.org/10.3390/polym15030480}{doi:10.3390/polym15030480}.
+\bibitem{comsol} COMSOL. \emph{Biomedical Stent}, Application Library. Propiedades del acero inoxidable del stent. \href{https://doc.comsol.com/6.4/doc/com.comsol.help.models.nsm.biomedical_stent/biomedical_stent.html}{doc.comsol.com}.
+\bibitem{lally} C. Lally, F. Dolan y P. J. Prendergast. ``Cardiovascular stent design and vessel stresses: a finite element analysis.'' \emph{Journal of Biomechanics} 38(8), 1574--1581, 2005. \href{https://doi.org/10.1016/j.jbiomech.2004.07.022}{doi:10.1016/j.jbiomech.2004.07.022}.
+\end{thebibliography}
+\end{document}
