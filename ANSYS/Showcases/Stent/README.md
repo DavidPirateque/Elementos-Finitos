@@ -36,8 +36,9 @@ Samuel Esteban Bermudez Villarreal y David Santiago Pirateque Suárez
 |---|---|
 | Diferencia con el Showcase en el desplazamiento del vaso | 0,3 % con el balón y 3,0 % con el stent |
 | Radio interno medio, sin stent y con stent de acero | 1,64 mm → 1,73 mm |
-| Caudal estimado con stent de acero | +25 % |
+| Caudal estimado con stent de acero | +25 % si es elástico, +23 % si se incluye la plasticidad |
 | Caudal estimado con stent de Nitinol | +19 %, con 17 % menos esfuerzo en el tejido |
+| Esfuerzo máximo en el alambre | 690 MPa si es elástico, 230 MPa con plasticidad |
 | Presión de balón que necesita una placa densa | 0,26 MPa, frente a 0,05 MPa en el caso base |
 
 ## 2. Modelo
@@ -132,9 +133,25 @@ El Nitinol cede más: carga menos el tejido, a cambio de un paso de sangre un po
 
 Con E = 12 MPa, valor reportado para depósitos calcificados [2], la presión normal del balón lleva el radio interno solo a 1,65 mm y el stent, de 1,75 mm, no cabe. Con 0,35 MPa sí cabe, pero al bajar la presión la solución dejó de converger cuando faltaba cerca de 14 % de la descarga. El esfuerzo en el alambre ya era de unos 1.790 MPa. Ese último paso es parcial y no se usa como resultado.
 
+### Acero con plasticidad
+
+El acero 316L recocido empieza a ceder cerca de 207 MPa [3], y en el modelo elástico el alambre llega a unos 690 MPa. Se repitió el caso base con un acero elastoplástico bilineal: fluencia de 207 MPa y módulo tangente de 692 MPa.
+
+| Resultado con el stent puesto | Elástico | Elastoplástico | Cambio |
+|---|---|---|---|
+| Esfuerzo máximo en el alambre | 690 MPa | 230 MPa | |
+| Deformación plástica máxima | – | 2,5 % | |
+| Desplazamiento máximo del stent | 0,043 mm | 0,076 mm | +75 % |
+| Desplazamiento máximo del vaso | 0,151 mm | 0,141 mm | −6 % |
+| Radio interno medio | 1,731 mm | 1,722 mm | −0,5 % |
+
+![Radio interno con acero elástico y elastoplástico](figuras/radio-plasticidad.png)
+
+El stent cede sobre todo en los extremos. En el centro el vaso queda casi igual de abierto.
+
 ## 5. Limitaciones
 
-- **Stent elástico.** En el caso base el alambre llega a unos 690 MPa, y el 316L recocido empieza a ceder cerca de 207 MPa [3]. Falta repetir los casos con plasticidad.
+- **Plasticidad solo en el caso base.** El Nitinol y la placa densa se compararon con un stent elástico.
 - **Nitinol elástico.** No incluye superelasticidad.
 - **Colocación simplificada.** El stent aparece en su diámetro final y sin esfuerzos.
 - **Geometría ideal.** La placa y la arteria son cilindros concéntricos, y el flujo de sangre no se resuelve.
