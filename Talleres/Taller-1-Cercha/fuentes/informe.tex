@@ -1,0 +1,147 @@
+\newcommand{\cabecera}{Taller 1 --- Cercha plana}\newcommand{\numero}{Taller 1}\newcommand{\titulo}{Cercha plana con\\[5pt] elementos TRUSS 2D}\newcommand{\titulopdf}{Taller 1: cercha plana con elementos TRUSS 2D}\newcommand{\subtitulo}{Método matricial de la rigidez en Python y ANSYS}
+\providecommand{\autores}{David Santiago Pirateque Suárez, Samuel Esteban Bermudez Villarreal}
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{lmodern,microtype,amsmath,amssymb,bm,array,tabularx,booktabs,graphicx,float,enumitem,tikz,pgfplots,caption,subcaption,titlesec,fancyhdr,tocloft}
+\usepackage[table]{xcolor}
+\usepackage[a4paper,left=3cm,right=2.6cm,top=2.7cm,bottom=2.3cm,headheight=16pt,headsep=14pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{arrows.meta}\pgfplotsset{compat=1.17}
+\graphicspath{{../figuras/}{./figuras/}{./}}
+\definecolor{carbon}{HTML}{2B2B2B}\definecolor{franja}{HTML}{F2F2F2}\definecolor{suave}{HTML}{555555}
+% Secciones con línea, como en los demás informes del curso
+\titleformat{\section}{\large\bfseries}{\thesection.}{.6em}{}[\vspace{2pt}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{18pt plus 3pt}{9pt}\titlespacing*{\subsection}{0pt}{13pt plus 2pt}{5pt}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=5pt}
+\setlist{itemsep=2pt,topsep=3pt,parsep=2pt}\setlist[enumerate]{label=\textbf{\arabic*.}}
+\setlength{\parskip}{6pt plus 1pt}\setlength{\parindent}{0pt}
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}\renewcommand{\arraystretch}{1.28}
+\newcommand{\cab}[1]{\textcolor{white}{\bfseries #1}}
+\renewcommand{\cftsecaftersnum}{.}\renewcommand{\cftsubsecaftersnum}{.}\setlength{\cftbeforesecskip}{8pt}\setlength{\cftbeforesubsecskip}{2pt}
+\setlength{\tabcolsep}{5pt}
+% Flotantes: el texto llena la página y no quedan huecos
+\renewcommand{\topfraction}{.92}\renewcommand{\bottomfraction}{.85}\renewcommand{\textfraction}{.06}\renewcommand{\floatpagefraction}{.85}
+\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{5}
+\setlength{\intextsep}{9pt plus 3pt}\setlength{\textfloatsep}{12pt plus 4pt}\setlength{\floatsep}{10pt plus 3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{suave}Aplicaciones de Elementos Finitos}
+\fancyhead[R]{\small\itshape\color{suave}\cabecera}
+\fancyfoot[C]{\small\thepage}
+\newcommand{\MPa}{\,\text{MPa}}\newcommand{\mm}{\,\text{mm}}
+\hypersetup{pdftitle={\titulopdf},pdfauthor={\autores},pdflang={es}}
+
+\providecommand{\estudiantes}{\textbf{Estudiantes:}\\[6pt] David Santiago Pirateque Suárez\\ {\footnotesize\ttfamily dpirateque@unal.edu.co}\\[5pt] Samuel Esteban Bermudez Villarreal\\ {\footnotesize\ttfamily sabermudezv@unal.edu.co}}
+
+\begin{document}
+
+\begin{titlepage}\centering
+\rule{\linewidth}{1pt}\par\vspace{.6cm}
+\includegraphics[width=3.4cm]{escudo}\par\vspace{.55cm}
+{\large\bfseries Universidad Nacional de Colombia\par}\vspace{3pt}
+{\color{suave}Facultad de Ingeniería\\ Departamento de Ingeniería Mecánica y Mecatrónica\par}\vspace{.8cm}
+\rule{\linewidth}{.4pt}\par\vspace{.7cm}
+{\large\color{suave}\numero\par}\vspace{9pt}
+{\LARGE\bfseries \titulo\par}\vspace{11pt}
+{\color{suave}\subtitulo\par}\vspace{.8cm}
+\rule{\linewidth}{.4pt}\par\vspace{.7cm}
+\begin{minipage}[t]{.47\linewidth}\vspace{0pt}\centering\small
+\textbf{Docentes:}\\[6pt] David Felipe Torres Arce\\[5pt] Diego Alexander Garzón Alvarado
+\end{minipage}\hfill\begin{minipage}[t]{1pt}\vspace{0pt}\rule{.8pt}{2.6cm}\end{minipage}\hfill
+\begin{minipage}[t]{.47\linewidth}\vspace{0pt}\centering\small
+\estudiantes
+\end{minipage}\par\vspace{.6cm}
+\vfill
+\rule{\linewidth}{.4pt}\par\vspace{5pt}
+{\small\color{suave}\textbf{Asignatura:} Aplicaciones de Elementos Finitos, 2026-1\par\vspace{9pt}
+\textbf{Fecha:} diciembre de 2026 (versión revisada)\par}\vspace{5pt}
+\rule{\linewidth}{1pt}
+\end{titlepage}
+
+\pagenumbering{arabic}\setcounter{page}{1}
+\section{Planteamiento del problema}
+Se analiza una cercha de 3\,m de luz con 12 nodos y 21 barras (figura~\ref{fig:modelo}). En cada nodo intermedio de la cuerda inferior, del 2 al 6, actúan 1500\,N hacia abajo. Los nodos 1 y 7 están fijos en $x$ y en $y$. Hay 24 grados de libertad, 4 de ellos restringidos.
+\begin{figure}[!htb]\centering\includegraphics[width=.76\linewidth]{modelo}
+\caption{Nodos, barras, cargas y apoyos.}\label{fig:modelo}\end{figure}
+\begin{table}[!htb]\centering\footnotesize
+\rowcolors{2}{white}{franja}
+\begin{tabular}{llccc}\toprule\rowcolor{carbon}
+\cab{Barras} & \cab{Material} & \cab{Sección (mm)} & \cab{$A$ (m$^2$)} & \cab{$E$ (GPa)}\\\midrule
+Horizontales, e1 a e6 & Acero & $20\times20$ & $4{,}00\times10^{-4}$ & 200\\
+Verticales & Acero & $10\times10$ & $1{,}00\times10^{-4}$ & 200\\
+Inclinadas & Madera Douglas Fir & $15\times15$ & $2{,}25\times10^{-4}$ & 13\\\bottomrule
+\end{tabular}\caption{Propiedades de las barras.}\label{tab:prop}\end{table}
+
+\section{Solución en Python}
+\subsection{Rigidez elemental}
+Una barra solo tiene rigidez en la dirección de su eje. La matriz de rotación pasa los desplazamientos globales al eje de la barra, que forma un ángulo $\alpha$ con $x$. Con $c=\cos\alpha$ y $s=\sin\alpha$:
+\begin{equation}
+\mathbf T=\begin{bmatrix}c&s&0&0\\-s&c&0&0\\0&0&c&s\\0&0&-s&c\end{bmatrix},\qquad
+\mathbf K_e=\mathbf T^{-1}\bar{\mathbf k}_e\mathbf T=\frac{EA}{L}\begin{bmatrix}c^2&cs&-c^2&-cs\\cs&s^2&-cs&-s^2\\-c^2&-cs&c^2&cs\\-cs&-s^2&cs&s^2\end{bmatrix}
+\end{equation}
+\subsection{Ensamble y condiciones de contorno}
+Cada $\mathbf K_e$ se suma en las filas y columnas de sus cuatro grados de libertad para formar $\mathbf K_G$, de $24\times24$. Los apoyos se imponen por penalización, con $\kappa=10^{15}$ en la diagonal de los grados de libertad fijos. Después se calculan las reacciones:
+\begin{equation}
+(\mathbf K_G+\mathbf M_{pen})\,\mathbf U=\mathbf F_G,\qquad \mathbf R=\mathbf K_G\mathbf U-\mathbf F_G
+\end{equation}
+
+\section{Resultados}
+\subsection{Desplazamientos y reacciones}
+\begin{table}[!htb]\centering\footnotesize
+\rowcolors{2}{white}{franja}
+\begin{tabular}{cccc}\toprule\rowcolor{carbon}
+\cab{Nodo} & \cab{$u_x$ (mm)} & \cab{$u_y$ (mm)} & \cab{Magnitud (mm)}\\\midrule
+2 y 6 & $\mp0{,}0005$ & $-2{,}9126$ & 2,9126\\
+3 y 5 & $\mp0{,}0010$ & $-4{,}0590$ & 4,0590\\
+4 & 0 & $-4{,}2952$ & 4,2952\\
+12 y 8 & $\pm1{,}0620$ & $-2{,}8751$ & 3,0650\\
+11 y 9 & $\pm0{,}6749$ & $-4{,}0121$ & 4,0685\\
+10 & 0 & $-4{,}1939$ & 4,1939\\\bottomrule
+\end{tabular}\caption{Desplazamientos. El primer signo es del primer nodo de cada fila, porque la cercha es simétrica.}\label{tab:u}\end{table}
+
+El nodo 4, en el centro de la cuerda inferior, es el que más baja: 4,295\mm. Las reacciones son $R_y=3750$\,N en cada apoyo, que suman los 7500\,N aplicados, y $R_x=\pm3833$\,N hacia adentro. Los apoyos empujan como en un arco, por eso la cuerda inferior queda casi sin carga.
+\subsection{Fuerza en las barras}
+\begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{resultados}
+\caption{Izquierda: deformada, ampliada 50 veces. Derecha: fuerza axial en cada barra.}\label{fig:res}\end{figure}
+\begin{table}[!htb]\centering\footnotesize
+\rowcolors{2}{white}{franja}
+\begin{tabular}{lcccc}\toprule\rowcolor{carbon}
+\cab{Barras} & \cab{$N$ (N)} & \cab{Esfuerzo (MPa)} & \cab{$P_{cr}$ (N)} & \cab{$|N|/P_{cr}$}\\\midrule
+Cuerda superior, e7 y e21 & $-5303$ & $-23{,}6$ & 1083 & 4,9\\
+Cuerda superior, e10 y e18 & $-4472$ & $-19{,}9$ & 1732 & 2,6\\
+Cuerda superior, e13 y e16 & $-3915$ & $-17{,}4$ & 1986 & 2,0\\
+Diagonales, e12 y e15 & $-451$ & $-2{,}0$ & 666 & 0,7\\
+Diagonales, e9 y e19 & $+354$ & $+1{,}6$ & & \\
+Vertical central, e14 & $+2250$ & $+22{,}5$ & & \\
+Otras verticales & $+1250$ a $+1500$ & $+12{,}5$ a $+15{,}0$ & & \\
+Cuerda inferior & $-83$ a $+167$ & $-0{,}2$ a $+0{,}4$ & 105\,276 & 0,0\\\bottomrule
+\end{tabular}\caption{Fuerza axial. Positiva es tracción. $P_{cr}=\pi^2EI/L^2$ es la carga crítica de pandeo con extremos articulados.}\label{tab:n}\end{table}
+La cuerda superior trabaja a compresión y las verticales a tracción (figura~\ref{fig:res} y tabla~\ref{tab:n}). Con estas fuerzas, la suma en cada nodo libre es cero salvo redondeo.
+
+Los esfuerzos son bajos, pero las seis barras de la cuerda superior superan su carga crítica de pandeo. El modelo lineal no detecta esa falla: con madera de 15\mm\ la cercha real se pandearía antes de llegar a esta carga.
+
+\section{Comparación con ANSYS}
+El modelo de ANSYS usa barras tipo Link/Truss con las mismas secciones, apoyos y cargas, y un elemento por barra (figura~\ref{fig:ansys}).
+\begin{figure}[!htb]\centering\includegraphics[width=.5\linewidth]{ansys-deformacion}
+\caption{Deformación total en ANSYS, en metros.}\label{fig:ansys}\end{figure}
+\begin{table}[!htb]\centering\footnotesize
+\rowcolors{2}{white}{franja}
+\begin{tabular}{lccc}\toprule\rowcolor{carbon}
+\cab{Resultado} & \cab{Python} & \cab{ANSYS} & \cab{Error}\\\midrule
+Deformación máxima, nodo 4 (mm) & 4,2952 & 4,2952 & $<0{,}001$\,\%\\
+Deformación promedio (mm) & 3,0583 & 3,0583 & $<0{,}001$\,\%\\\bottomrule
+\end{tabular}\caption{Python frente a ANSYS.}\label{tab:comp}\end{table}
+
+\section{Corrección sobre la entrega original}
+En la primera versión del código, la matriz $\mathbf T$ tenía los signos del seno invertidos. Eso equivale a resolver la cercha reflejada: los desplazamientos verticales y la deformación total salen iguales, pero los horizontales cambian de signo. Por eso la comparación con ANSYS, que solo miraba la deformación total, daba cero error. La diferencia aparecía en las fuerzas: la cuerda superior del centro salía a tracción y los nodos no quedaban en equilibrio.
+
+\section{Conclusiones}
+\begin{enumerate}
+\item La deformación máxima es 4,295\mm\ en el nodo 4 y coincide con ANSYS en todas las cifras disponibles.
+\item Comparar una sola magnitud no basta para validar un código. El equilibrio de los nodos detectó un error que la deformación total no mostraba.
+\item La resistencia no es lo que limita esta cercha, sino el pandeo de la cuerda superior.
+\end{enumerate}
+
+\par\vspace{2pt}\noindent\rule{\linewidth}{.4pt}\par\vspace{-3pt}
+{\footnotesize\raggedright\textbf{Código y resultados completos:} \url{https://github.com/DavidPirateque/Elementos-Finitos}, carpeta \texttt{Talleres/Taller-1-Cercha}. Funciones base: guías del curso, prof. David Felipe Torres Arce. Revisión con apoyo de Claude (Anthropic).\par}
+\end{document}
