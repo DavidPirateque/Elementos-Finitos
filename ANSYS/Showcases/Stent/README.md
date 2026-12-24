@@ -36,7 +36,8 @@ Samuel Esteban Bermudez Villarreal y David Santiago Pirateque Suárez
 
 | Resultado | Valor |
 |---|---|
-| Diferencia con el Showcase en el desplazamiento del vaso | 0,3 % con el balón y 3,0 % con el stent |
+| Diferencia con el archivo original de ANSYS en el desplazamiento del vaso | 0,3 % con el balón y 3,0 % con el stent |
+| Diferencia con la figura publicada, con el stent | −20,9 % |
 | Radio interno medio, sin stent y con stent de acero | 1,64 mm → 1,73 mm |
 | Caudal estimado con stent de acero | +25 % si es elástico, +23 % si se incluye la plasticidad |
 | Caudal estimado con stent de Nitinol | +19 %, con 17 % menos esfuerzo en el tejido |
@@ -71,17 +72,22 @@ Las ecuaciones, con su deducción y sus comprobaciones, están en el [fundamento
 
 ### Comparación con el Showcase
 
-| Resultado | Este modelo, malla fina | Showcase | Diferencia |
-|---|---|---|---|
-| Desplazamiento máximo del vaso con el balón | 0,356 mm | 0,355 mm | 0,3 % |
-| Desplazamiento máximo del vaso con el stent | 0,147 mm | 0,151 mm | −3,0 % |
-| Esfuerzo de von Mises máximo en el vaso | 0,224 MPa | 0,263 MPa | −15 % |
-| Desplazamiento máximo del stent | 0,041 mm | 0,024 mm | +73 % |
+| Desplazamiento máximo | Este modelo, malla fina | Archivo original de ANSYS | Publicado | Diferencia con el archivo | Diferencia con lo publicado |
+|---|---|---|---|---|---|
+| Vaso con el balón | 0,356 mm | 0,355 mm | No publicado | +0,3 % | No publicado |
+| Vaso con el stent | 0,147 mm | 0,151 mm | 0,186 mm | −3,0 % | −20,9 % |
+| Stent | 0,041 mm | 0,038 mm | 0,024 mm | +7 % | +73 % |
 
-El desplazamiento del vaso, que es la variable principal, queda dentro del 5 %. Hay dos cifras que no coinciden:
+- **Archivo original:** el archivo de entrada que ANSYS entrega con el caso, resuelto sin cambios.
+- **Publicado:** los valores escritos en las [figuras 25.11 y 25.13](https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/ans_tec/tecstentresults.html).
 
-- **Esfuerzo máximo.** El archivo de entrada original del Showcase también da un valor menor que el publicado: 0,214 MPa, casi igual a los 0,215 MPa de este modelo con una malla parecida.
-- **Desplazamiento del stent.** El máximo aparece en las coronas de los extremos; el promedio es 0,026 mm. No identificamos la causa de esta diferencia.
+La variable principal es el desplazamiento del vaso. Queda a 3 % o menos del archivo original, pero no dentro del 5 % de lo publicado. El archivo de ANSYS tampoco reproduce sus propias figuras: da 18,5 % menos en el vaso.
+
+En las figuras publicadas el stent se encoge menos y la arteria queda más abierta, como se esperaría con un stent más rígido que el del archivo. Esta explicación no está comprobada.
+
+El esfuerzo publicado, 0,380 MPa, está sin promediar entre elementos; el archivo resuelto da 0,263 MPa. Este modelo reporta el valor promediado, 0,224 MPa, así que no se compara directamente.
+
+> **Corrección, 24 de diciembre de 2026.** Una versión anterior de esta página tomaba los valores del archivo resuelto como si fueran los publicados.
 
 ![Esfuerzo de von Mises en el vaso](figuras/von-mises-acero.jpg)
 
