@@ -55,10 +55,10 @@
 \end{titlepage}
 \restoregeometry
 \pagenumbering{roman}\setcounter{page}{1}
-\section*{Resumen}
+\section*{Resumen}\enlargethispage{2\baselineskip}
 Se simula la implantación de un stent cardiovascular: un balón abre la arteria obstruida, se coloca el stent y, al bajar la presión, el vaso se cierra sobre el alambre. El caso de referencia es el capítulo 25 del \emph{Technology Showcase} de ANSYS~\cite{showcase}. A diferencia de una réplica con los archivos originales, la geometría, la malla, el contacto y las cargas se construyeron desde cero, lo que permitió refinar la malla y cambiar parámetros.
 
-El desplazamiento máximo del vaso con el stent puesto difiere 3,0\,\% del publicado. El stent de acero deja un radio interno medio de 1,73\mm, frente a 1,64\mm\ sin stent, equivalente a cerca de 25\,\% más caudal según la ley de Poiseuille. Con Nitinol, el esfuerzo máximo en el tejido baja 17\,\%, pero la ganancia de caudal se reduce a 19\,\%. Con una placa densa, la presión normal del balón no abre lo suficiente para que el stent quepa: hacen falta unos 0,26\MPa. Al desinflarlo, esa placa aplasta el alambre y el vaso queda en 1,624\mm, casi igual que sin stent. Un modelo radial propio en Python reproduce la expansión del balón con diferencias de 1,6 y 2,2\,\%.
+El desplazamiento máximo del vaso con el stent puesto difiere 3,0\,\% del archivo original de ANSYS y 20,9\,\% de sus figuras publicadas. El stent de acero deja un radio interno medio de 1,73\mm, frente a 1,64\mm\ sin stent, equivalente a cerca de 25\,\% más caudal según la ley de Poiseuille. Con Nitinol, el esfuerzo máximo en el tejido baja 17\,\%, pero la ganancia de caudal se reduce a 19\,\%. Con una placa densa, la presión normal del balón no abre lo suficiente para que el stent quepa: hacen falta unos 0,26\MPa. Al desinflarlo, esa placa aplasta el alambre y el vaso queda en 1,624\mm, casi igual que sin stent. Un modelo radial propio en Python reproduce la expansión del balón con diferencias de 1,6 y 2,2\,\%.
 
 El alambre supera la fluencia del acero 316L incluso en el caso base. Con un acero elastoplástico, el stent cede más en sus extremos, pero en el centro el vaso queda casi igual de abierto y la ganancia de caudal pasa de 25 a 23\,\%.
 
@@ -210,18 +210,18 @@ Los esfuerzos más altos siguen la huella del alambre sobre la placa (figura~\re
 
 \begin{table}[!htb]\centering\footnotesize
 \rowcolors{2}{white}{franja}
-\begin{tabular}{lccc}\toprule\rowcolor{carbon}
-\cab{Resultado} & \cab{Este modelo} & \cab{Showcase} & \cab{Diferencia}\\\midrule
-Desplazamiento máximo del vaso, paso 1 (mm) & 0,3565 & 0,3554 & $+0{,}3$\,\%\\
-Desplazamiento máximo del vaso, paso 4 (mm) & 0,1468 & 0,1512 & $-3{,}0$\,\%\\
-Von Mises máximo en el vaso, paso 4 (MPa) & 0,2237 & 0,2634 & $-15$\,\%\\
-Desplazamiento máximo del stent, paso 4 (mm) & 0,0408 & 0,0236 & $+73$\,\%\\\bottomrule
-\end{tabular}\caption{Malla fina frente a los valores publicados~\cite{showcase}.}\label{tab:error}\end{table}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{lccccc}\toprule\rowcolor{carbon}
+\cab{\shortstack[l]{Desplazamiento\\máximo (mm)}} & \cab{\shortstack{Este\\modelo}} & \cab{\shortstack{Archivo\\original}} & \cab{\shortstack{Valor\\publicado}} & \cab{\shortstack{Diferencia con\\el archivo}} & \cab{\shortstack{Diferencia con\\lo publicado}}\\\midrule
+Vaso con el balón & 0,3565 & 0,3554 & No publicado & $+0{,}3$\,\% & No publicado\\
+Vaso con el stent & 0,1468 & 0,1512 & 0,1856 & $-3{,}0$\,\% & $-20{,}9$\,\%\\
+Stent & 0,0408 & 0,0381 & 0,0236 & $+7$\,\% & $+73$\,\%\\\bottomrule
+\end{tabular}\caption{Malla fina frente al archivo de entrada que ANSYS entrega, resuelto sin cambios, y frente a las figuras publicadas~\cite{showcase}.}\label{tab:error}\end{table}
 
-La variable principal, el desplazamiento del vaso, cumple el criterio de 5\,\%. Hay dos valores que no coinciden:
+La variable principal es el desplazamiento del vaso. Queda a 3\,\% o menos del archivo original, pero no cumple el criterio de 5\,\% frente a las figuras publicadas.
 \begin{itemize}
-\item \textbf{Esfuerzo máximo.} Al resolver el archivo de entrada original del Showcase obtuvimos 0,214\MPa, casi igual a los 0,215\MPa\ de este modelo con la malla media. La diferencia no viene entonces de haber rehecho el modelo.
-\item \textbf{Desplazamiento del stent.} El máximo está en las coronas de los dos extremos; el promedio en todo el stent es 0,026\mm. No identificamos la causa de esta diferencia.
+\item \textbf{El archivo original tampoco reproduce las figuras.} Resuelto sin cambios, da 18,5\,\% menos en el vaso y 61\,\% más en el stent. La diferencia no viene entonces de haber rehecho el modelo.
+\item \textbf{Explicación posible.} En las figuras publicadas el stent se encoge menos y la arteria queda más abierta, como se esperaría con un stent más rígido que el del archivo. No está comprobada.
+\item \textbf{Esfuerzo máximo.} La figura publicada da 0,380\MPa\ sin promediar entre elementos, y el archivo resuelto, 0,263\MPa. Este modelo reporta el valor promediado, 0,224\MPa, así que no se compara directamente.
 \end{itemize}
 
 \section{Extensión propia}
@@ -336,7 +336,7 @@ Al duplicar el número de elementos, el error baja unas 4 veces con elementos li
 
 \section{Conclusiones}
 \begin{enumerate}
-\item El modelo construido desde cero reproduce el desplazamiento del vaso del Showcase con diferencias de 0,3\,\% con el balón y de 3,0\,\% con el stent. Contar con la geometría permitió el estudio de malla y las extensiones, que no son posibles con la malla importada.
+\item El modelo construido desde cero reproduce el desplazamiento del vaso que da el archivo original de ANSYS, con diferencias de 0,3\,\% con el balón y de 3,0\,\% con el stent. Ni este modelo ni ese archivo reproducen las figuras publicadas. Contar con la geometría permitió el estudio de malla y las extensiones, que no son posibles con la malla importada.
 \item El desplazamiento y el radio interno convergen al refinar. El esfuerzo máximo bajo el alambre depende de la malla y no conviene usarlo como único criterio.
 \item El stent de Nitinol carga menos el tejido que el de acero ($-17$\,\%) y mantiene la mayor parte de la ganancia de caudal ($+19$ frente a $+25$\,\%).
 \item Una placa densa necesita unas cinco veces más presión de balón que la del caso base para que el stent quepa: 0,26 frente a 0,05\MPa. Aun así, al desinflar el balón la placa aplasta el alambre y la ganancia de caudal queda en 4\,\%.

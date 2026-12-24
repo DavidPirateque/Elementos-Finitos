@@ -135,18 +135,17 @@ Contacto & CONTA177 & Sin fricción\\\bottomrule
 \raggedright\idea[De la malla media a la fina]{El desplazamiento cambia 2,6\,\% y el esfuerzo 4,2\,\%. El esfuerzo máximo es un valor local, justo bajo el alambre.}
 \end{frame}
 
-\begin{frame}{El desplazamiento queda a 3\,\% del Technology Showcase}
-\centering\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{@{}lccc@{}}\toprule
-\textbf{Resultado} & \textbf{Este modelo} & \textbf{Showcase} & \textbf{Diferencia}\\\midrule
-Desplazamiento del vaso con el balón (mm) & 0,3565 & 0,3554 & +0,3\,\%\\
-Desplazamiento del vaso con el stent (mm) & 0,1468 & 0,1512 & −3,0\,\%\\
-Von Mises en el vaso (MPa) & 0,2237 & 0,2634 & −15\,\%\\
-Desplazamiento del stent (mm) & 0,0408 & 0,0236 & +73\,\%\\\bottomrule
+\begin{frame}{El modelo coincide con el archivo de ANSYS, no con sus figuras}
+\centering\renewcommand{\arraystretch}{1.25}\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+\textbf{Desplazamiento (mm)} & \textbf{Este modelo} & \textbf{Archivo} & \textbf{Publicado} & \textbf{Dif. archivo} & \textbf{Dif. publicado}\\\midrule
+Vaso con el balón & 0,3565 & 0,3554 & No publicado & +0,3\,\% & No publicado\\
+Vaso con el stent & 0,1468 & 0,1512 & 0,1856 & −3,0\,\% & −20,9\,\%\\
+Stent & 0,0408 & 0,0381 & 0,0236 & +7\,\% & +73\,\%\\\bottomrule
 \end{tabular}\par\vspace{4mm}
-\begin{block}{Lo que no coincide}\begin{itemize}\setlength{\itemsep}{2pt}
-\item El archivo original del Showcase también da un esfuerzo menor que el publicado: 0,214 MPa.
-\item No identificamos la causa de la diferencia en el desplazamiento del stent.
+\begin{block}{Por qué no coincide con lo publicado}\begin{itemize}\setlength{\itemsep}{2pt}
+\item El archivo que entrega ANSYS, resuelto sin cambios, tampoco reproduce sus figuras.
+\item En las figuras el stent se encoge menos, como si fuera más rígido. No está comprobado.
 \end{itemize}\end{block}
 \end{frame}
 
@@ -218,7 +217,7 @@ Densa, 0,35 MPa & 0,218 & 0,222 & −2,2\,\%\\\bottomrule
 
 \begin{frame}{Conclusiones}
 \begin{itemize}\setlength{\itemsep}{8pt}
-\item El modelo hecho desde cero reproduce el desplazamiento del vaso a 0,3\,\% con el balón y a 3,0\,\% con el stent.
+\item El modelo hecho desde cero queda a 3\,\% o menos del archivo original de ANSYS. Ninguno de los dos reproduce las figuras publicadas.
 \item El acero abre más el vaso. El Nitinol carga menos el tejido.
 \item En una placa densa el stent no cabe con la presión normal del balón y, si se coloca con más presión, la placa lo aplasta.
 \item El acero cede incluso en el caso base. El stent se deforma más, pero el vaso queda casi igual de abierto.
