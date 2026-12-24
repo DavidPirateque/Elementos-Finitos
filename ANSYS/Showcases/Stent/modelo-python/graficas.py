@@ -19,9 +19,9 @@ punto = dict(marker='o', ms=8, mec='white', mew=1.6)
 nodos = np.array([11888, 26398, 64984])
 fig, ax = plt.subplots(1, 2, figsize=(9, 3.7))
 for a, y, ref, tit, lim, f, ticks in ((ax[0], [.15923, .15073, .14677], .151238, 'Desplazamiento máximo (mm)', (.135, .172), '%.3f', [.14, .15, .16, .17]),
-                               (ax[1], [.21339, .21467, .22373], .263446, 'Esfuerzo de von Mises máximo (MPa)', (.19, .28), '%.3f', [.20, .22, .24, .26, .28])):
-    a.axhline(ref, color=GRIS, lw=1.5, ls=(0, (4, 2.7)))
-    a.text(75000, ref, 'Showcase ' + coma(f)(ref), va='bottom', ha='right', color=GRIS, fontsize=9)
+                               (ax[1], [.21339, .21467, .22373], None, 'Esfuerzo de von Mises máximo (MPa)', (.19, .24), '%.3f', [.19, .20, .21, .22, .23, .24])):
+    ref and a.axhline(ref, color=GRIS, lw=1.5, ls=(0, (4, 2.7)))
+    if ref: a.text(75000, ref, 'Archivo de ANSYS ' + coma(f)(ref), va='bottom', ha='right', color=GRIS, fontsize=9)
     a.plot(nodos, y, color=AZUL, lw=2, **punto)
     for n, v in zip(nodos, y): a.annotate(coma(f)(v), (n, v), xytext=(-4 if n < 20000 else 0, -17), textcoords='offset points', ha='center', fontsize=9)
     a.set(title=tit, xlabel='Nodos de la malla', ylim=lim, xlim=(0, 75000)); a.grid(axis='x', visible=False)
