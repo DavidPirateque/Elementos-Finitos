@@ -6,7 +6,11 @@
 
 Jorge Nicolás Garzón Acevedo (modelo en Python) y David Santiago Pirateque Suárez (réplica en ANSYS)
 
+<div align="center">
+
 ![Temperatura en ANSYS y en el modelo de Nicolás](figuras/ciclos-termicos.png)
+
+</div>
 
 ## El problema
 
@@ -45,9 +49,13 @@ Nicolás resolvió el problema en el cuaderno [`WAAM_Analisis_Termico_Placas_V2`
 | ANSYS | 51,4 s | 113,5 s | 181,1 s | 228,7 s | 257,8 s |
 | Nicolás | 49,4 s | 112,2 s | 180,9 s | 229,0 s | 258,2 s |
 
+<div align="center">
+
 ![Mapa de temperatura al terminar la sexta pasada](figuras/mapa-temperatura.png)
 
 *Al terminar el sexto cordón. La mitad de arriba es de ANSYS y la de abajo, del modelo de Nicolás.*
+
+</div>
 
 ### El punto del arco
 
@@ -77,9 +85,13 @@ Para comparar solo la parte mecánica, los dos modelos usan las mismas temperatu
 | Calor a los 620 s | Von Mises máximo | 201,4 MPa | 201,4 MPa |
 | Calor a los 1250 s | Von Mises máximo | 193,3 MPa | 193,3 MPa |
 
+<div align="center">
+
 ![Deformación y esfuerzo a los 370 segundos](figuras/placa-base.png)
 
 *Deformación vertical y esfuerzo de von Mises a los 370 s.*
+
+</div>
 
 ## Conclusiones
 
