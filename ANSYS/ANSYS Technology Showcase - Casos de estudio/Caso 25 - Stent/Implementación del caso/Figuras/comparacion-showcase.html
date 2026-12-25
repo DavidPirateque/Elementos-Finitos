@@ -1,0 +1,46 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
+:root{--ink:#111827;--ink2:#4B5563;--ink3:#6B7280;--line:#E5E7EB;--bg:#F6F7F9;--card:#FFFFFF;--blue:#2563EB;--gray:#9CA3AF;--ok:#0F7B4B;--okbg:#E7F5EE;--warn:#9A5B00;--warnbg:#FDF1DC;--na:#6B7280;--nabg:#F1F2F4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:"Inter","Noto Sans","Liberation Sans","DejaVu Sans",Arial,sans-serif;color:var(--ink)}
+.card{width:1320px;background:var(--card);border-radius:20px;padding:40px 44px 34px;border:1px solid var(--line)}
+.kicker{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+h1{font-size:34px;line-height:1.15;margin:8px 0 6px;font-weight:800;letter-spacing:-.01em}
+.sub{font-size:17px;color:var(--ink2);margin:0 0 26px}
+.grid{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr .95fr .95fr;border-top:2px solid var(--ink)}
+.h{padding:14px 16px 12px;font-size:14px;font-weight:700;color:var(--ink2);border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;gap:3px}.h span.t{display:flex;align-items:center;gap:8px}.h small{font-size:12.5px;font-weight:500;color:var(--ink3)}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+.c{padding:18px 16px 16px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:8px;min-height:104px}
+.name{font-size:19px;font-weight:700}.desc{font-size:14px;color:var(--ink3)}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;color:var(--blue);border:1px solid #BFD3FA;background:#EEF4FF;border-radius:999px;padding:2px 10px}
+.val{font-size:25px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}.val small{font-size:15px;font-weight:600;color:var(--ink3);margin-left:4px}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pill{font-size:14px;font-weight:700;border-radius:999px;padding:4px 11px;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.big{font-size:19px;padding:6px 14px}.ok{color:var(--ok);background:var(--okbg)}.warn{color:var(--warn);background:var(--warnbg)}.na{color:var(--na);background:var(--nabg);font-weight:600}
+.bar{height:7px;border-radius:4px;background:#EEF0F3;overflow:hidden}.bar i{display:block;height:100%;border-radius:4px}
+.foot{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.note{font-size:14.5px;line-height:1.45;color:var(--ink2);background:var(--bg);border-radius:12px;padding:14px 16px}.note b{color:var(--ink)}
+.legend{margin-top:18px;font-size:13.5px;color:var(--ink3);display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.dif{font-size:22px;color:var(--ink2)}</style></head><body><div class="card" id="card">
+<div class="kicker">Implementación del caso · ANSYS Technology Showcase, capítulo 25</div>
+<h1>El modelo coincide con el archivo original en menos de 1&nbsp;%</h1>
+<p class="sub">Desplazamiento en mm. Malla media, tubo completo, resuelto en Workbench y Mechanical.</p>
+<div class="grid" id="g"></div>
+<div class="legend"><span class="pill ok">✓ Diferencia menor al 5&nbsp;%</span><span class="pill warn">! Diferencia mayor al 5&nbsp;%</span><span>La diferencia es la de este modelo frente a cada referencia. Las barras comparan los tres valores de cada fila.</span></div>
+<div class="foot" style="grid-template-columns:1fr">
+<div class="note"><b>No publicado.</b> En desplazamientos, la Showcase solo da el máximo de la arteria y el del stent, ambos con el stent puesto. Los otros dos valores se comparan únicamente con el archivo original de ANSYS.</div>
+<div class="note" style="background:var(--warnbg)"><b>* ¿Por qué no coincide con lo publicado?</b> El archivo de entrada que ANSYS entrega, resuelto sin cambios, tampoco reproduce las figuras de la Showcase: da 0,1512&nbsp;mm en la arteria y 0,0381&nbsp;mm en el stent. En las figuras publicadas el stent se encoge menos y la arteria queda más abierta. Las dos diferencias son las que se esperan si esas figuras se hicieron con un stent más rígido que el del archivo. Esta explicación todavía no está comprobada.</div>
+</div>
+</div>
+<script>
+const R=[["Arteria con el balón","Paso 1 · presión de 0,1 MPa",1,0.3561,0.3554,"0,2",null,null],
+["Arteria con el stent","Paso 4 · presión sanguínea",1,0.1507,0.1512,"0,4",0.1856,"18,8"],
+["Stent, máximo","Paso 4 · presión sanguínea",0,0.0385,0.0381,"0,9",0.0236,"63"],
+["Stent, promedio","Paso 4 · presión sanguínea",0,0.0264,0.0263,"0,7",null,null]];
+const f=v=>v.toFixed(4).replace(".",","),g=document.getElementById("g");
+const H=[["Resultado",null,""],["Archivo original de ANSYS","var(--gray)","Referencia"],["Publicado en la Showcase","var(--gray)","Referencia"],["Este modelo","var(--blue)","Implementación del caso"],["Diferencia con el archivo original",null,"De este modelo"],["Diferencia con lo publicado",null,"De este modelo"]];
+g.innerHTML=H.map(([t,c,d])=>`<div class="h"><span class="t">${c?`<span class="dot" style="background:${c}"></span>`:""}${t}</span><small>${d}&nbsp;</small></div>`).join("");
+const pill=(dif,p)=>`<div class="c" style="align-items:flex-start">`+(dif==null?`<span class="pill na">No publicado</span>`:`<span class="pill big ${parseFloat(dif.replace(",","."))<5?"ok":"warn"}">${parseFloat(dif.replace(",","."))<5?"✓":"!"} ${dif}&nbsp;%${(dif==="63"||dif==="18,8")?"&nbsp;*":""}</span>`)+`</div>`;
+for(const [n,d,p,a,b,db,c,dc] of R){const m=Math.max(a,b,c||0);
+ const cell=(v,col)=>v==null?`<div class="c"><div class="row"><span class="pill na">No publicado</span></div></div>`:
+ `<div class="c"><div class="row"><span class="val">${f(v)}<small>mm</small></span></div><div class="bar"><i style="width:${(v/m*100).toFixed(1)}%;background:${col}"></i></div></div>`;
+ g.innerHTML+=`<div class="c"><div class="name">${n}</div><div class="desc">${d}</div>${p?'<span class="tag">Variable principal</span>':''}</div>`+cell(b,"var(--gray)")+cell(c,"var(--gray)")+cell(a,"var(--blue)")+pill(db,p)+pill(dc,p);}
+</script></body></html>
