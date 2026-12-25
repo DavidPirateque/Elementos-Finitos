@@ -20,9 +20,13 @@ Placa de la Showcase, con E = 2,19 MPa y balón de 0,1 MPa.
 
 Corridas 1 a 8 del 22 de diciembre de 2026; corrida 9 del 23. Las corridas 2, 3, 4, 7 y 8 usan la malla media, de 26.398 nodos.
 
+<div align="center">
+
 ![Avance de la descarga](avance.png)
 
 *De las corridas 1 a 5 no se conservó el historial completo. La corrida 9 no está en la gráfica.*
+
+</div>
 
 ## Qué se aprendió
 
