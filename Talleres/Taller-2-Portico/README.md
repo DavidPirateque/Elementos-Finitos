@@ -24,4 +24,7 @@ Cálculo de una viga quebrada sobre dos barras verticales, con 10 kN/m de carga 
 
 ## Autores
 
-David Santiago Pirateque Suárez y Samuel Esteban Bermudez Villarreal. Las funciones base parten de las guías del curso, del profesor David Felipe Torres Arce. La revisión se hizo con apoyo de Claude (Anthropic).
+David Santiago Pirateque Suárez<br>
+Samuel Esteban Bermudez Villarreal
+
+Las funciones base parten de las guías del curso, del profesor David Felipe Torres Arce. La revisión se hizo con apoyo de Claude (Anthropic).
