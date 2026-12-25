@@ -1,4 +1,4 @@
-# Implantación de un stent en una arteria con placa: informe técnico
+# Implantación de un stent en una arteria con placa
 
 *ANSYS Technology Showcase, capítulo 25, "Cardiovascular Stent Simulation". Implementación en ANSYS Mechanical, verificación y estudio de diseño.*
 
