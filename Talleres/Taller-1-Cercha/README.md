@@ -4,7 +4,11 @@ Cálculo de una cercha de 12 nodos y 21 barras con el método matricial de la ri
 
 **[Informe (PDF)](Informe.pdf)** · **[Cuaderno con el código](Taller1.ipynb)**
 
+<div align="center">
+
 ![Deformada y fuerza en cada barra](figuras/resultados.png)
+
+</div>
 
 | Resultado | Python | ANSYS |
 |---|---|---|
