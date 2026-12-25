@@ -4,7 +4,11 @@ Cálculo de una viga quebrada sobre dos barras verticales, con 10 kN/m de carga 
 
 **[Informe (PDF)](Informe.pdf)** · **[Cuaderno con el código](Taller2.ipynb)**
 
+<div align="center">
+
 ![Nodos, elementos, carga y apoyos](figuras/modelo.png)
+
+</div>
 
 | Resultado | Python | ANSYS | Error |
 |---|---|---|---|
