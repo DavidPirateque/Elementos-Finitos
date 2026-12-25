@@ -15,7 +15,11 @@ Proyectos, talleres y casos de estudio de elementos finitos, resueltos con softw
 | [Effect of Stent Placement in Increasing Blood Flow](ANSYS/ANSYS%20Technology%20Showcase%20-%20Casos%20de%20estudio/Caso%2025%20-%20Stent) | Estático no lineal con contacto, hiperelasticidad y plasticidad | [Informe técnico](ANSYS/ANSYS%20Technology%20Showcase%20-%20Casos%20de%20estudio/Caso%2025%20-%20Stent/Implementaci%C3%B3n%20del%20caso) · [PDF](ANSYS/ANSYS%20Technology%20Showcase%20-%20Casos%20de%20estudio/Caso%2025%20-%20Stent/Implementaci%C3%B3n%20del%20caso/Documentos/Informe%20t%C3%A9cnico.pdf) · [Cuaderno en Colab](ANSYS/ANSYS%20Technology%20Showcase%20-%20Casos%20de%20estudio/Caso%2025%20-%20Stent/Simulador%20en%20Python) |
 | [Placa de sustrato de una máquina WAAM](ANSYS/Placa-WAAM) | Térmico transitorio y estructural con apoyos de solo compresión | [Página del caso](ANSYS/Placa-WAAM) |
 
+<div align="center">
+
 [![Stent en una arteria con placa](ANSYS/ANSYS%20Technology%20Showcase%20-%20Casos%20de%20estudio/Caso%2025%20-%20Stent/Implementaci%C3%B3n%20del%20caso/Figuras/desplazamiento-stent.jpg)](ANSYS/ANSYS%20Technology%20Showcase%20-%20Casos%20de%20estudio/Caso%2025%20-%20Stent)
+
+</div>
 
 ## Talleres y exámenes
 
