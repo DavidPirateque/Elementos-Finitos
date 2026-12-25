@@ -1,6 +1,0 @@
-# encoding: utf-8
-DIR = r"D:\Proyecto - Elementos Finitos\Stent desde cero"
-mod = GetAllSystems()[0].GetContainer(ComponentName="Model")
-mod.Edit()
-mod.SendCommand(Language="Python", Command=open(DIR + r"\scripts\05_solucion.py").read())
-Save(Overwrite=True)
