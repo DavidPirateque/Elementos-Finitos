@@ -10,21 +10,16 @@ Cada caso se compara con los resultados publicados y se amplía con un estudio p
 
 | Caso | Nombre | Qué se estudia | Autores |
 |---|---|---|---|
-| 25 | [Stent en una arteria con placa](Caso%2025%20-%20Stent) | Cuánto queda abierta una arteria con placa al colocar un stent | Samuel Esteban Bermudez Villarreal y David Santiago Pirateque Suárez |
+| 25 | [Stent en una arteria con placa](Caso%2025%20-%20Stent) | Radio final del lumen de una arteria con placa tras implantar un stent, y diseño para una lesión calcificada | David Santiago Pirateque Suárez y Samuel Esteban Bermudez Villarreal |
 
 ## Organización de cada caso
 
-La página de cada caso explica de qué trata y cómo está planteado. Luego hay dos carpetas:
-
-- **Implementación del caso:** el modelo original, armado en Workbench y Mechanical.
-- **Reconstrucción independiente del caso:** un modelo propio, construido desde cero.
-
-Dentro de ellas:
+La página de cada caso presenta el problema, los resultados principales y el contenido. Cada caso tiene estas carpetas:
 
 | Carpeta | Contenido |
 |---|---|
-| **Documentos** | Informes en PDF, con sus fuentes en LaTeX |
-| **Modelo en ANSYS** | Scripts que construyen y resuelven el modelo |
-| **Modelo en Python** | Modelo propio para verificar los resultados (solo en la reconstrucción) |
-| **Resultados** | Tablas de cada corrida |
-| **Figuras** | Imágenes de las páginas y los documentos |
+| **Implementación del caso** | Informe técnico: formulación, modelo en ANSYS, convergencia de malla, comparación con la Showcase y estudio de extensión |
+| **Simulador en Python** | Modelo propio simplificado, para verificar los resultados con una formulación independiente |
+| **Reconstrucción independiente del caso** | Modelo construido desde cero a partir de la descripción del caso |
+
+Dentro de ellas, `Documentos` contiene los informes en PDF con sus fuentes en LaTeX; `Modelo en ANSYS`, los scripts que construyen y resuelven el modelo; y `Figuras`, las imágenes.
