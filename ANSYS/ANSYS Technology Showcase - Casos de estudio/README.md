@@ -10,7 +10,7 @@ Cada caso se compara con los resultados publicados y se amplía con un estudio p
 
 | Caso | Nombre | Qué se estudia | Autores |
 |---|---|---|---|
-| 25 | [Stent en una arteria con placa](Caso%2025%20-%20Stent) | Radio final del lumen de una arteria con placa tras implantar un stent, y diseño para una lesión calcificada | David Santiago Pirateque Suárez y Samuel Esteban Bermudez Villarreal |
+| 25 | [Stent en una arteria con placa](Caso%2025%20-%20Stent) | Radio final del lumen de una arteria con placa tras implantar un stent, y diseño para una lesión calcificada | David Santiago Pirateque Suárez<br>Samuel Esteban Bermudez Villarreal |
 
 ## Organización de cada caso
 
