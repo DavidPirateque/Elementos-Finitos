@@ -1,4 +1,4 @@
-# Implantación de un stent en una arteria con placa
+# Implantación de un stent en una arteria con placa: informe técnico
 
 *ANSYS Technology Showcase, capítulo 25, "Cardiovascular Stent Simulation". Implementación en ANSYS Mechanical, verificación y estudio de diseño.*
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Autores** | David Santiago Pirateque Suárez y Samuel Esteban Bermudez Villarreal |
+| **Autores** | David Santiago Pirateque Suárez<br>Samuel Esteban Bermudez Villarreal |
 | **Curso** | Aplicaciones de Elementos Finitos, 2026-1. Universidad Nacional de Colombia, sede Bogotá |
 | **Docentes** | David Felipe Torres Arce y Diego Alexander Garzón Alvarado |
 | **Tipo de análisis** | Estático no lineal: grandes deformaciones, hiperelasticidad, plasticidad y contacto |
