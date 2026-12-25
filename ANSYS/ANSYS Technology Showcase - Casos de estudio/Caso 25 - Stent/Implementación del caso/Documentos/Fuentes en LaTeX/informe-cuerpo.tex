@@ -6,7 +6,7 @@ Una placa aterosclerótica adherida a la pared interna de la arteria reduce el l
 
 Es un problema de \textbf{equilibrio mecánico} entre el retroceso elástico de la pared y la rigidez radial del stent. El radio final del lumen es el que equilibra las dos fuerzas.
 
-\begin{figure}[!htb]\centering\seccionvaso[.9]
+\begin{figure}[!htb]\centering\seccionvaso[.8]
 \caption*{Sección transversal del vaso, con radios en mm.}\end{figure}
 
 \textbf{Órdenes de magnitud:}
@@ -73,7 +73,7 @@ En el original, los anillos vecinos se unen en 36 puntos, cuatro por espacio. En
 
 \textbf{Comprobación.} Antes de resolver se comparó la malla con la original: los 3\,520 nodos del stent y los 21\,210 del vaso coinciden, y la mayor distancia entre nodos correspondientes es 0,00009\mm.
 
-\begin{figure}[!htb]\centering\includegraphics[width=.5\linewidth]{malla}
+\begin{figure}[!htb]\centering\includegraphics[width=.9\linewidth]{malla}
 \caption*{Malla del vaso, en corte. Es más fina en los extremos, como la original.}\end{figure}
 
 \subsection{Materiales}
@@ -190,7 +190,7 @@ El esfuerzo se concentra a lo largo del alambre, donde actúa la presión de con
 
 Con la malla fina la distribución es la misma, con mayor resolución.
 
-\begin{figure}[!htb]\centering\includegraphics[width=.495\linewidth]{malla-fina}\hfill\includegraphics[width=.495\linewidth]{desplazamiento-stent-malla-fina}
+\begin{figure}[!htb]\centering\includegraphics[width=.44\linewidth]{malla-fina}\hspace{.03\linewidth}\includegraphics[width=.44\linewidth]{desplazamiento-stent-malla-fina}
 \caption*{Malla fina (izquierda) y desplazamiento del vaso en mm con el stent implantado (derecha).}\end{figure}
 
 \section{Extensión propia}
@@ -358,7 +358,7 @@ Diseño propuesto, amplitud de presión de 100\,mmHg & 489\MPa & 53\MPa & 1,69\\
 Stent de referencia, 100\,mmHg~[4] & 735\MPa & 52\MPa & 1,32\\\bottomrule
 \end{tabularx}\end{table}
 
-\begin{figure}[!htb]\centering\includegraphics[width=.55\linewidth]{fatiga}
+\begin{figure}[!htb]\centering\includegraphics[width=.72\linewidth]{fatiga}
 \caption*{Diagrama de Goodman del diseño propuesto. La región bajo la línea corresponde a vida de $4\times10^{8}$ ciclos.}\end{figure}
 
 \textbf{El diseño propuesto cumple, y domina el esfuerzo medio.} La presión pulsátil aporta una amplitud pequeña; el esfuerzo medio proviene de la carga radial permanente del vaso. El esfuerzo máximo durante el ciclo es 534\MPa, inferior a la fluencia, por lo que no hay plasticidad cíclica. La fila de 100\,mmHg se obtiene escalando la amplitud calculada, no de otra corrida, y permite comparar con la referencia. En los diseños con fluencia, el cálculo con esfuerzos elásticos de sección es conservador.
@@ -380,7 +380,7 @@ La diferencia es la esperada: el modelo unidimensional supone deformación axial
 
 \textbf{Efecto de la rigidez del metal.} Al modelo se le agregó el stent como un resorte radial. Su rigidez se calibró con las corridas de acero y Nitinol, y con eso se recorre todo el intervalo de rigideces en segundos.
 
-\begin{figure}[!htb]\centering\includegraphics[width=.58\linewidth]{rigidez-del-metal}
+\begin{figure}[!htb]\centering\includegraphics[width=.76\linewidth]{rigidez-del-metal}
 \caption*{Efecto de la rigidez del metal con el stent implantado. Línea: modelo en Python. Puntos: corridas en ANSYS.}\end{figure}
 
 Las dos curvas tienden a una asíntota. De 75 a 200\,GPa el radio aumenta 1,5\,\%; de 200 a 250, solo 0,2\,\%. Un metal más rígido que el acero casi no aumenta el radio. El modelo supone alambre elástico; por eso no refleja la ventaja del cobalto-cromo, que está en su resistencia.
