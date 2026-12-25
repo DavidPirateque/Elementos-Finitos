@@ -1,0 +1,292 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{lmodern,microtype,amsmath,amssymb,bm,array,tabularx,booktabs,graphicx,float,enumitem,tikz,pgfplots,caption,subcaption,titlesec,fancyhdr,tocloft}
+\usepackage[table]{xcolor}
+\usepackage[a4paper,left=3cm,right=2.6cm,top=2.7cm,bottom=2.3cm,headheight=16pt,headsep=14pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{arrows.meta}\pgfplotsset{compat=1.17}
+\graphicspath{{../../Figuras/}{./}}
+\input{esquemas}
+\definecolor{carbon}{HTML}{2B2B2B}\definecolor{franja}{HTML}{F2F2F2}\definecolor{suave}{HTML}{555555}
+% Secciones con línea, como en los demás informes del curso
+\titleformat{\section}{\large\bfseries}{\thesection.}{.6em}{}[\vspace{2pt}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{18pt plus 3pt}{9pt}\titlespacing*{\subsection}{0pt}{13pt plus 2pt}{5pt}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=5pt}
+\setlist{itemsep=2pt,topsep=3pt,parsep=2pt}\setlist[enumerate]{label=\textbf{\arabic*.}}
+\setlength{\parskip}{6pt plus 1pt}\setlength{\parindent}{0pt}
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}\renewcommand{\arraystretch}{1.28}
+\newcommand{\cab}[1]{\textcolor{white}{\bfseries #1}}
+\renewcommand{\cftsecaftersnum}{.}\renewcommand{\cftsubsecaftersnum}{.}\setlength{\cftbeforesecskip}{8pt}\setlength{\cftbeforesubsecskip}{2pt}
+\setlength{\tabcolsep}{5pt}
+% Flotantes: el texto llena la página y no quedan huecos
+\renewcommand{\topfraction}{.92}\renewcommand{\bottomfraction}{.85}\renewcommand{\textfraction}{.06}\renewcommand{\floatpagefraction}{.85}
+\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{5}
+\setlength{\intextsep}{9pt plus 3pt}\setlength{\textfloatsep}{12pt plus 4pt}\setlength{\floatsep}{10pt plus 3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{suave}Aplicaciones de Elementos Finitos}
+\fancyhead[R]{\small\itshape\color{suave}Fundamento teórico --- Stent cardiovascular}
+\fancyfoot[C]{\small\thepage}
+\newcommand{\MPa}{\,\text{MPa}}\newcommand{\mm}{\,\text{mm}}
+\hypersetup{pdftitle={Fundamento teórico del modelo de stent},pdfauthor={David Santiago Pirateque Suárez, Samuel Esteban Bermudez Villarreal},pdflang={es}}
+\setlength{\cftsecnumwidth}{2em}
+\begin{document}
+\newgeometry{hmargin=2.8cm,top=2.7cm,bottom=2.3cm}
+\begin{titlepage}\centering
+\rule{\linewidth}{1pt}\par\vspace{.6cm}
+\includegraphics[width=3.4cm]{escudo}\par\vspace{.55cm}
+{\large\bfseries Universidad Nacional de Colombia\par}\vspace{3pt}
+{\color{suave}Facultad de Ingeniería\\ Departamento de Ingeniería Mecánica y Mecatrónica\par}\vspace{.8cm}
+\rule{\linewidth}{.4pt}\par\vspace{.7cm}
+{\large\color{suave}Effect of Stent Placement in Increasing Blood Flow\par}\vspace{9pt}
+{\LARGE\bfseries Fundamento teórico\\[5pt] del modelo\par}\vspace{11pt}
+{\color{suave}Ecuaciones, deducciones y comprobaciones\par}\vspace{.8cm}
+\rule{\linewidth}{.4pt}\par\vspace{.7cm}
+\begin{minipage}[t]{.47\linewidth}\vspace{0pt}\centering\small
+\textbf{Docentes:}\\[6pt] David Felipe Torres Arce\\[5pt] Diego Alexander Garzón Alvarado
+\end{minipage}\hfill\begin{minipage}[t]{1pt}\vspace{0pt}\rule{.8pt}{2.6cm}\end{minipage}\hfill
+\begin{minipage}[t]{.47\linewidth}\vspace{0pt}\centering\small
+\textbf{Estudiantes:}\\[6pt] David Santiago Pirateque Suárez\\ {\footnotesize\ttfamily dpirateque@unal.edu.co}\\[5pt] Samuel Esteban Bermudez Villarreal\\ {\footnotesize\ttfamily sabermudezv@unal.edu.co}
+\end{minipage}\par\vspace{.6cm}
+\vfill
+\rule{\linewidth}{.4pt}\par\vspace{5pt}
+{\small\color{suave}\textbf{Asignatura:} Aplicaciones de Elementos Finitos, 2026-1\par\vspace{9pt}
+\textbf{Fecha:} diciembre de 2026\par}\vspace{5pt}
+\rule{\linewidth}{1pt}
+\end{titlepage}
+\restoregeometry
+\pagenumbering{roman}\setcounter{page}{1}
+\section*{Propósito}
+Este documento explica las ecuaciones que hay detrás del modelo de stent: de dónde salen, qué supone cada una y dónde se usa en ANSYS o en Python. Complementa el informe, que presenta el modelo y los resultados.
+
+Cada tema termina, cuando es posible, con una comprobación numérica hecha con el mismo código del proyecto. La tabla~\ref{tab:comprobaciones} las reúne.
+
+\section*{Índice}
+{\setlength{\parskip}{0pt}\makeatletter\@starttoc{toc}\makeatother}
+\clearpage\pagenumbering{arabic}
+
+\section{Cinemática de grandes deformaciones}
+Las secciones 1 a 4 siguen la notación de Holzapfel~\cite{holzapfel} y Simo y Hughes~\cite{simo}; la de contacto, la de Wriggers~\cite{wriggers}.
+
+Un punto que al inicio está en $\bm X$ pasa a $\bm x=\bm X+\bm u$. El gradiente de deformación mide cómo cambia un segmento muy pequeño alrededor de ese punto:
+\begin{equation}
+\bm F=\frac{\partial\bm x}{\partial\bm X}=\bm I+\nabla_{\!X}\bm u,\qquad J=\det\bm F=\frac{dv}{dV}.
+\end{equation}
+$J$ es el cambio de volumen: vale 1 si el material es incompresible. $\bm F$ también incluye giros, que no producen esfuerzo. Para quitarlos se usa el tensor de Cauchy--Green por la izquierda, $\bm b=\bm F\bm F^{T}$. Sus valores propios son $\lambda_1^2,\lambda_2^2,\lambda_3^2$, donde cada $\lambda_i$ es un alargamiento principal: la longitud final dividida entre la inicial. Con ellos se define la deformación logarítmica, $\varepsilon_i=\ln\lambda_i$.
+
+\textbf{Por qué hace falta.} Con el balón inflado, la pared interna pasa de 1,6 a 1,93\mm. En la circunferencia eso es $\lambda_\theta=1{,}21$. La deformación lineal, 0,21, y la logarítmica, 0,19, ya difieren un 10\,\%, y el espesor de la pared baja un 17\,\% en esa zona. Escribir el equilibrio sobre la geometría inicial daría un error apreciable.
+
+\section{Equilibrio y forma débil}
+En la configuración deformada, sin inercia ni peso, el equilibrio es $\nabla\cdot\bm\sigma=\bm 0$. Se multiplica por un desplazamiento virtual $\delta\bm u$, que es nulo donde el desplazamiento está impuesto, y se integra en el volumen:
+\begin{equation}
+\int_v(\nabla\cdot\bm\sigma)\cdot\delta\bm u\,dv=0 .
+\end{equation}
+Con la identidad $\nabla\cdot(\bm\sigma\,\delta\bm u)=(\nabla\cdot\bm\sigma)\cdot\delta\bm u+\bm\sigma:\nabla\delta\bm u$ y el teorema de la divergencia,
+\begin{equation}
+\int_v\bm\sigma:\delta\bm\varepsilon\,dv=\int_a\bm t\cdot\delta\bm u\,da,\qquad \delta\bm\varepsilon=\tfrac12\left(\nabla\delta\bm u+\nabla\delta\bm u^{T}\right),
+\end{equation}
+donde se usó que $\bm\sigma$ es simétrico. Sobre la pared interna, la tracción es la presión del balón, $\bm t=-p\,\bm n$. El trabajo del contacto se suma aparte (sección~\ref{sec:contacto}). La ventaja de esta forma es que solo pide primeras derivadas del desplazamiento, de modo que basta con funciones continuas a trozos.
+
+\textbf{La presión sigue a la pared.} La normal $\bm n$ y el área $da$ son las de la geometría deformada. Al crecer el radio crece el área, y con ella la fuerza total, aunque $p$ no cambie.
+
+\section{Solución del sistema no lineal}
+\subsection{Newton--Raphson}
+Al interpolar el desplazamiento con funciones de forma, la forma débil se convierte en un sistema $\bm R(\bm u)=\bm F_\text{ext}(\bm u)-\bm F_\text{int}(\bm u)=\bm 0$. No es lineal, así que se resuelve por aproximaciones. En cada iteración,
+\begin{equation}
+\bm K_T(\bm u_i)\,\Delta\bm u=\bm R(\bm u_i),\qquad \bm u_{i+1}=\bm u_i+s\,\Delta\bm u,\qquad \bm K_T=-\frac{\partial\bm R}{\partial\bm u}.
+\end{equation}
+La matriz tangente tiene cuatro aportes:
+\begin{equation}
+\bm K_T=\underbrace{\int_v\bm B^{T}\bm c\,\bm B\,dv}_{\text{material}}+\underbrace{\int_v\bm G^{T}\bm\sigma\,\bm G\,dv}_{\text{geométrico}}+\bm K_\text{presión}+\bm K_\text{contacto}.
+\end{equation}
+El término geométrico recoge el efecto del esfuerzo presente sobre la rigidez, y el de presión aparece porque la carga cambia con la forma. El factor $s\le 1$ es la búsqueda lineal: recorta el avance cuando el paso completo empeoraría el equilibrio.
+
+Se acepta la solución cuando $\lVert\bm R\rVert$ es menor que una fracción de la fuerza de referencia. Esa fracción es 0,5\,\%, el valor por defecto; con la placa densa y acero elastoplástico se usó 1\,\%.
+
+\subsection{Subpasos y estabilización}
+La carga se aplica en incrementos. Si uno no converge, ANSYS lo divide y vuelve a intentar. En el paso 4 se agrega además un amortiguador numérico en cada nodo, con una fuerza proporcional a la velocidad aparente:
+\begin{equation}
+\bm F_\text{est}=c\,\bm M^{*}\frac{\Delta\bm u}{\Delta t}.
+\end{equation}
+Donde el modelo es estable, $\Delta\bm u$ es pequeño y el término casi no actúa. Donde un punto salta de golpe, lo frena. El programa calcula $c$ a partir de la relación entre la energía disipada y la energía de deformación, que aquí se fijó en 0,1 como máximo previsto, igual que en el caso de referencia~\cite{showcase,estab}.
+
+\subsection{Descarga con inercia}\label{sec:inercia}
+Con la placa densa la estabilización no alcanzó. El alambre se aplasta a saltos, y en cada salto $\bm K_T$ deja de ser definida positiva: no hay un equilibrio estático cercano al que llegar. En esa descarga se agregó la inercia, con el método de Euler implícito:
+\begin{gather}
+\bm M\,\bm a+\bm f_\text{int}(\bm u)=\bm f_\text{ext},\qquad \bm a\approx\frac{1}{\Delta t}\left(\frac{\bm u_{n+1}-\bm u_n}{\Delta t}-\bm v_n\right),\\
+\left(\frac{\bm M}{\Delta t^2}+\bm K_T\right)\Delta\bm u=\bm R .
+\end{gather}
+El término $\bm M/\Delta t^2$ es definido positivo y crece al acortar el paso. Con un $\Delta t$ suficientemente pequeño, el sistema se puede resolver aunque $\bm K_T$ no ayude. El método además disipa las vibraciones.
+
+La masa se multiplicó por $10^4$ para que esto funcione con pasos razonables. Es un recurso numérico, y solo es válido si la inercia casi no participa en el resultado. Por eso se comparó la energía cinética con la de deformación: como máximo fue 0,3\,\%, y al final 0,009\,\%.
+
+\section{Materiales}
+\subsection{Placa}
+Es elástica lineal: $\bm\sigma=\lambda\,\mathrm{tr}(\bm\varepsilon)\,\bm I+2\mu\,\bm\varepsilon$, con
+\begin{equation}
+\lambda=\frac{E\nu}{(1+\nu)(1-2\nu)},\qquad \mu=\frac{E}{2(1+\nu)}.
+\end{equation}
+Como las deformaciones no son pequeñas, el modelo 1D usa la deformación logarítmica. Con $\nu=0{,}49$, $\lambda$ es 49 veces $\mu$: la placa casi no cambia de volumen y eso obliga a cuidar el elemento (sección~\ref{sec:bloqueo}).
+
+\subsection{Arteria: de la energía al esfuerzo}
+Un material hiperelástico se define por su energía de deformación. La parte de forma se separa de la de volumen con los alargamientos $\bar\lambda_i=J^{-1/3}\lambda_i$, y los invariantes son
+\begin{equation}
+\bar I_1=\bar\lambda_1^2+\bar\lambda_2^2+\bar\lambda_3^2,\qquad \bar I_2=\bar\lambda_1^{-2}+\bar\lambda_2^{-2}+\bar\lambda_3^{-2}.
+\end{equation}
+La energía es la de Mooney--Rivlin de cinco parámetros:
+\begin{equation}
+W=C_{10}(\bar I_1-3)+C_{01}(\bar I_2-3)+C_{20}(\bar I_1-3)^2+C_{11}(\bar I_1-3)(\bar I_2-3)+\frac{1}{D_1}(J-1)^2 .
+\end{equation}
+El esfuerzo principal de Cauchy sale de derivarla:
+\begin{equation}
+\sigma_i=\frac{\lambda_i}{J}\frac{\partial W}{\partial\lambda_i}.
+\end{equation}
+Con $W_1=\partial W/\partial\bar I_1=C_{10}+2C_{20}(\bar I_1-3)+C_{11}(\bar I_2-3)$ y $W_2=\partial W/\partial\bar I_2=C_{01}+C_{11}(\bar I_1-3)$, el resultado es
+\begin{equation}
+\sigma_i=\underbrace{\frac{2}{J}\left[W_1\bar\lambda_i^2-W_2\bar\lambda_i^{-2}-\frac13\sum_{j}\left(W_1\bar\lambda_j^2-W_2\bar\lambda_j^{-2}\right)\right]}_{\text{cambio de forma}}+\underbrace{\frac{2}{D_1}(J-1)}_{\text{cambio de volumen}} .\label{eq:sigma}
+\end{equation}
+
+\textbf{Comprobación.} La ecuación~\eqref{eq:sigma} es la que usa el programa en Python. Se comparó con la derivada numérica de $W$ en 200 estados al azar y coincide hasta el error de redondeo ($6\times10^{-15}$).
+
+\textbf{Rigidez inicial.} Para deformaciones pequeñas, $\mu_0=2(C_{10}+C_{01})=0{,}0433\MPa$ y $\kappa_0=2/D_1=1{,}08\MPa$, que equivalen a $E_0=0{,}128\MPa$ y $\nu_0=0{,}48$. La placa del caso base es entonces 17 veces más rígida que la arteria en reposo. Al estirarse, la arteria se endurece mucho (tabla~\ref{tab:arteria}).
+
+\begin{table}[!htb]\centering\footnotesize
+\rowcolors{2}{white}{franja}
+\begin{tabular}{lccccc}\toprule\rowcolor{carbon}
+\cab{Alargamiento} & \cab{1,01} & \cab{1,05} & \cab{1,10} & \cab{1,20} & \cab{1,30}\\\midrule
+Esfuerzo (MPa) & 0,0013 & 0,0120 & 0,0509 & 0,2319 & 0,5122\\
+Esfuerzo / deformación (MPa) & 0,13 & 0,24 & 0,51 & 1,16 & 1,71\\\bottomrule
+\end{tabular}\caption{Respuesta de la arteria estirada en una sola dirección, calculada con la ecuación~\eqref{eq:sigma}.}\label{tab:arteria}\end{table}
+
+\subsection{Stent: plasticidad}
+El acero es elástico mientras el esfuerzo equivalente de von Mises no llega a la fluencia:
+\begin{equation}
+f=\sqrt{\tfrac32\,\bm s:\bm s}-\left(\sigma_y+H\bar\varepsilon^{p}\right)\le 0,\qquad \dot{\bm\varepsilon}^{p}=\dot\gamma\,\frac{3\,\bm s}{2\,\sigma_\text{eq}},\qquad \dot\gamma\ge0,\quad \dot\gamma f=0,
+\end{equation}
+donde $\bm s$ es la parte del esfuerzo que cambia la forma. El modelo bilineal se define con $\sigma_y=207\MPa$ y el módulo tangente $E_T=692\MPa$, y $H=E\,E_T/(E-E_T)=694\MPa$. Como $E_T$ es apenas el 0,35\,\% de $E$, una vez que el alambre cede casi no gana resistencia.
+
+\textbf{Qué aguanta el alambre.} En una sección circular de diámetro $d=0{,}1\mm$ sometida a flexión, la superficie empieza a ceder con $M_y=\pi d^3\sigma_y/32=0{,}0203\,\text{N\,mm}$ y toda la sección cede con $M_p=d^3\sigma_y/6=0{,}0345\,\text{N\,mm}$, 1,70 veces más. Pasado ese punto, el alambre dobla en las coronas como si tuviera una bisagra.
+
+\section{Elementos finitos}
+\subsection{Hexaedro de 8 nodos y bloqueo volumétrico}\label{sec:bloqueo}
+El desplazamiento se interpola con $N_a=\frac18(1+\xi_a\xi)(1+\eta_a\eta)(1+\zeta_a\zeta)$. En un material casi incompresible, exigir $J\approx1$ en los 8 puntos de integración deja al elemento sin libertad para deformarse: da una respuesta demasiado rígida, el llamado bloqueo volumétrico. Se evita de dos maneras~\cite{hiper}.
+
+\textbf{Placa: método B-bar.} La parte volumétrica de la deformación se reemplaza por su promedio en el elemento:
+\begin{equation}
+\bar{\bm B}=\bm B_\text{dev}+\frac{1}{V_e}\int_{V_e}\bm B_\text{vol}\,dV .
+\end{equation}
+La incompresibilidad se exige una vez por elemento y no ocho.
+
+\textbf{Arteria: formulación mixta.} La presión hidrostática $\bar P$ se vuelve una incógnita más, con su propia ecuación:
+\begin{equation}
+\int_v\left(\bm\sigma_\text{dev}+\bar P\,\bm I\right):\delta\bm\varepsilon\,dv=\delta W_\text{ext},\qquad \int_V\delta\bar P\left[\frac{2}{D_1}(J-1)-\bar P\right]dV=0 .
+\end{equation}
+La matriz de cada elemento toma la forma
+\begin{equation}
+\begin{bmatrix}\bm K_{uu}&\bm K_{uP}\\\bm K_{Pu}&\bm K_{PP}\end{bmatrix}\begin{bmatrix}\Delta\bm u\\\Delta\bar P\end{bmatrix}=\begin{bmatrix}\bm R_u\\\bm R_P\end{bmatrix}.
+\end{equation}
+
+\subsection{Viga de Timoshenko}
+El alambre se modela con BEAM188. Cada punto del eje tiene tres desplazamientos y tres giros. Las secciones se mantienen planas, pero no necesariamente perpendiculares al eje:
+\begin{equation}
+\gamma=\frac{dw}{dx}-\theta,\qquad \kappa=\frac{d\theta}{dx},\qquad M=\int_A\sigma\,y\,dA .
+\end{equation}
+La sección se divide en celdas y el esfuerzo se evalúa en cada una. Así el programa sigue el avance de la fluencia desde la superficie hacia el centro.
+
+\section{Contacto}\label{sec:contacto}
+Sea $g_n$ la separación entre el eje del alambre y la pared, y $p_n$ la presión de contacto. Sin fricción se debe cumplir
+\begin{equation}
+g_n\ge0,\qquad p_n\ge0,\qquad g_n\,p_n=0 .
+\end{equation}
+O hay separación, o hay fuerza, pero no las dos. Es una condición de sí o no, y por eso la rigidez cambia de golpe. Se usaron dos maneras de imponerla~\cite{contacto}:
+\begin{itemize}
+\item \textbf{Lagrange normal.} $p_n$ es una incógnita del sistema. No hay penetración, pero un punto puede pasar de abierto a cerrado en cada iteración sin estabilizarse.
+\item \textbf{Lagrange aumentado.} $p_n=\lambda_k+k_n\,\langle-g_n\rangle$. Se permite una penetración pequeña, que hace gradual el paso de abierto a cerrado, y $\lambda_k$ se corrige hasta que la penetración queda bajo un límite, aquí 0,005\mm.
+\end{itemize}
+La rigidez $k_n$ la calcula ANSYS a partir de la rigidez del material que está debajo. Con la placa densa queda 5,5 veces más alta (12/2,19) y el cambio de abierto a cerrado se vuelve más brusco. Bajarla facilita la convergencia sin cambiar el resultado, siempre que la penetración siga dentro del límite.
+
+\section{El vaso como cilindro de dos capas}
+Antes del contacto y lejos de los extremos, el vaso solo se mueve en dirección radial. Con $u(R)$ el desplazamiento y sin acortamiento,
+\begin{equation}
+\lambda_r=1+\frac{du}{dR},\qquad\lambda_\theta=1+\frac uR,\qquad\lambda_z=1 .
+\end{equation}
+El equilibrio radial y su forma débil, con los esfuerzos nominales $P_i=J\sigma_i/\lambda_i$, son
+\begin{equation}
+\frac{dP_r}{dR}+\frac{P_r-P_\theta}{R}=0\quad\Longrightarrow\quad\int_{R_i}^{R_o}\left(P_r\frac{d\,\delta u}{dR}+P_\theta\frac{\delta u}{R}\right)R\,dR=p\,(R_i+u_i)\,\delta u_i .
+\end{equation}
+
+\textbf{Comprobación con la solución de Lamé.} Para una presión muy pequeña, cada capa es elástica lineal y la solución exacta es $u=A\,r+B/r$. Las cuatro constantes salen de la presión en $R_i$, la superficie libre en $R_o$ y la continuidad de $u$ y $\sigma_r$ en la interfaz. Con $p=10^{-6}\MPa$, el programa difiere de esa solución 0,0002\,\% en la placa del caso base y 0,00003\,\% en la densa.
+
+\begin{table}[!htb]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\rowcolors{2}{white}{franja}
+\begin{tabular}{llccccc}\toprule\rowcolor{carbon}
+\cab{Caso} & \cab{Punto} & \cab{$\lambda_r$} & \cab{$\lambda_\theta$} & \cab{$\sigma_r$} & \cab{$\sigma_\theta$} & \cab{$\sigma_z$}\\\midrule
+Base, 0,10\MPa & Placa, cara interna & 0,833 & 1,206 & $-0{,}097$ & 0,447 & 0,171\\
+Base, 0,10\MPa & Arteria, cara interna & 0,921 & 1,126 & $-0{,}012$ & 0,099 & 0,031\\
+Densa, 0,35\MPa & Placa, cara interna & 0,927 & 1,135 & $-0{,}343$ & 1,524 & 0,354\\
+Densa, 0,35\MPa & Arteria, cara interna & 0,934 & 1,091 & $-0{,}006$ & 0,050 & 0,018\\\bottomrule
+\end{tabular}\caption{Alargamientos y esfuerzos (MPa) con el balón inflado, en el punto de integración más cercano a cada cara.}\label{tab:capas}\end{table}
+
+La placa hace casi todo el trabajo (tabla~\ref{tab:capas}). En la cara interna el esfuerzo radial es prácticamente $-p$, como exige la condición de contorno.
+
+\section{Equilibrio entre el vaso y el stent}\label{sec:curva}
+Al desinflar el balón, el stent carga lo que el tejido empuja y la sangre no sostiene. Si $p_t(r)$ es la presión que necesita el tejido para quedar abierto en el radio $r$, la presión sobre el stent es
+\begin{equation}
+p_s(r)=p_t(r)-p_\text{sangre},\qquad p_\text{sangre}=0{,}0133\MPa .\label{eq:ps}
+\end{equation}
+$p_t(r)$ sale del modelo 1D. La figura~\ref{fig:curva} muestra $p_s$ para las dos placas, con el radio medio que dio ANSYS en la zona central de cada stent.
+
+\begin{figure}[!htb]\centering\includegraphics[width=.8\linewidth]{carga-stent}
+\caption{Presión que el tejido ejerce sobre el stent según el radio en que quede abierto.}\label{fig:curva}\end{figure}
+
+\begin{table}[!htb]\centering\footnotesize
+\rowcolors{2}{white}{franja}
+\begin{tabular}{lcc}\toprule\rowcolor{carbon}
+\cab{Stent} & \cab{Radio (mm)} & \cab{Presión (MPa)}\\\midrule
+Acero elástico & 1,732 & 0,032\\
+Acero elastoplástico & 1,726 & 0,030\\
+Nitinol & 1,711 & 0,025\\\midrule
+Acero elastoplástico, placa densa & 1,627 & 0,038\\\bottomrule
+\end{tabular}\caption{Radio en el centro y carga estimada con la ecuación~\eqref{eq:ps}. Las tres primeras filas son de la placa del caso base.}\label{tab:ps}\end{table}
+
+Dos conclusiones:
+\begin{itemize}
+\item El Nitinol queda en un radio menor porque cede más, y por eso recibe menos carga (tabla~\ref{tab:ps}).
+\item Mantener la placa densa en 1,75\mm\ exigiría 0,243\MPa, unas ocho veces la carga con la que el alambre del caso base ya cedió. El stent se tiene que aplastar hasta un radio donde el tejido empuje menos. Sin stent, esa placa vuelve a 1,607\mm. ANSYS dio 1,627\mm\ en el centro, donde el tejido empuja 0,038\MPa: cerca de lo que ese alambre soporta en el caso base.
+\end{itemize}
+Es una estimación: supone una pared uniforme y no ve cómo el tejido se mete entre los alambres.
+
+\section{Caudal}
+Para un fluido newtoniano en flujo laminar, el equilibrio de un cilindro de fluido de radio $s$ da el esfuerzo cortante $\tau=s\,\Delta P/(2L)$. Con $\tau=-\mu\,dv/ds$ y $v(r)=0$,
+\begin{equation}
+v(s)=\frac{\Delta P}{4\mu L}\left(r^2-s^2\right),\qquad Q=\int_0^r v\,2\pi s\,ds=\frac{\pi r^4\Delta P}{8\mu L}.
+\end{equation}
+Para la misma caída de presión, el caudal depende de $r^4$. De 1,635 a 1,731\mm\ el aumento es $(1{,}731/1{,}635)^4-1=0{,}25$, es decir, 25\,\%. La sangre no es exactamente newtoniana y el flujo es pulsante, así que el valor es una referencia.
+
+\section{Resumen de comprobaciones}
+\begin{table}[!htb]\centering\footnotesize
+\rowcolors{2}{white}{franja}
+\begin{tabularx}{\linewidth}{Xll}\toprule\rowcolor{carbon}
+\cab{Qué se comprobó} & \cab{Contra qué} & \cab{Diferencia}\\\midrule
+Esfuerzo de la arteria, ecuación~\eqref{eq:sigma} & Derivada numérica de $W$ & $6\times10^{-15}$\\
+Modelo 1D, presión muy pequeña & Solución de Lamé para dos capas & 0,0002\,\%\\
+Modelo 1D, balón del caso base & ANSYS, zona central & $-1{,}6$\,\%\\
+Modelo 1D, balón de la placa densa & ANSYS, zona central & $-2{,}2$\,\%\\
+ANSYS, desplazamiento con el stent & Archivo original de ANSYS & $-3{,}0$\,\%\\
+Cuarto de tubo, radio con placa densa & Tubo completo & menos de 0,1\,\%\\\bottomrule
+\end{tabularx}\caption{Comprobaciones de la teoría y de los modelos.}\label{tab:comprobaciones}\end{table}
+
+El script \texttt{comprobaciones.py} repite las dos primeras.
+
+{\small Este documento se desarrolló con apoyo de Claude (Anthropic) en las deducciones, las comprobaciones y la redacción.}
+
+{\footnotesize\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{showcase} ANSYS, Inc. \emph{Mechanical APDL Technology Showcase: Example Problems}, cap.~25, ``Cardiovascular Stent Simulation''.
+\bibitem{hiper} ANSYS, Inc. \emph{Mechanical APDL Theory Reference}, sec.~4.6, ``Hyperelasticity'', y sec.~3.6, ``General Element Formulations''. \href{https://ansyshelp.ansys.com}{ansyshelp.ansys.com}.
+\bibitem{contacto} ANSYS, Inc. \emph{Mechanical User's Guide}, ``Contact Formulation Theory''. \href{https://ansyshelp.ansys.com}{ansyshelp.ansys.com}.
+\bibitem{estab} ANSYS, Inc. \emph{Mechanical APDL Structural Analysis Guide}, sec.~8.11, ``Unstable Structures''. \href{https://ansyshelp.ansys.com}{ansyshelp.ansys.com}.
+\bibitem{holzapfel} G. A. Holzapfel. \emph{Nonlinear Solid Mechanics: A Continuum Approach for Engineering}. Wiley, 2000.
+\bibitem{simo} J. C. Simo y T. J. R. Hughes. \emph{Computational Inelasticity}. Springer, 1998.
+\bibitem{wriggers} P. Wriggers. \emph{Computational Contact Mechanics}, 2.ª ed. Springer, 2006.
+\end{thebibliography}}
+\end{document}
