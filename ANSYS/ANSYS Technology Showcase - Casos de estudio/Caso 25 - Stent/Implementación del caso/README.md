@@ -19,6 +19,14 @@ Se implementó en ANSYS Mechanical el caso 25 de la *Technology Showcase*: la im
 
 Como extensión se evaluó el efecto del material del stent, de la fluencia del acero y de la rigidez de la placa, y se propuso un diseño para una lesión calcificada: cobalto-cromo L605, alambre de 0,13 mm y radio nominal de 1,72 mm, con la placa modificada antes de la implantación. Un modelo propio en Python, de una dimensión, verifica la etapa del balón.
 
+## Abstract
+
+Case 25 of the ANSYS *Technology Showcase*, the implantation of a stent in a coronary artery with plaque, was implemented in ANSYS Mechanical. The problem involves large deformations, hyperelasticity and contact. The model uses the geometry, connections, contact definition and mesh of the original input file and reproduces its artery displacement to within 0.4 %. A convergence study with three meshes shows that the lumen radius changes by 0.3 % in the last refinement.
+
+As an extension, the effects of the stent material, the yielding of the steel and the plaque stiffness were evaluated, and a design was proposed for a calcified lesion: L605 cobalt-chromium, a 0.13 mm wire and a nominal radius of 1.72 mm, with the plaque modified before implantation. This design increases the flow rate by 24 %, shows no yielding and has a fatigue safety factor of 2.28 for 4 × 10⁸ cycles. A one-dimensional in-house Python model verifies the balloon stage to within about 2 % of ANSYS.
+
+**Resultados principales**
+
 | Resultado | Valor |
 |---|---|
 | Diferencia con el archivo original de ANSYS, desplazamiento de la arteria | 0,4 % o menos |
