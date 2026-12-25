@@ -228,7 +228,10 @@ El modelo se resolvió con tres mallas. Entre la gruesa y la fina, el número de
 
 <div align="center">
 
-![Resultados con las tres mallas](Figuras/convergencia-malla.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/convergencia-malla-oscuro.png">
+  <img alt="Resultados con las tres mallas" src="Figuras/convergencia-malla.png">
+</picture>
 
 </div>
 
@@ -254,7 +257,10 @@ El modelo se resolvió con tres mallas. Entre la gruesa y la fina, el número de
 
 <div align="center">
 
-![Comparación de este modelo con el archivo original y con lo publicado](Figuras/comparacion-showcase.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/comparacion-showcase-oscuro.png">
+  <img alt="Comparación de este modelo con el archivo original y con lo publicado" src="Figuras/comparacion-showcase.png">
+</picture>
 
 </div>
 
@@ -317,7 +323,10 @@ El caudal se estima con la ley de Poiseuille, $Q\propto r^4$, con la misma caíd
 
 <div align="center">
 
-![Acero frente a Nitinol](Figuras/acero-nitinol.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/acero-nitinol-oscuro.png">
+  <img alt="Acero frente a Nitinol" src="Figuras/acero-nitinol.png">
+</picture>
 
 </div>
 
@@ -349,7 +358,10 @@ En el modelo de la Showcase el alambre alcanza 606 MPa. El límite de fluencia d
 
 <div align="center">
 
-![Acero elástico lineal y elastoplástico](Figuras/acero-que-cede.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/acero-que-cede-oscuro.png">
+  <img alt="Acero elástico lineal y elastoplástico" src="Figuras/acero-que-cede.png">
+</picture>
 
 </div>
 
@@ -379,7 +391,10 @@ En el modelo de la Showcase el alambre alcanza 606 MPa. El límite de fluencia d
 
 <div align="center">
 
-![Placa normal y placa densa](Figuras/placa-densa.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/placa-densa-oscuro.png">
+  <img alt="Placa normal y placa densa" src="Figuras/placa-densa.png">
+</picture>
 
 </div>
 
@@ -414,7 +429,10 @@ Se evaluaron dos alternativas, por separado y combinadas:
 
 <div align="center">
 
-![Seis combinaciones de placa, metal, diámetro del alambre y radio nominal](Figuras/solucion-placa-densa.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/solucion-placa-densa-oscuro.png">
+  <img alt="Seis combinaciones de placa, metal, diámetro del alambre y radio nominal" src="Figuras/solucion-placa-densa.png">
+</picture>
 
 </div>
 
@@ -436,7 +454,10 @@ Para eliminar la fluencia se evaluaron dos variables de diseño sobre la placa m
 
 <div align="center">
 
-![Cuatro combinaciones de diámetro del alambre y radio nominal](Figuras/seleccion-del-diseno.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/seleccion-del-diseno-oscuro.png">
+  <img alt="Cuatro combinaciones de diámetro del alambre y radio nominal" src="Figuras/seleccion-del-diseno.png">
+</picture>
 
 </div>
 
