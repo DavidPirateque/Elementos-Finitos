@@ -4,7 +4,7 @@
 
 [Elementos Finitos](../../../..) / [ANSYS](../../..) / [ANSYS Technology Showcase: casos de estudio](../..) / [Caso 25 - Stent](..) / **Reconstrucción independiente del caso**
 
-Samuel Esteban Bermudez Villarreal y David Santiago Pirateque Suárez
+David Santiago Pirateque Suárez y Samuel Esteban Bermudez Villarreal
 
 > **Estado: en actualización.** Parte de las corridas de esta carpeta está pendiente de repetirse, de modo que sus resultados pueden cambiar. Los resultados vigentes del proyecto están en [implementación del caso](../Implementaci%C3%B3n%20del%20caso).
 
