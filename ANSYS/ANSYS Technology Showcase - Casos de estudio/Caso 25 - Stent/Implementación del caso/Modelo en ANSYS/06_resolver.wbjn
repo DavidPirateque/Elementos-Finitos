@@ -1,0 +1,8 @@
+# encoding: utf-8
+# Resuelve el bloque de la replica exacta en Mechanical y guarda el proyecto
+DIR = r"D:\Proyecto - Elementos Finitos\Stent desde cero"
+sis = [x for x in GetAllSystems() if x.DisplayText == "Replica exacta del Showcase"][0]
+mod = sis.GetContainer(ComponentName="Model")
+mod.Edit()
+mod.SendCommand(Language="Python", Command=open(DIR + r"\scripts\05_resolver.py").read())
+Save(Overwrite=True)

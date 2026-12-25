@@ -1,0 +1,19 @@
+# encoding: utf-8
+# Abre Mechanical en el bloque de la replica exacta y arma el modelo (sin resolver)
+import traceback
+DIR = r"D:\Proyecto - Elementos Finitos\Stent desde cero"
+LOG = open(DIR + r"\log_proyecto_exacto.txt", "a")
+try:
+    sis = [x for x in GetAllSystems() if x.DisplayText == "Replica exacta del Showcase"][0]
+    sis.GetComponent(Name="Model").Refresh()
+    LOG.write("modelo actualizado\n"); LOG.flush()
+    mod = sis.GetContainer(ComponentName="Model")
+    mod.Edit()
+    LOG.write("mechanical abierto\n"); LOG.flush()
+    mod.SendCommand(Language="Python", Command=open(DIR + r"\scripts\03_modelo.py").read())
+    LOG.write("modelo armado\n"); LOG.flush()
+    Save(Overwrite=True)
+    LOG.write("guardado\n")
+except:
+    LOG.write(traceback.format_exc())
+LOG.close()

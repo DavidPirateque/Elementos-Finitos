@@ -1,0 +1,56 @@
+# encoding: utf-8
+# Corre los casos de la replica exacta, uno tras otro. Cada uno queda en su propio bloque de Workbench, con su geometria, su malla y sus resultados
+import traceback, os
+DIR = r"D:\Proyecto - Elementos Finitos\Stent desde cero"
+S = DIR + r"\scripts"
+def log(t):
+    f = open(DIR + r"\log_cola.txt", "a"); f.write(str(t) + "\n"); f.close()
+BASE = dict(resolver=True, circ=30, rad=3, ax=100, sesgo=True, stent="Acero 316L", aumentado=False, plastico=False, densa=False)
+CASOS = [
+    ("exacta_gruesa", "Replica exacta, malla gruesa", dict(circ=20, rad=2, ax=66)),
+    ("exacta_fina", "Replica exacta, malla fina", dict(circ=44, rad=4, ax=150)),
+    ("exacta_nitinol", "Replica exacta, Nitinol", dict(stent="Nitinol austenita")),
+    ("exacta_plastico", "Replica exacta, acero elastoplastico", dict(plastico=True)),
+    ("exacta_densa", "Replica exacta, placa densa", dict(plastico=True, densa=True))]
+def corre(mod, caso, d):
+    mod.SendCommand(Language="Python", Command="CASO = %r\nEXACTO = True\nP = %r\n" % (caso, d) + open(S + r"\07_caso.py").read())
+sis = dict((x.DisplayText, x) for x in GetAllSystems())
+abierto = None
+try:                                                     # el bloque A ya esta guardado: se cierra su ventana para liberar memoria
+    sis["Stent en arteria con placa"].GetContainer(ComponentName="Model").Exit()
+except: log(traceback.format_exc())
+try:                                                     # figuras y tablas de la corrida base, ya resuelta
+    abierto = sis["Replica exacta del Showcase"].GetContainer(ComponentName="Model"); abierto.Edit()
+    d = dict(BASE); d["resolver"] = False
+    corre(abierto, "exacta_media", d); Save(Overwrite=True); log("exacta_media documentada")
+except: log(traceback.format_exc())
+for caso, nombre, cambios in CASOS:
+    if nombre in sis or os.path.exists(DIR + r"\parar.txt"): continue
+    try:
+        log("inicio " + caso)
+        d = dict(BASE); d.update(cambios)
+        x = GetTemplate(TemplateName="Static Structural", Solver="ANSYS").CreateSystem()
+        x.DisplayText = nombre
+        geo = x.GetContainer(ComponentName="Geometry")
+        geo.GetGeometryProperties().GeometryImportLineBodies = True
+        geo.SetFile(FilePath=S + r"\geometria_exacta.scdocx")
+        x.GetComponent(Name="Model").Refresh()
+        mod = x.GetContainer(ComponentName="Model")
+        mod.Edit()
+        modelo = open(S + r"\03_modelo.py").read()
+        modelo = modelo.replace("log_modelo_exacto.txt", "log_modelo_%s.txt" % caso).replace(r"\replica_exacta_ds.dat", r"\modelo_%s_ds.dat" % caso)
+        mod.SendCommand(Language="Python", Command=modelo)
+        log("  modelo armado")
+        corre(mod, caso, d)
+        log("  resuelto y documentado")
+        Save(Overwrite=True)
+        log("  guardado")
+        if abierto is not None:                          # queda abierta la ventana del ultimo caso, para el pantallazo
+            try: abierto.Exit()
+            except: log(traceback.format_exc())
+        abierto = mod
+    except:
+        log(traceback.format_exc())
+        try: Save(Overwrite=True)
+        except: pass
+log("fin de la cola")

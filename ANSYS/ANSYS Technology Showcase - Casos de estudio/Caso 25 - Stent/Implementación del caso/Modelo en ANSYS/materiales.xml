@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EngineeringData version="19.4.0.79" versiondate="6/9/2017 12:12:00 PM">
+  <Notes></Notes>
+  <Materials>
+    <MatML_Doc>
+      <Material><BulkDetails><Name>Acero 316L</Name><Description>Stent. Elastico lineal (Technology Showcase, cap. 25)</Description>
+        <PropertyData property="prD"><Data format="string">-</Data>
+          <ParameterValue parameter="paD" format="float"><Data>8000</Data><Qualifier name="Variable Type">Dependent</Qualifier></ParameterValue></PropertyData>
+        <PropertyData property="prE"><Data format="string">-</Data>
+          <Qualifier name="Behavior">Isotropic</Qualifier><Qualifier name="Derive from">Young's Modulus and Poisson's Ratio</Qualifier>
+          <ParameterValue parameter="paE" format="float"><Data>2e+11</Data><Qualifier name="Variable Type">Dependent</Qualifier></ParameterValue>
+          <ParameterValue parameter="paN" format="float"><Data>0.3</Data><Qualifier name="Variable Type">Dependent</Qualifier></ParameterValue>
+          <ParameterValue parameter="paK" format="float"><Data>1.666666667e+11</Data><Qualifier name="Variable Type">Dependent</Qualifier></ParameterValue>
+          <ParameterValue parameter="paG" format="float"><Data>7.692307692e+10</Data><Qualifier name="Variable Type">Dependent</Qualifier></ParameterValue>
+          <ParameterValue parameter="paT" format="float"><Data>7.88860905221012e-31</Data><Qualifier name="Variable Type">Independent</Qualifier></ParameterValue></PropertyData>
+      </BulkDetails></Material>
+      <Material><BulkDetails><Name>Placa calcificada</Name><Description>Elastico lineal (Technology Showcase, cap. 25)</Description>
+        <PropertyData property="prD"><Data format="string">-</Data>
+          <ParameterValue parameter="paD" format="float"><Data>1450</Data><Qualifier name="Variable Type">Dependent</Qualifier></ParameterValue></PropertyData>
+        <PropertyData property="prE"><Data format="string">-</Data>
+          <Qualifier name="Behavior">Isotropic</Qualifier><Qualifier name="Derive from">Young's Modulus and Poisson's Ratio</Qualifier>
+          <ParameterValue parameter="paE" format="float"><Data>2190000</Data><Qualifier name="Variable Type">Dependent</Qualifier></ParameterValue>
+          <ParameterValue parameter="paN" format="float"><Data>0.49</Data><Qualifier name="Variable Type">Dependent</Qualifier></ParameterValue>
+          <ParameterValue parameter="paK" format="float"><Data>36500000</Data><Qualifier name="Variable Type">Dependent</Qualifier></ParameterValue>
+          <ParameterValue parameter="paG" format="float"><Data>734899.3289</Data><Qualifier name="Variable Type">Dependent</Qualifier></ParameterValue>
+          <ParameterValue parameter="paT" format="float"><Data>7.88860905221012e-31</Data><Qualifier name="Variable Type">Independent</Qualifier></ParameterValue></PropertyData>
+      </BulkDetails></Material>
+      <Material><BulkDetails><Name>Arteria Mooney-Rivlin</Name><Description>Hiperelastico de 5 parametros (Technology Showcase, cap. 25)</Description>
+        <PropertyData property="prD"><Data format="string">-</Data>
+          <ParameterValue parameter="paD" format="float"><Data>1066</Data><Qualifier name="Variable Type">Dependent</Qualifier></ParameterValue></PropertyData>
+        <PropertyData property="prM"><Data format="string">-</Data><Qualifier name="Definition Method">5 Parameter</Qualifier>
+          <ParameterValue parameter="paC10" format="float"><Data>18900</Data><Qualifier name="Variable Type">Dependent</Qualifier></ParameterValue>
+          <ParameterValue parameter="paC01" format="float"><Data>2750</Data><Qualifier name="Variable Type">Dependent</Qualifier></ParameterValue>
+          <ParameterValue parameter="paC20" format="float"><Data>590430</Data><Qualifier name="Variable Type">Dependent</Qualifier></ParameterValue>
+          <ParameterValue parameter="paC11" format="float"><Data>857200</Data><Qualifier name="Variable Type">Dependent</Qualifier></ParameterValue>
+          <ParameterValue parameter="paC02" format="float"><Data>0</Data><Qualifier name="Variable Type">Dependent</Qualifier></ParameterValue>
+          <ParameterValue parameter="paD1" format="float"><Data>1.847575058e-06</Data><Qualifier name="Variable Type">Dependent</Qualifier></ParameterValue>
+          <ParameterValue parameter="paT" format="float"><Data>7.88860905221012e-31</Data><Qualifier name="Variable Type">Independent</Qualifier></ParameterValue>
+          <ParameterValue parameter="paP" format="string"><Data>Mooney-Rivlin</Data></ParameterValue></PropertyData>
+      </BulkDetails></Material>
+      <Material><BulkDetails><Name>Nitinol austenita</Name><Description>Extension: stent de Nitinol, rama elastica</Description>
+        <PropertyData property="prD"><Data format="string">-</Data>
+          <ParameterValue parameter="paD" format="float"><Data>6450</Data><Qualifier name="Variable Type">Dependent</Qualifier></ParameterValue></PropertyData>
+        <PropertyData property="prE"><Data format="string">-</Data>
+          <Qualifier name="Behavior">Isotropic</Qualifier><Qualifier name="Derive from">Young's Modulus and Poisson's Ratio</Qualifier>
+          <ParameterValue parameter="paE" format="float"><Data>7.5e+10</Data><Qualifier name="Variable Type">Dependent</Qualifier></ParameterValue>
+          <ParameterValue parameter="paN" format="float"><Data>0.33</Data><Qualifier name="Variable Type">Dependent</Qualifier></ParameterValue>
+          <ParameterValue parameter="paK" format="float"><Data>7.352941176e+10</Data><Qualifier name="Variable Type">Dependent</Qualifier></ParameterValue>
+          <ParameterValue parameter="paG" format="float"><Data>2.819548872e+10</Data><Qualifier name="Variable Type">Dependent</Qualifier></ParameterValue>
+          <ParameterValue parameter="paT" format="float"><Data>7.88860905221012e-31</Data><Qualifier name="Variable Type">Independent</Qualifier></ParameterValue></PropertyData>
+      </BulkDetails></Material>
+      <Material><BulkDetails><Name>Placa densa</Name><Description>Extension: calcificacion densa</Description>
+        <PropertyData property="prD"><Data format="string">-</Data>
+          <ParameterValue parameter="paD" format="float"><Data>1900</Data><Qualifier name="Variable Type">Dependent</Qualifier></ParameterValue></PropertyData>
+        <PropertyData property="prE"><Data format="string">-</Data>
+          <Qualifier name="Behavior">Isotropic</Qualifier><Qualifier name="Derive from">Young's Modulus and Poisson's Ratio</Qualifier>
+          <ParameterValue parameter="paE" format="float"><Data>12000000</Data><Qualifier name="Variable Type">Dependent</Qualifier></ParameterValue>
+          <ParameterValue parameter="paN" format="float"><Data>0.3</Data><Qualifier name="Variable Type">Dependent</Qualifier></ParameterValue>
+          <ParameterValue parameter="paK" format="float"><Data>10000000</Data><Qualifier name="Variable Type">Dependent</Qualifier></ParameterValue>
+          <ParameterValue parameter="paG" format="float"><Data>4615384.615</Data><Qualifier name="Variable Type">Dependent</Qualifier></ParameterValue>
+          <ParameterValue parameter="paT" format="float"><Data>7.88860905221012e-31</Data><Qualifier name="Variable Type">Independent</Qualifier></ParameterValue></PropertyData>
+      </BulkDetails></Material>
+      <Metadata>
+        <ParameterDetails id="paD"><Name>Density</Name><Units name="Density"><Unit><Name>kg</Name></Unit><Unit power="-3"><Name>m</Name></Unit></Units></ParameterDetails>
+        <ParameterDetails id="paE"><Name>Young's Modulus</Name><Units name="Stress"><Unit><Name>Pa</Name></Unit></Units></ParameterDetails>
+        <ParameterDetails id="paN"><Name>Poisson's Ratio</Name><Unitless /></ParameterDetails>
+        <ParameterDetails id="paK"><Name>Bulk Modulus</Name><Units name="Stress"><Unit><Name>Pa</Name></Unit></Units></ParameterDetails>
+        <ParameterDetails id="paG"><Name>Shear Modulus</Name><Units name="Stress"><Unit><Name>Pa</Name></Unit></Units></ParameterDetails>
+        <ParameterDetails id="paT"><Name>Temperature</Name><Units name="Temperature"><Unit><Name>C</Name></Unit></Units></ParameterDetails>
+        <ParameterDetails id="paC10"><Name>Material Constant C10</Name><Units name="Stress"><Unit><Name>Pa</Name></Unit></Units></ParameterDetails>
+        <ParameterDetails id="paC01"><Name>Material Constant C01</Name><Units name="Stress"><Unit><Name>Pa</Name></Unit></Units></ParameterDetails>
+        <ParameterDetails id="paC20"><Name>Material Constant C20</Name><Units name="Stress"><Unit><Name>Pa</Name></Unit></Units></ParameterDetails>
+        <ParameterDetails id="paC11"><Name>Material Constant C11</Name><Units name="Stress"><Unit><Name>Pa</Name></Unit></Units></ParameterDetails>
+        <ParameterDetails id="paC02"><Name>Material Constant C02</Name><Units name="Stress"><Unit><Name>Pa</Name></Unit></Units></ParameterDetails>
+        <ParameterDetails id="paD1"><Name>Incompressibility Parameter D1</Name><Units><Unit power="-1"><Name>Pa</Name></Unit></Units></ParameterDetails>
+        <ParameterDetails id="paP"><Name>Material Property</Name><Unitless /></ParameterDetails>
+        <PropertyDetails id="prD"><Unitless /><Name>Density</Name></PropertyDetails>
+        <PropertyDetails id="prE"><Unitless /><Name>Elasticity</Name></PropertyDetails>
+        <PropertyDetails id="prM"><Unitless /><Name>Mooney-Rivlin</Name></PropertyDetails>
+      </Metadata>
+    </MatML_Doc>
+  </Materials>
+  <Loads />
+  <BeamSections />
+</EngineeringData>

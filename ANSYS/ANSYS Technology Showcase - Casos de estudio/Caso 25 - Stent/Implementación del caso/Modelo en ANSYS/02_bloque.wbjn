@@ -1,0 +1,26 @@
+# encoding: utf-8
+# Agrega un bloque nuevo al proyecto: Static Structural con el stent copiado del Showcase
+import traceback
+DIR = r"D:\Proyecto - Elementos Finitos\Stent desde cero"
+LOG = open(DIR + r"\log_proyecto_exacto.txt", "w")
+def log(t):
+    LOG.write(str(t) + "\n"); LOG.flush()
+try:
+    sis = GetTemplate(TemplateName="Static Structural", Solver="ANSYS").CreateSystem(Position="Below", RelativeTo=GetAllSystems()[0])
+    sis.DisplayText = "Replica exacta del Showcase"
+    log("sistema ok")
+    geo = sis.GetContainer(ComponentName="Geometry")
+    prop = geo.GetGeometryProperties()
+    try:
+        prop.GeometryImportLineBodies = True
+    except:
+        log(traceback.format_exc())
+    geo.Edit(IsSpaceClaimGeometry=True)
+    log("spaceclaim abierto")
+    geo.RunScript(ScriptFile=DIR + r"\scripts\01_geometria.py")
+    log("script de geometria ok")
+    Save(Overwrite=True)
+    log("guardado")
+except:
+    log(traceback.format_exc())
+LOG.close()
