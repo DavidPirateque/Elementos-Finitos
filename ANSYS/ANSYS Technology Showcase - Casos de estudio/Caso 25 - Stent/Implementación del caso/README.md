@@ -6,7 +6,7 @@
 
 Samuel Esteban Bermudez Villarreal y David Santiago Pirateque Suárez
 
-**[Comprensión del caso (PDF)](Documentos/01%20Comprensi%C3%B3n%20del%20caso.pdf)** · **[Implementación y verificación (PDF)](Documentos/02%20Implementaci%C3%B3n%20y%20verificaci%C3%B3n.pdf)** · **[Estudio de extensión (PDF)](Documentos/03%20Estudio%20de%20extensi%C3%B3n.pdf)** · **[Informe técnico completo (PDF)](Documentos/Informe%20t%C3%A9cnico.pdf)** · **[Registro de simulaciones (PDF)](Documentos/Registro%20de%20simulaciones.pdf)** · **[Caso original en la ayuda de ANSYS](https://ansyshelp.ansys.com/public/Views/Secured/corp/v252/en/ans_tec/tecstentresults.html)**
+**[Comprensión del caso (PDF)](Documentos/01%20Comprensi%C3%B3n%20del%20caso.pdf)** · **[Implementación y verificación (PDF)](Documentos/02%20Implementaci%C3%B3n%20y%20verificaci%C3%B3n.pdf)** · **[Estudio de extensión (PDF)](Documentos/03%20Estudio%20de%20extensi%C3%B3n.pdf)** · **[Informe técnico completo (PDF)](Documentos/Informe%20t%C3%A9cnico.pdf)** · **Registro de simulaciones: [corridas 1 a 6 (PDF)](Documentos/Registro%20de%20simulaciones%20-%20Parte%201.pdf) y [corridas 7 a 12 (PDF)](Documentos/Registro%20de%20simulaciones%20-%20Parte%202.pdf)** · **[Caso original en la ayuda de ANSYS](https://ansyshelp.ansys.com/public/Views/Secured/corp/v252/en/ans_tec/tecstentresults.html)**
 
 ## Resultado
 
