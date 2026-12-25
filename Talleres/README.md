@@ -1,6 +1,11 @@
 # Talleres
 
-Talleres del curso Aplicaciones de Elementos Finitos, 2026-1, hechos con Samuel Esteban Bermudez Villarreal. Cada carpeta tiene el informe en PDF y el cuaderno de Python con el código y los resultados.
+Talleres del curso Aplicaciones de Elementos Finitos, 2026-1. Cada carpeta tiene el informe en PDF y el cuaderno de Python con el código y los resultados.
+
+**Autores**
+
+David Santiago Pirateque Suárez<br>
+Samuel Esteban Bermudez Villarreal
 
 | Taller | Tema | Herramientas |
 |---|---|---|
