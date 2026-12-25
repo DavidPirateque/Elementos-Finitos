@@ -1,0 +1,77 @@
+\section*{a) Geometría}
+La geometría del stent se tomó del modelo original de ANSYS. Del archivo de la Showcase se extrajeron los puntos del eje del alambre, y con ellos se generaron en SpaceClaim 160 puntales y 160 coronas: diez anillos de ocho ondas. La placa y la arteria son dos tubos concéntricos, 3\mm\ más largos que el stent a cada lado.
+
+En el original, los anillos vecinos se unen en 36 puntos, cuatro por espacio. En cada una se acoplan los seis grados de libertad de un grupo de nodos, como una unión rígida. Este modelo usa las mismas 36 uniones, en los mismos nodos.
+
+\textbf{Comprobación.} Antes de resolver se comparó la malla con la original: los 3\,520 nodos del stent y los 21\,210 del vaso coinciden, y la mayor distancia entre nodos correspondientes es 0,00009\mm.
+
+\begin{figure}[!htb]\centering\includegraphics[width=.5\linewidth]{malla}
+\caption*{Malla del vaso, en corte. Es más fina en los extremos, como la original.}\end{figure}
+
+\section*{b) Materiales}
+
+\begin{table}[!htb]\centering\footnotesize\rowcolors{2}{white}{franja}
+\begin{tabularx}{\linewidth}{>{\raggedright}p{2.6cm}>{\raggedright}p{2.7cm}>{\raggedright}p{4.1cm}X}\toprule\rowcolor{carbon}
+\cab{Parte} & \cab{Modelo} & \cab{Propiedades} & \cab{Justificación}\\\midrule
+Stent, acero 316L & Elástico lineal & $E=200\,000\MPa$, $\nu=0{,}30$ & Modelo de la Showcase. Es válido hasta el límite de fluencia, que aquí se supera; por eso la extensión incluye un modelo elastoplástico.\\
+Placa calcificada & Elástico lineal & $E=2{,}19\MPa$, $\nu=0{,}49$ & Es más rígida que la arteria y casi incompresible.\\
+Arteria & Mooney--Rivlin de 5 parámetros & $C_{10}=0{,}0189$, $C_{01}=0{,}00275$, $C_{20}=0{,}59043$ y $C_{11}=0{,}8572\MPa$; $\nu=0{,}49$ & El tejido se rigidiza con la deformación, y un modelo lineal no lo representa.\\\bottomrule
+\end{tabularx}\end{table}
+
+\section*{c) Condiciones de contorno y cargas}
+\begin{itemize}
+\item \textbf{Esenciales.} En los extremos de la arteria y del stent, el desplazamiento y la rotación promedio son nulos. La expansión radial queda libre.
+\item \textbf{Naturales.} Presión sobre la pared interna. La pared externa está libre de tracción.
+\item \textbf{Contacto.} Sin fricción, entre el eje del alambre y la pared interna de la placa.
+\end{itemize}
+
+\begin{table}[!htb]\centering\footnotesize\rowcolors{2}{white}{franja}
+\begin{tabularx}{\linewidth}{clcX}\toprule\rowcolor{carbon}
+\cab{Paso} & \cab{Presión} & \cab{Contacto} & \cab{Etapa}\\\midrule
+1 & 0 a 0,1\MPa & Inactivo & Expansión del vaso con el balón\\
+2 y 3 & 0,1\MPa & Se activa & Implantación del stent\\
+4 & 0,1 a 0,0133\MPa & Activo & Retiro del balón; queda la presión sanguínea\\\bottomrule
+\end{tabularx}\end{table}
+
+\section*{d) Malla y convergencia}
+\input{02-convergencia}
+
+\section*{e) Comparación con la Showcase}
+
+\begin{table}[!htb]\centering\footnotesize\setlength{\tabcolsep}{2.5pt}\rowcolors{2}{white}{franja}
+\begin{tabularx}{\linewidth}{Xccccc}\toprule\rowcolor{carbon}
+\cab{\shortstack[l]{Desplazamiento\\(mm)}} & \cab{\shortstack{Archivo\\original}} & \cab{\shortstack{Valor\\publicado}} & \cab{\shortstack{Este\\modelo}} & \cab{\shortstack{Diferencia con\\el original}} & \cab{\shortstack{Diferencia con\\lo publicado}}\\\midrule
+Arteria con el balón, máximo & 0,3554 & No publicado & 0,3561 & 0,2\,\% & No publicado\\
+Arteria con el stent, máximo & 0,1512 & 0,1856 & 0,1507 & 0,4\,\% & 18,8\,\%\\
+Stent, máximo & 0,0381 & 0,0236 & 0,0385 & 0,9\,\% & 63\,\%\\
+Stent, promedio & 0,0263 & No publicado & 0,0264 & 0,7\,\% & No publicado\\\bottomrule
+\end{tabularx}\end{table}
+
+El \emph{archivo original} es el archivo de entrada que ANSYS entrega con el caso, resuelto sin cambios. El \emph{valor publicado} es el que está escrito en las figuras 25.11 y 25.13 de la Showcase.
+
+\textbf{El modelo reproduce el archivo original.} La variable principal es el desplazamiento de la arteria, porque de él depende el radio final del lumen. La diferencia es de 0,4\,\% o menos.
+
+\textbf{No reproduce las figuras publicadas, y el archivo original tampoco.} Frente a ellas no se cumple la tolerancia de 5\,\%: la arteria difiere 18,8\,\% y el stent, 63\,\%. El archivo de ANSYS presenta la misma diferencia, de modo que no proviene de este modelo. En las figuras el retroceso del stent es menor y el radio final de la arteria es mayor, como se esperaría con un stent más rígido que el del archivo. Esta hipótesis no se ha comprobado.
+
+\section*{f) Resultados}
+Con el balón, la expansión es uniforme, salvo cerca de los extremos restringidos. Con el stent implantado, el alambre soporta la pared: el mayor desplazamiento está junto a él. En el centro de cada celda no hay apoyo y el tejido se desplaza hacia el interior.
+
+\begin{figure}[!htb]\centering\includegraphics[width=.495\linewidth]{desplazamiento-balon}\hfill\includegraphics[width=.495\linewidth]{desplazamiento-stent}
+\caption*{Desplazamiento del vaso en mm, con el balón (izquierda) y con el stent implantado (derecha).}\end{figure}
+
+El esfuerzo se concentra a lo largo del alambre, donde actúa la presión de contacto. El desplazamiento del stent es mayor en sus dos extremos, porque esos anillos solo están unidos a un anillo vecino.
+
+\begin{figure}[!htb]\centering\includegraphics[width=.495\linewidth]{von-mises}\hfill\includegraphics[width=.495\linewidth]{stent}
+\caption*{Con el stent implantado: esfuerzo de von Mises en MPa (izquierda) y desplazamiento del stent en mm (derecha).}\end{figure}
+
+Con la malla fina la distribución es la misma, con mayor resolución.
+
+\begin{figure}[!htb]\centering\includegraphics[width=.495\linewidth]{malla-fina}\hfill\includegraphics[width=.495\linewidth]{desplazamiento-stent-malla-fina}
+\caption*{Malla fina (izquierda) y desplazamiento del vaso en mm con el stent implantado (derecha).}\end{figure}
+
+\section*{g) El modelo en Mechanical}
+Las tres corridas usan el tubo completo y se hicieron en Workbench, SpaceClaim y Mechanical. Cada una corresponde a un bloque del proyecto, con el árbol resuelto.
+
+\begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{arbol-mechanical}
+\caption*{Árbol de la malla media en Mechanical, de arriba hacia abajo.}\end{figure}
+

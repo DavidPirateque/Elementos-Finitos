@@ -1,0 +1,58 @@
+\section*{a) ¿Qué fenómeno físico gobierna el problema?}
+Una placa aterosclerótica adherida a la pared interna de la arteria reduce el lumen, la sección disponible para el flujo. La angioplastia con stent tiene tres etapas: un balón expande el vaso, se implanta una malla de alambre (el stent) y se retira el balón. La arteria tiende a recuperar su diámetro por retroceso elástico y queda apoyada sobre el alambre.
+
+Es un problema de \textbf{equilibrio mecánico} entre el retroceso elástico de la pared y la rigidez radial del stent. El radio final del lumen es el que equilibra las dos fuerzas.
+
+\begin{figure}[!htb]\centering\seccionvaso[.9]
+\caption*{Sección transversal del vaso, con radios en mm.}\end{figure}
+
+\textbf{Órdenes de magnitud:}
+\begin{itemize}
+\item La presión del balón es 0,1\MPa. La presión sanguínea media es 13,3\,kPa, equivalente a 100\,mmHg.
+\item El lumen tiene 1,6\mm\ de radio y el stent, 1,75\mm. Por eso se requiere la expansión previa con el balón: sin ella no es posible posicionar el stent.
+\item En flujo laminar, el caudal es proporcional a la cuarta potencia del radio, $Q\propto r^4$. Un aumento de 5\,\% en el radio produce 22\,\% más de caudal.
+\end{itemize}
+El problema es \textbf{no lineal} por tres razones: grandes deformaciones de la pared, comportamiento hiperelástico de la arteria, que se rigidiza con la deformación, y contacto con el alambre, que se establece durante el análisis.
+
+\section*{b) ¿Qué ecuación lo rige?}
+El proceso es cuasiestático y no hay fuerzas de cuerpo, de modo que el equilibrio en cada punto es:
+\begin{equation*}\nabla\cdot\bm\sigma=\bm 0 .\end{equation*}
+Para un tubo con deformación axisimétrica, la ecuación se reduce a la dirección radial:
+\begin{equation*}\frac{d\sigma_r}{dr}+\frac{\sigma_r-\sigma_\theta}{r}=0 .\end{equation*}
+El primer término es el gradiente del esfuerzo radial a través del espesor. El segundo representa el esfuerzo circunferencial, que es el que equilibra la presión interna.
+
+\textbf{Condiciones de contorno:}
+\begin{itemize}
+\item \textbf{Esenciales}, donde se prescribe el desplazamiento: en los extremos de la arteria y del stent se restringen la traslación y la rotación promedio, y la expansión radial queda libre.
+\item \textbf{Naturales}, donde se prescribe la tracción: en la pared interna, $\bm\sigma\bm n=-p\,\bm n$. La pared externa está libre de tracción.
+\item \textbf{Contacto:} unilateral entre el alambre y la placa. Transmite compresión, sin penetración ni tracción.
+\end{itemize}
+La condición natural no prescribe el desplazamiento de la pared, sino la tracción que actúa sobre ella. Se llama natural porque surge en la forma débil al integrar por partes, como el trabajo virtual de la presión.
+
+\section*{c) ¿Qué elementos usa ANSYS y por qué?}
+\begin{table}[!htb]\centering\footnotesize\rowcolors{2}{white}{franja}
+\begin{tabularx}{\linewidth}{llcX}\toprule\rowcolor{carbon}
+\cab{Parte} & \cab{Elemento} & \cab{Nodos} & \cab{Justificación}\\\midrule
+Stent & BEAM189 & 3 & El alambre es esbelto. Un elemento viga cuadrático representa la flexión con pocos elementos; con sólidos, el costo sería mucho mayor.\\
+Placa & SOLID185 & 8 & Sólido con formulación B-bar. La placa es casi incompresible ($\nu=0{,}49$) y la formulación estándar presentaría bloqueo volumétrico.\\
+Arteria & SOLID185 & 8 & El mismo sólido con formulación mixta u-P, en la que la presión es una incógnita adicional, por la misma razón.\\
+Contacto & CONTA177 y TARGE170 & 3 y 4 & Contacto línea-superficie entre el eje del alambre y la pared interna de la placa.\\\bottomrule
+\end{tabularx}\end{table}
+
+\section*{d) ¿Qué simplificaciones tiene?}
+\begin{itemize}
+\item La placa y la arteria son tubos concéntricos de espesor uniforme. Una lesión real es irregular.
+\item El stent se introduce en su geometría expandida y sin esfuerzos. No se simula su expansión con el balón.
+\item El balón se representa como una presión uniforme, no como un cuerpo en contacto.
+\item El acero y la placa son elásticos lineales. No se incluyen plasticidad ni fractura.
+\item El contacto no tiene fricción, no se resuelve el flujo y la presión no es pulsátil.
+\end{itemize}
+
+\section*{e) ¿Hay solución analítica para algún caso límite?}
+Para el conjunto completo, no. Sí existe para el vaso antes del contacto con el stent, como un tubo de dos capas en pequeñas deformaciones. Es la \textbf{solución de Lamé}. En cada capa,
+\begin{equation*}u(r)=A\,r+\frac{B}{r},\qquad
+\sigma_r=\frac{E}{1+\nu}\left(\frac{A}{1-2\nu}-\frac{B}{r^2}\right),\qquad
+\sigma_\theta=\frac{E}{1+\nu}\left(\frac{A}{1-2\nu}+\frac{B}{r^2}\right).\end{equation*}
+Las cuatro constantes de las dos capas se obtienen de cuatro condiciones: presión en la pared interna, tracción nula en la externa, y continuidad del desplazamiento $u$ y del esfuerzo radial $\sigma_r$ en la interfaz.
+
+Sirve para verificar el método: el programa propio en Python, con elementos finitos, coincide con la solución de Lamé con una diferencia de 0,0002\,\%. Con la presión real del balón deja de ser válida, porque las deformaciones son grandes.

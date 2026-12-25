@@ -1,0 +1,35 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{lmodern,microtype,amsmath,amssymb,bm,array,tabularx,booktabs,graphicx,float,enumitem,tikz,pgfplots,caption,subcaption,titlesec,fancyhdr,tocloft}
+\usepackage[table]{xcolor}
+\usepackage{flafter}
+\usepackage[a4paper,left=3cm,right=2.6cm,top=2.7cm,bottom=2.3cm,headheight=16pt,headsep=14pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{arrows.meta}\pgfplotsset{compat=1.17}
+\input{esquemas}
+\pgfplotsset{conv/.style={width=.5\linewidth,height=5.2cm,xmin=5,xmax=72,xtick={12,26.5,65},xticklabels={{12},{26},{65}},xlabel={Miles de nodos},axis lines=left,axis line style={gris!60},ymajorgrids,grid style={gris!18},tick style={draw=none},scaled y ticks=false,title style={font=\footnotesize\bfseries},label style={font=\footnotesize},tick label style={font=\scriptsize}}}
+\definecolor{carbon}{HTML}{2B2B2B}\definecolor{franja}{HTML}{F2F2F2}\definecolor{suave}{HTML}{555555}
+% Secciones con línea, como en los demás informes del curso
+\titleformat{\section}{\large\bfseries}{\thesection.}{.6em}{}[\vspace{2pt}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{18pt plus 3pt}{9pt}\titlespacing*{\subsection}{0pt}{13pt plus 2pt}{5pt}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=5pt}
+\setlist{itemsep=2pt,topsep=3pt,parsep=2pt}\setlist[enumerate]{label=\textbf{\arabic*.}}
+\setlength{\parskip}{6pt plus 1pt}\setlength{\parindent}{0pt}
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}\renewcommand{\arraystretch}{1.28}
+\newcommand{\cab}[1]{\textcolor{white}{\bfseries #1}}
+\renewcommand{\cftsecaftersnum}{.}\renewcommand{\cftsubsecaftersnum}{.}\setlength{\cftbeforesecskip}{8pt}\setlength{\cftbeforesubsecskip}{2pt}
+\setlength{\tabcolsep}{5pt}
+% Flotantes: el texto llena la página y no quedan huecos
+\renewcommand{\topfraction}{.92}\renewcommand{\bottomfraction}{.85}\renewcommand{\textfraction}{.06}\renewcommand{\floatpagefraction}{.85}
+\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{5}
+\setlength{\intextsep}{9pt plus 3pt}\setlength{\textfloatsep}{12pt plus 4pt}\setlength{\floatsep}{10pt plus 3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{suave}Aplicaciones de Elementos Finitos}
+\fancyhead[R]{\small\itshape\color{suave}Proyecto de curso --- Stent cardiovascular}
+\fancyfoot[C]{\small\thepage}
+\newcommand{\MPa}{\,\text{MPa}}\newcommand{\mm}{\,\text{mm}}
+\hypersetup{pdftitle={Effect of Stent Placement in Increasing Blood Flow},pdfauthor={David Santiago Pirateque Suárez, Samuel Esteban Bermudez Villarreal},pdflang={es}}
+
+\newcommand{\capa}[2]{\clearpage\pagenumbering{arabic}{\LARGE\bfseries 0#1. #2}\par\vspace{4pt}{\color{suave}Capa #1 del proyecto. ANSYS Technology Showcase, capítulo 25}\par\vspace{4pt}\rule{\linewidth}{.6pt}}
+\graphicspath{{../../Figuras/}{./}}\usepackage{float}

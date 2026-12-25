@@ -1,0 +1,14 @@
+\input{preambulo}
+\usepackage{needspace}
+\begin{document}
+\input{portada}
+\capa{1}{Comprensión del caso}
+\input{01-texto}
+\makeatletter\renewcommand{\capa}[2]{\par\vspace{30pt plus 6pt}\needspace{14\baselineskip}{\LARGE\bfseries 0#1. #2}\par\nobreak\vspace{4pt}{\color{suave}Capa #1 del proyecto. ANSYS Technology Showcase, capítulo 25}\par\nobreak\vspace{4pt}\rule{\linewidth}{.6pt}\par\nobreak\@nobreaktrue}\makeatother
+\capa{2}{Implementación y verificación}
+\input{02-texto}
+\capa{3}{Estudio de extensión}
+\input{03-texto}
+\input{conclusiones}
+\input{referencias}
+\end{document}

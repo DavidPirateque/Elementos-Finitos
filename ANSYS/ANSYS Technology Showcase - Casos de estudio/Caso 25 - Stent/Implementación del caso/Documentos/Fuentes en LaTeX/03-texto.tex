@@ -1,0 +1,209 @@
+\section*{a) ¿Qué se cambió y por qué?}
+Primero se modificó una variable a la vez, con la malla media y el tubo completo. Cada modificación responde una pregunta de diseño. Con esos resultados se planteó una solución para el caso más desfavorable, el de la placa densa, y se verificó a fatiga.
+
+\begin{table}[!htb]\centering\footnotesize\rowcolors{2}{white}{franja}
+\begin{tabularx}{\linewidth}{>{\raggedright}p{2.9cm}>{\raggedright}p{4.9cm}X}\toprule\rowcolor{carbon}
+\cab{Estudio} & \cab{Variable modificada} & \cab{Pregunta de diseño}\\\midrule
+Stent de Nitinol & Módulo elástico del alambre: de 200 a 75\,GPa & ¿Conviene un metal menos rígido?\\
+Acero elastoplástico & Modelo bilineal con fluencia a 207\MPa~[1] & ¿Es válido el modelo elástico lineal de la Showcase?\\
+Placa densa & Rigidez de la placa: de 2,19 a 12\MPa, valor de depósitos calcificados~[2] & ¿Funciona el mismo stent en una lesión calcificada?\\
+Alternativas para la placa densa & Placa modificada a 4\MPa\ y alambre de cobalto-cromo L605 & ¿Qué se requiere para recuperar el caudal en esa lesión?\\
+Diámetro del alambre y radio de expansión & Alambre de 0,10 y 0,13\mm; radio nominal de 1,75 y 1,72\mm & ¿Qué combinación evita la fluencia del alambre?\\
+Fatiga & Presión pulsátil de 80 a 120\,mmHg sobre el stent implantado & ¿Resiste el alambre $4\times10^{8}$ ciclos?\\
+Modelo propio en Python & El vaso como un tubo de dos capas, en una dimensión & ¿Qué presión requiere cada placa y qué rigidez de metal se justifica?\\\bottomrule
+\end{tabularx}\end{table}
+
+El caudal se estima con la ley de Poiseuille, $Q\propto r^4$, con la misma caída de presión y en los 15\mm\ que cubre el stent. Se compara con el mismo vaso sin stent, cuyo radio se obtiene del modelo en Python. En Workbench, los bloques de la placa modificada se llaman \emph{Placa ablandada}.
+
+\section*{b) Stent de Nitinol}
+\textbf{El Nitinol tiene mayor retroceso radial y transmite menos carga al tejido.} Es 2,7 veces menos rígido que el acero, pero el retroceso del stent no es 2,7 veces mayor, sino 1,9. La razón es el equilibrio: a medida que el stent se contrae, la arteria se descarga y la presión de contacto disminuye.
+
+\begin{table}[!htb]\centering\footnotesize\rowcolors{2}{white}{franja}
+\begin{tabularx}{\linewidth}{Xccc}\toprule\rowcolor{carbon}
+\cab{Con el stent implantado} & \cab{Acero 316L} & \cab{Nitinol} & \cab{Cambio}\\\midrule
+Arteria, desplazamiento máximo (mm) & 0,1507 & 0,1236 & $-$18,0\,\%\\
+Radio interno medio, zona del stent (mm) & 1,730 & 1,708 & $-$1,3\,\%\\
+Caudal frente al vaso sin stent & +25\,\% & +19\,\% & $-$6 puntos\\
+Stent, desplazamiento promedio (mm) & 0,0264 & 0,0505 & +91\,\%\\
+Von Mises máximo en el vaso (MPa) & 0,1990 & 0,1669 & $-$16,1\,\%\\
+Esfuerzo máximo en el alambre (MPa) & 606 & 414 & $-$32\,\%\\\bottomrule
+\end{tabularx}\end{table}
+
+\textbf{El radio del lumen cambia poco.} El stent se contrae 0,05\mm\ en promedio, menos del 3\,\% de su radio. Como el caudal varía con la cuarta potencia del radio, esa diferencia equivale a un 5\,\% menos de caudal que con acero.
+
+\begin{figure}[!htb]\centering\includegraphics[width=.6\linewidth]{radio-acero-nitinol}
+\caption*{Radio interno a lo largo del vaso. La línea es el promedio en la circunferencia y la banda va del mínimo al máximo.}\end{figure}
+
+El perfil oscila con el paso de los anillos. Junto al alambre el radio es mayor; entre alambres, el tejido se introduce en las celdas.
+
+\begin{figure}[!htb]\centering\includegraphics[width=.495\linewidth]{desplazamiento-nitinol}\hfill\includegraphics[width=.495\linewidth]{von-mises-nitinol}
+\caption*{Stent de Nitinol: desplazamiento del vaso en mm (izquierda) y esfuerzo de von Mises en MPa (derecha).}\end{figure}
+
+\section*{c) Acero elastoplástico}
+En el modelo de la Showcase el alambre alcanza 606\MPa. El límite de fluencia del acero 316L recocido es cercano a 207\MPa~[1], de modo que el modelo elástico lo supera casi tres veces. Se repitió la corrida con un modelo elastoplástico bilineal: fluencia de 207\MPa\ y módulo tangente de 692\MPa~[1].
+
+\begin{table}[!htb]\centering\footnotesize\rowcolors{2}{white}{franja}
+\begin{tabularx}{\linewidth}{Xccc}\toprule\rowcolor{carbon}
+\cab{Con el stent implantado} & \cab{Elástico lineal} & \cab{Elastoplástico} & \cab{Cambio}\\\midrule
+Arteria, desplazamiento máximo (mm) & 0,1507 & 0,1364 & $-$9,5\,\%\\
+Radio interno medio, zona del stent (mm) & 1,730 & 1,719 & $-$0,6\,\%\\
+Caudal frente al vaso sin stent & +25\,\% & +22\,\% & $-$3 puntos\\
+Stent, desplazamiento promedio (mm) & 0,0264 & 0,0385 & +46\,\%\\
+Von Mises máximo en el vaso (MPa) & 0,1990 & 0,1834 & $-$7,8\,\%\\
+Esfuerzo máximo en el alambre (MPa) & 606 & 241 & $-$60\,\%\\
+Deformación plástica máxima del alambre & No aplica & 1,7\,\% & No aplica\\\bottomrule
+\end{tabularx}\end{table}
+
+\textbf{El modelo elástico es válido para el radio del lumen,} que cambia 0,6\,\%. \textbf{No lo es para el alambre:} predice un esfuerzo que el material no puede alcanzar, porque antes entra en fluencia. En la tabla, el esfuerzo del alambre es la suma de los esfuerzos axial y de flexión en el modelo elástico, y el de von Mises en el elastoplástico.
+
+\begin{figure}[!htb]\centering\includegraphics[width=.6\linewidth]{radio-acero-que-cede}
+\caption*{Radio interno con el acero elástico lineal y con el elastoplástico.}\end{figure}
+
+\section*{d) Placa densa}
+\textbf{El stent no se puede posicionar con la presión original.} Con 100\,kPa, el modelo en Python da un radio de 1,65\mm, menor que los 1,75 del stent. La placa normal alcanza ese radio con 51\,kPa; la densa requiere 256, cinco veces más. Por eso esta corrida se hizo con 350\,kPa.
+
+\begin{figure}[!htb]\centering\includegraphics[width=.5\linewidth]{presion-radio}
+\caption*{Radio interno según la presión del balón, con el modelo en Python.}\end{figure}
+
+\textbf{Al retirar el balón, la placa comprime el stent y el alambre fluye.} Las dos columnas usan el acero elastoplástico.
+
+\begin{table}[!htb]\centering\footnotesize\rowcolors{2}{white}{franja}
+\begin{tabularx}{\linewidth}{Xccc}\toprule\rowcolor{carbon}
+\cab{Con el stent implantado} & \cab{Placa normal} & \cab{Placa densa} & \cab{Cambio}\\\midrule
+Arteria, desplazamiento máximo (mm) & 0,1364 & 0,0325 & $-$76\,\%\\
+Radio interno medio, zona del stent (mm) & 1,719 & 1,622 & $-$5,7\,\%\\
+Radio interno sin stent (mm) & 1,635 & 1,607 & $-$1,8\,\%\\
+Caudal frente al vaso sin stent & +22\,\% & +4\,\% & $-$18 puntos\\
+Stent, desplazamiento promedio (mm) & 0,0385 & 0,1400 & 3,6 veces\\
+Von Mises máximo en el vaso (MPa) & 0,1834 & 0,2713 & +48\,\%\\
+Esfuerzo máximo en el alambre (MPa) & 241 & 244 & +1,2\,\%\\
+Deformación plástica máxima del alambre & 1,7\,\% & 5,3\,\% & 3,1 veces\\\bottomrule
+\end{tabularx}\end{table}
+
+El esfuerzo del alambre casi no aumenta porque el material ya está en fluencia: lo que crece es la deformación plástica. El radio final es cercano al del vaso sin stent.
+
+\begin{figure}[!htb]\centering\includegraphics[width=.7\linewidth]{radio-placa-densa}
+\caption*{Radio interno con las dos placas. Las líneas punteadas son el radio de cada vaso sin stent.}\end{figure}
+
+\textbf{Estrategia de solución.} Después de la fluencia el alambre conserva poca rigidez, y la descarga presenta inestabilidades locales que el análisis estático no logra seguir. La descarga se resolvió con efectos de inercia y escalado de masa. La energía cinética no superó el 0,01\,\% de la energía de deformación, de modo que la solución es cuasiestática. El contacto se cambió a Lagrange aumentado, con menor rigidez normal, para lograr convergencia. Todo queda definido en el árbol de Mechanical.
+
+\begin{figure}[!htb]\centering\includegraphics[width=.495\linewidth]{stent-acero-que-cede}\hfill\includegraphics[width=.495\linewidth]{stent-placa-densa}
+\caption*{Desplazamiento del stent en mm: placa normal (izquierda) y placa densa (derecha). Cada figura tiene su propia escala.}\end{figure}
+
+\section*{e) Alternativas para la placa densa}
+Se evaluaron dos alternativas, por separado y combinadas:
+\begin{itemize}
+\item \textbf{Modificar la placa antes de implantar el stent.} En la práctica clínica se fractura el calcio con litotricia intravascular o aterectomía~[3]. Aquí se representa reduciendo la rigidez de 12 a 4\MPa, un valor supuesto. Con esa placa, 130\,kPa producen la misma expansión que 350.
+\item \textbf{Sustituir el acero por cobalto-cromo L605,} una aleación de uso común en stents. Su módulo elástico es 243\,GPa y su límite de fluencia, 547\MPa~[4], frente a 207 del acero.
+\end{itemize}
+
+\begin{table}[!htb]\centering\footnotesize\rowcolors{2}{white}{franja}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X*{4}{c}}\toprule\rowcolor{carbon}
+ & \cab{Densa,} & \cab{Densa,} & \cab{Modificada,} & \cab{Modificada,}\\\rowcolor{carbon}
+\cab{Con el stent implantado} & \cab{acero} & \cab{cobalto-cromo} & \cab{acero} & \cab{cobalto-cromo}\\\midrule
+Presión del balón (kPa) & 350 & 350 & 130 & 130\\
+Radio interno medio (mm) & 1,622 & 1,645 & 1,664 & 1,712\\
+Caudal frente al vaso sin stent & +4\,\% & +10\,\% & +11\,\% & +25\,\%\\
+Arteria, desplazamiento máximo (mm) & 0,0325 & 0,0595 & 0,0774 & 0,1311\\
+Stent, desplazamiento promedio (mm) & 0,1400 & 0,1156 & 0,0953 & 0,0441\\
+Von Mises máximo en el vaso (MPa) & 0,2713 & 0,4657 & 0,2164 & 0,3419\\
+Esfuerzo máximo en el alambre (MPa) & 244 & 629 & 239 & 622\\
+Deformación plástica máxima del alambre & 5,3\,\% & 3,4\,\% & 4,0\,\% & 0,9\,\%\\\bottomrule
+\end{tabularx}
+\caption*{Alambre de 0,10\mm\ y radio nominal de 1,75\mm\ en las cuatro corridas.}\end{table}
+
+\textbf{Cada alternativa por separado es insuficiente.} El cobalto-cromo con la placa densa y el acero con la placa modificada dan ganancias similares, 10 y 11\,\%, porque en ambos casos el alambre fluye.
+
+\textbf{Combinadas, la ganancia es mayor que la suma.} La placa modificada reduce la carga radial y el cobalto-cromo tiene mayor límite de fluencia. El caudal aumenta 25\,\%. La ventaja del cobalto-cromo no está en su rigidez, sino en su resistencia. Aun así, el alambre supera la fluencia: 622 frente a 547\MPa.
+
+\begin{figure}[!htb]\centering\includegraphics[width=.66\linewidth]{radio-alternativas}
+\caption*{Radio interno a lo largo del vaso con las cuatro alternativas.}\end{figure}
+
+\section*{f) Diámetro del alambre y radio de expansión}
+Para eliminar la fluencia se evaluaron dos variables de diseño sobre la placa modificada con cobalto-cromo: el diámetro del alambre y el radio nominal del stent.
+
+\begin{table}[!htb]\centering\footnotesize\rowcolors{2}{white}{franja}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X*{4}{c}}\toprule\rowcolor{carbon}
+\cab{Diámetro del alambre} & \cab{0,10\,mm} & \cab{0,13\,mm} & \cab{0,10\,mm} & \cab{0,13\,mm}\\\rowcolor{carbon}
+\cab{Radio nominal del stent} & \cab{1,75\,mm} & \cab{1,75\,mm} & \cab{1,72\,mm} & \cab{1,72\,mm}\\\midrule
+Radio interno medio (mm) & 1,712 & 1,737 & 1,694 & 1,711\\
+Caudal frente al vaso sin stent & +25\,\% & +32\,\% & +20\,\% & +24\,\%\\
+Von Mises máximo en el vaso (MPa) & 0,3419 & 0,4959 & 0,2931 & 0,3790\\
+Esfuerzo máximo en el alambre (MPa) & 622 & 601 & 604 & 512\\
+Deformación plástica máxima del alambre & 0,9\,\% & 0,03\,\% & 0,2\,\% & 0\,\%\\
+Factor de seguridad a fatiga, 80 a 120\,mmHg & No evaluado & 1,86 & 1,43 & 2,28\\\bottomrule
+\end{tabularx}
+\caption*{Placa modificada y cobalto-cromo L605 en las cuatro corridas. La última columna es el diseño propuesto.}\end{table}
+
+\textbf{Diámetro.} La rigidez a flexión del alambre crece con la cuarta potencia del diámetro: con 0,13\mm\ es 2,9 veces la de 0,10. El retroceso del stent disminuye y el caudal sube a 32\,\%, pero el esfuerzo en la pared aumenta 45\,\% y el alambre aún supera la fluencia.
+
+\textbf{Radio de expansión.} Reducir el radio nominal 0,03\mm\ disminuye la interferencia entre el stent y el vaso. Con alambre de 0,13\mm, el esfuerzo máximo baja a 512\MPa, por debajo de la fluencia, y la deformación plástica es nula. Con alambre de 0,10\mm\ la fluencia persiste, y su factor de seguridad a fatiga con amplitud de presión de 100\,mmHg es 1,09. Un radio mayor no es viable: con 1,85\mm\ el modelo en Python estima 63\,\% más de caudal, pero el esfuerzo en la pared pasa de 0,37 a 0,58\MPa\ y el alambre supera la fluencia.
+
+\textbf{Diseño propuesto: cobalto-cromo L605, alambre de 0,13\mm\ y radio nominal de 1,72\mm, con placa modificada.} Es la única combinación sin fluencia y la de mayor factor de seguridad a fatiga. El caudal aumenta 24\,\%, prácticamente igual que con el alambre de 0,10\mm\ a 1,75. Frente al mismo alambre a 1,75\mm, se ceden 8 puntos de caudal a cambio de 24\,\% menos esfuerzo en la pared.
+
+\begin{figure}[!htb]\centering\includegraphics[width=.495\linewidth]{von-mises-propuesta}\hfill\includegraphics[width=.495\linewidth]{stent-propuesta}
+\caption*{Diseño propuesto: esfuerzo de von Mises en el vaso, en MPa (izquierda), y desplazamiento del stent, en mm (derecha).}\end{figure}
+
+\textbf{Contrapartida.} Respecto al punto de partida, el esfuerzo máximo en la pared pasa de 0,27 a 0,38\MPa. Además, un mayor diámetro de alambre se asocia con mayor riesgo de reestenosis: en un estudio clínico, un stent de 0,05\mm\ redujo ese riesgo 42\,\% frente a uno de 0,14~[5]. Los stents comerciales de cobalto-cromo usan entre 0,08 y 0,09\mm. El alambre de 0,13\mm\ se justifica para una lesión muy calcificada, no como diseño general.
+
+\section*{g) Verificación a fatiga}
+La Showcase no incluye verificación a fatiga; se agrega en este estudio. Un stent coronario se diseña para $4\times10^{8}$ ciclos cardíacos, cerca de diez años~[4]. Después de retirar el balón se agregaron dos pasos de carga a la corrida: presión de 120\,mmHg y de 80\,mmHg. Con ellos se obtiene, en cada punto del alambre, el esfuerzo medio $\sigma_m$ y la amplitud $\sigma_a$. Se aplica el criterio de Goodman modificado:
+\begin{equation*}\frac{1}{FS}=\frac{\sigma_m}{\sigma_u}+\frac{\sigma_a}{\sigma_e},\qquad \sigma_u=1449\MPa,\quad \sigma_e=207\MPa .\end{equation*}
+Aquí $\sigma_u$ es la resistencia última del cobalto-cromo L605 y $\sigma_e$, su límite de fatiga a $4\times10^{8}$ ciclos~[4]. Los pasos de carga se resuelven en ANSYS; el factor se calcula en un posproceso propio, con los esfuerzos axial y de flexión de cada elemento del alambre.
+
+\begin{table}[!htb]\centering\footnotesize\rowcolors{2}{white}{franja}
+\begin{tabularx}{\linewidth}{Xccc}\toprule\rowcolor{carbon}
+\cab{Punto crítico del alambre} & \cab{Esfuerzo medio} & \cab{Amplitud} & \cab{Factor de seguridad}\\\midrule
+Diseño propuesto, 80 a 120\,mmHg & 489\MPa & 21\MPa & 2,28\\
+Diseño propuesto, amplitud de presión de 100\,mmHg & 489\MPa & 53\MPa & 1,69\\
+Stent de referencia, 100\,mmHg~[4] & 735\MPa & 52\MPa & 1,32\\\bottomrule
+\end{tabularx}\end{table}
+
+\begin{figure}[!htb]\centering\includegraphics[width=.72\linewidth]{fatiga}
+\caption*{Diagrama de Goodman del diseño propuesto. La región bajo la línea corresponde a vida de $4\times10^{8}$ ciclos.}\end{figure}
+
+\textbf{El diseño propuesto cumple, y domina el esfuerzo medio.} La presión pulsátil aporta una amplitud pequeña; el esfuerzo medio proviene de la carga radial permanente del vaso. El esfuerzo máximo durante el ciclo es 534\MPa, inferior a la fluencia, por lo que no hay plasticidad cíclica. La fila de 100\,mmHg se obtiene escalando la amplitud calculada, no de otra corrida, y permite comparar con la referencia. En los diseños con fluencia, el cálculo con esfuerzos elásticos de sección es conservador.
+
+\section*{h) Modelo propio en Python}
+Lejos de los extremos y antes del contacto con el stent, el vaso es un tubo de dos capas con deformación axisimétrica. La forma débil queda en una dimensión:
+\begin{equation*}\int_{R_i}^{R_o}\left(P_r\,\frac{d\,\delta u}{dR}+P_\theta\,\frac{\delta u}{R}\right)R\,dR=p\,(R_i+u_i)\,\delta u_i .\end{equation*}
+A la izquierda está el trabajo virtual de los esfuerzos en la pared; a la derecha, el de la presión del balón, que es la condición natural. Se resuelve con el método de Galerkin, elementos cuadráticos, cuadratura de Gauss--Legendre y Newton--Raphson, con los mismos materiales de ANSYS.
+
+\begin{table}[!htb]\centering\footnotesize\rowcolors{2}{white}{franja}
+\begin{tabularx}{\linewidth}{Xccc}\toprule\rowcolor{carbon}
+\cab{Expansión radial con el balón (mm)} & \cab{Python} & \cab{ANSYS, centro} & \cab{Diferencia}\\\midrule
+Placa normal, 100\,kPa & 0,3326 & 0,3381 & $-$1,6\,\%\\
+Placa densa, 350\,kPa & 0,2176 & 0,2225 & $-$2,2\,\%\\
+Placa modificada, 130\,kPa & 0,2362 & 0,2396 & $-$1,4\,\%\\\bottomrule
+\end{tabularx}\end{table}
+
+La diferencia es la esperada: el modelo unidimensional supone deformación axial nula, y en ANSYS el vaso se acorta ligeramente.
+
+\textbf{Efecto de la rigidez del metal.} Al modelo se le agregó el stent como un resorte radial. Su rigidez se calibró con las corridas de acero y Nitinol, y con eso se recorre todo el intervalo de rigideces en segundos.
+
+\begin{figure}[!htb]\centering\includegraphics[width=.76\linewidth]{rigidez-del-metal}
+\caption*{Efecto de la rigidez del metal con el stent implantado. Línea: modelo en Python. Puntos: corridas en ANSYS.}\end{figure}
+
+Las dos curvas tienden a una asíntota. De 75 a 200\,GPa el radio aumenta 1,5\,\%; de 200 a 250, solo 0,2\,\%. Un metal más rígido que el acero casi no aumenta el radio. El modelo supone alambre elástico; por eso no refleja la ventaja del cobalto-cromo, que está en su resistencia.
+
+\textbf{Capacidad de predicción.} Para el diseño propuesto, el modelo da 25\,\% de caudal y 455\MPa\ en el alambre; ANSYS, 24\,\% y 512\MPa. El caudal difiere en un punto y el esfuerzo del alambre queda 11\,\% por debajo.
+
+\section*{i) ¿Qué decisión permite tomar?}
+\begin{itemize}
+\item \textbf{Seleccionar el metal.} El acero da más caudal; el Nitinol induce menor esfuerzo en la pared. La diferencia es de 5\,\% en caudal y de 16\,\% en esfuerzo.
+\item \textbf{Delimitar la validez del modelo elástico.} Es válido para el radio del lumen, pero no para evaluar la resistencia del alambre.
+\item \textbf{Identificar una lesión en la que el stent original es insuficiente.} Con la placa densa se requiere cinco veces más presión y la ganancia de caudal es de solo 4\,\%.
+\item \textbf{Definir un diseño para esa lesión.} Placa modificada, cobalto-cromo L605, alambre de 0,13\mm\ y radio nominal de 1,72\mm: 24\,\% de caudal, sin fluencia y con factor de seguridad a fatiga de 2,28.
+\end{itemize}
+
+\section*{j) Limitaciones}
+\begin{itemize}
+\item El Nitinol se modeló elástico lineal. No se incluye su superelasticidad, que es la razón principal para usarlo.
+\item El stent se introduce en su geometría expandida y sin esfuerzos. No se simula la expansión con el balón ni el endurecimiento por deformación que produce.
+\item La rigidez de la placa modificada, 4\MPa, es un supuesto. El módulo tangente del cobalto-cromo, 2000\MPa, es una estimación.
+\item La verificación a fatiga no incluye los esfuerzos residuales de la expansión ni defectos del material.
+\item La placa es un tubo homogéneo. Una lesión real es irregular y puede fracturarse.
+\item El caudal es una estimación con la ley de Poiseuille: no se resolvió el flujo.
+\item El radio del vaso sin stent con la placa modificada proviene del modelo en Python, no de ANSYS.
+\item El modelo en Python con stent se calibró con dos corridas, de modo que coincidir con ellas no lo valida por sí solo.
+\end{itemize}
