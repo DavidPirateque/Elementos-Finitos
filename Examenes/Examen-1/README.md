@@ -4,9 +4,13 @@ Dos estructuras planas resueltas en Python y comparadas con ANSYS. El enunciado 
 
 **[Informe (PDF)](Informe.pdf)** · **[Cuaderno con el código](Examen1.ipynb)**
 
+<div align="center">
+
 | Punto 1: marco | Punto 2: viga con dos barras |
-|---|---|
+|:---:|:---:|
 | ![Marco](figuras/punto1.png) | ![Viga con dos barras](figuras/punto2.png) |
+
+</div>
 
 | Desplazamiento máximo en los nodos | Python | ANSYS | Error |
 |---|---|---|---|
