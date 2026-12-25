@@ -10,9 +10,13 @@ David Santiago Pirateque Suárez y Samuel Esteban Bermudez Villarreal
 
 **[Informe técnico (PDF)](Documentos/Informe%20t%C3%A9cnico.pdf)** · **[Fundamento teórico (PDF)](Documentos/Fundamento%20te%C3%B3rico.pdf)** · **[Presentación (PDF)](Documentos/Presentaci%C3%B3n.pdf)** · **[Registro de simulaciones (PDF)](Documentos/Registro%20de%20simulaciones.pdf)**
 
+<div align="center">
+
 ![Desplazamiento del vaso con el stent puesto](Figuras/desplazamiento-stent.jpg)
 
 *Desplazamiento del vaso a presión sanguínea, en mm. El tejido se mete en las celdas del stent.*
+
+</div>
 
 ## En qué se diferencia de la Showcase
 
@@ -102,9 +106,13 @@ El esfuerzo publicado, 0,380 MPa, está sin promediar entre elementos; el archiv
 
 > **Corrección, 24 de diciembre de 2026.** Una versión anterior de esta página tomaba los valores del archivo resuelto como si fueran los publicados.
 
+<div align="center">
+
 ![Esfuerzo de von Mises en el vaso](Figuras/von-mises-acero.jpg)
 
 *Esfuerzo de von Mises a presión sanguínea, en MPa. Los máximos siguen la huella del alambre.*
+
+</div>
 
 ### Convergencia de malla
 
@@ -114,7 +122,11 @@ El esfuerzo publicado, 0,380 MPa, está sin promediar entre elementos; el archiv
 | Media | 26.398 | 0,151 mm | 1,731 mm | 0,215 MPa |
 | Fina | 64.984 | 0,147 mm | 1,726 mm | 0,224 MPa |
 
+<div align="center">
+
 ![Convergencia de malla](Figuras/convergencia-malla.png)
+
+</div>
 
 El desplazamiento y el radio se estabilizan. El esfuerzo máximo aparece justo bajo el alambre y sigue creciendo al refinar, así que es un valor local.
 
@@ -138,19 +150,31 @@ Un cilindro de dos capas resuelto con el método de Galerkin reproduce la etapa 
 | Desplazamiento máximo del stent | 0,043 mm | 0,077 mm | +77 % |
 | Radio interno medio | 1,731 mm | 1,709 mm | −1,3 % |
 
+<div align="center">
+
 ![Radio interno a lo largo del vaso](Figuras/radio-eje.png)
+
+</div>
 
 El Nitinol cede más: carga menos el tejido, a cambio de un paso de sangre un poco más estrecho. El caudal se estima con la ley de Poiseuille ($Q \propto r^4$) para una misma caída de presión.
 
+<div align="center">
+
 | Acero 316L | Nitinol |
-|---|---|
+|:---:|:---:|
 | ![Von Mises con stent de acero](Figuras/von-mises-acero-media.jpg) | ![Von Mises con stent de Nitinol](Figuras/von-mises-nitinol.jpg) |
 
 *Esfuerzo de von Mises a presión sanguínea, en MPa. Cada figura tiene su propia escala de color.*
 
+</div>
+
 ### Placa densa
 
+<div align="center">
+
 ![Radio interno según la presión del balón](Figuras/presion-radio.png)
+
+</div>
 
 Con E = 12 MPa, valor reportado para depósitos calcificados [2], la presión normal del balón lleva el radio interno solo a 1,65 mm y el stent, de 1,75 mm, no cabe. Con 0,35 MPa sí cabe, pero al desinflar el balón la placa aplasta el alambre:
 
@@ -161,7 +185,11 @@ Con E = 12 MPa, valor reportado para depósitos calcificados [2], la presión no
 | Caudal frente al vaso sin stent | +23 % | +4 % |
 | Deformación plástica máxima del alambre | 2,5 % | 7,0 % |
 
+<div align="center">
+
 ![Radio interno con las dos placas](Figuras/radio-placa-densa.png)
+
+</div>
 
 Con una placa tan rígida, este stent casi no mantiene abierto el vaso. El alambre se aplasta a saltos y el cálculo estático no los puede seguir, así que la descarga se resolvió [con inercia](Modelo%20en%20APDL). Un cuarto de tubo da el mismo radio. Llegar al resultado tomó ocho intentos, que están en el [registro de iteraciones](Iteraciones/Placa%20densa).
 
@@ -177,7 +205,11 @@ El acero 316L recocido empieza a ceder cerca de 207 MPa [3], y en el modelo elá
 | Desplazamiento máximo del vaso | 0,151 mm | 0,141 mm | −6 % |
 | Radio interno medio | 1,731 mm | 1,722 mm | −0,5 % |
 
+<div align="center">
+
 ![Radio interno con acero elástico y elastoplástico](Figuras/radio-plasticidad.png)
+
+</div>
 
 El stent cede sobre todo en los extremos. En el centro el vaso queda casi igual de abierto.
 
