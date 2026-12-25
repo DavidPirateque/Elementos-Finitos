@@ -20,13 +20,25 @@ Placa calcificada, con E = 12 MPa y balón de 0,35 MPa.
 
 *Iteraciones del paso 4. Intentos 1 a 3 del 22 de diciembre de 2026 y su madrugada; intentos 4 a 8 del 23 de diciembre; intento 9 del 24 de diciembre.*
 
+<div align="center">
+
 ![Avance de la descarga](avance.png)
+
+</div>
 
 ## En Mechanical
 
+<div align="center">
+
 ![Árbol del modelo resuelto en Mechanical](mechanical-arbol.png)
 
+</div>
+
+<div align="center">
+
 ![Von Mises con el stent puesto](mechanical-resuelto.jpg)
+
+</div>
 
 | Con el stent puesto | Intento 9, Mechanical | Intento 8, APDL | Diferencia |
 |---|---|---|---|
@@ -50,7 +62,11 @@ El esfuerzo del alambre coincide. Los desplazamientos máximos cambian más; las
 
 *Tubo completo, con acero elastoplástico.*
 
+<div align="center">
+
 ![Radio interno con las dos placas](../../Figuras/radio-placa-densa.png)
+
+</div>
 
 La placa densa aplasta el stent: el vaso queda casi igual que si no lo tuviera. Coincide con la estimación del [fundamento teórico](../../Documentos/Fundamento%20te%C3%B3rico.pdf), que daba unos 1,62 mm antes de tener este resultado.
 
