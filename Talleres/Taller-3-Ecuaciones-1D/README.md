@@ -8,13 +8,21 @@ Dos problemas resueltos en Python con el método de Galerkin y elementos lineale
 
 Tres especies con reacciones reversibles acopladas, difusión y convección. A la salida quedan 3,912 mol/L de A, 3,759 de B y 1,420 de C. La suma se mantiene en 9,091 mol/L, como exige el balance de masa.
 
+<div align="center">
+
 ![Concentraciones y convergencia](figuras/reactor.png)
+
+</div>
 
 ## Cable colgante
 
 Se busca por bisección la tensión horizontal de un cable de 60 m con carga variable y peso propio.
 
+<div align="center">
+
 ![Cable colgante](figuras/cable.png)
+
+</div>
 
 | Caso | T₀ con elementos finitos | T₀ analítica |
 |---|---|---|
