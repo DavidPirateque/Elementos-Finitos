@@ -4,7 +4,8 @@
 
 [Elementos Finitos](../..) / [ANSYS](..) / **Placa WAAM**
 
-Jorge Nicolás Garzón Acevedo (modelo en Python) y David Santiago Pirateque Suárez (réplica en ANSYS)
+Jorge Nicolás Garzón Acevedo (modelo en Python)<br>
+David Santiago Pirateque Suárez (réplica en ANSYS)
 
 <div align="center">
 
