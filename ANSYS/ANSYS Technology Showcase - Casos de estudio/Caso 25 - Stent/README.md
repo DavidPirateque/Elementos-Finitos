@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Autores** | David Santiago Pirateque Suárez y Samuel Esteban Bermudez Villarreal |
+| **Autores** | David Santiago Pirateque Suárez<br>Samuel Esteban Bermudez Villarreal |
 | **Curso** | Aplicaciones de Elementos Finitos, 2026-1. Universidad Nacional de Colombia, sede Bogotá |
 | **Tipo de análisis** | Estático no lineal: grandes deformaciones, hiperelasticidad, plasticidad y contacto |
 | **Herramientas** | ANSYS Student 2027 R1 (Workbench, SpaceClaim y Mechanical) y Python |
