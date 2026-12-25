@@ -12,9 +12,13 @@
 | **Herramientas** | ANSYS Student 2027 R1 (Workbench, SpaceClaim y Mechanical) y Python |
 | **Informe** | [Informe técnico en línea](Implementaci%C3%B3n%20del%20caso) · [Informe técnico (PDF)](Implementaci%C3%B3n%20del%20caso/Documentos/Informe%20t%C3%A9cnico.pdf) |
 
+<div align="center">
+
 ![Desplazamiento del vaso con el stent implantado](Implementaci%C3%B3n%20del%20caso/Figuras/desplazamiento-stent.jpg)
 
 *Desplazamiento del vaso con el stent implantado, en mm.*
+
+</div>
 
 ## Resumen
 
@@ -47,9 +51,13 @@ Cada carpeta de modelo tiene la misma organización: `Documentos` (informes en P
 
 ## Descripción del problema
 
+<div align="center">
+
 <img src="Figuras/seccion-vaso.png" width="430" alt="Sección transversal del vaso, con radios en mm">
 
 *Sección transversal antes de la expansión, con radios en mm. Los puntos indican el radio nominal del stent.*
+
+</div>
 
 | Parte | Geometría | Material |
 |---|---|---|
