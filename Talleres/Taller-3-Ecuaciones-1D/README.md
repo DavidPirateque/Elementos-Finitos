@@ -33,4 +33,7 @@ Se busca por bisección la tensión horizontal de un cable de 60 m con carga var
 
 ## Autores
 
-David Santiago Pirateque Suárez y Samuel Esteban Bermudez Villarreal. Las funciones base parten de las guías del curso, del profesor David Felipe Torres Arce. La revisión se hizo con apoyo de Claude (Anthropic).
+David Santiago Pirateque Suárez<br>
+Samuel Esteban Bermudez Villarreal
+
+Las funciones base parten de las guías del curso, del profesor David Felipe Torres Arce. La revisión se hizo con apoyo de Claude (Anthropic).
