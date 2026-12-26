@@ -20,9 +20,9 @@
 \newcommand{\dato}[2]{{\color{rojo}\fontsize{21}{25}\selectfont\bfseries #1}\\[1pt]{\small #2}}
 \newcommand{\pie}[1]{{\scriptsize\color{gris}#1}}
 \newcommand{\idea}[2][Idea clave]{\begin{block}{#1}#2\end{block}}
-\title{Effect of Stent Placement in Increasing Blood Flow}
+\title{Reconstrucción y verificación independiente del modelo de un stent coronario en una arteria con placa}
 \subtitle{Proyecto de curso -- Aplicaciones de Elementos Finitos}
-\hypersetup{pdftitle={Effect of Stent Placement in Increasing Blood Flow},pdfauthor={David Santiago Pirateque Suárez, Samuel Esteban Bermudez Villarreal},pdflang={es}}
+\hypersetup{pdftitle={Reconstrucción y verificación independiente del modelo de un stent coronario en una arteria con placa},pdfauthor={David Santiago Pirateque Suárez, Samuel Esteban Bermudez Villarreal},pdflang={es}}
 \begin{document}
 
 \begin{frame}
@@ -77,7 +77,7 @@ Ley de Poiseuille, con la misma caída de presión:
 \end{column}
 \begin{column}{.4\linewidth}\dato{+5\,\%}{de radio equivale a}\vspace{4mm}\par\dato{+22\,\%}{de caudal}\end{column}
 \end{columns}\vspace{5mm}
-\idea{Un pequeño aumento del radio produce un incremento grande del caudal. El flujo no se resuelve en el modelo: la ley sirve para interpretar el radio que queda.}
+\idea{Un pequeño aumento del radio produce un incremento grande del caudal. La estimación se comprueba después con ANSYS Fluent.}
 \end{frame}
 
 \begin{frame}{El equilibrio se resuelve en su forma débil}
@@ -114,12 +114,12 @@ Contacto & CONTA177 & Sin fricción\\\bottomrule
 \raggedright\idea[Secuencia]{El contacto se apaga mientras el balón abre el vaso y se activa con el stent ya colocado. Al final queda la presión sanguínea media, 13,3 kPa.}
 \end{frame}
 
-\begin{frame}{Con el stent puesto, el tejido se mete en las celdas}
+\begin{frame}{Con el stent implantado, el tejido se desplaza hacia las celdas}
 \begin{columns}[t]
 \begin{column}{.49\linewidth}\includegraphics[width=\linewidth]{desplazamiento-balon}\\[1mm]{\small Balón inflado: máximo de 0,356 mm}\end{column}
 \begin{column}{.49\linewidth}\includegraphics[width=\linewidth]{desplazamiento-stent}\\[1mm]{\small Con el stent: máximo de 0,147 mm}\end{column}
 \end{columns}\vspace{2mm}
-\idea[Prolapso]{El alambre sostiene la pared y el tejido se mete entre los anillos. Desplazamiento total en mm, malla fina.}
+\idea[Prolapso]{El alambre sostiene la pared y el tejido se desplaza entre los anillos. Desplazamiento total en mm, malla fina.}
 \end{frame}
 
 \begin{frame}{El esfuerzo se concentra bajo el alambre}
@@ -131,7 +131,7 @@ Contacto & CONTA177 & Sin fricción\\\bottomrule
 \end{frame}
 
 \begin{frame}{El desplazamiento converge; el esfuerzo máximo no del todo}
-\centering\includegraphics[height=4.9cm]{convergencia-malla}\par
+\centering\includegraphics[height=4.9cm]{grafica-convergencia-malla}\par
 \raggedright\idea[De la malla media a la fina]{El desplazamiento cambia 2,6\,\% y el esfuerzo 4,2\,\%. El esfuerzo máximo es un valor local, justo bajo el alambre.}
 \end{frame}
 
@@ -163,7 +163,7 @@ Stent & 0,0408 & 0,0381 & 0,0236 & +7\,\% & +73\,\%\\\bottomrule
 \begin{columns}[c]
 \begin{column}{.62\linewidth}\includegraphics[width=\linewidth]{presion-radio}\end{column}
 \begin{column}{.35\linewidth}
-\dato{0,26 MPa}{para que el stent quepa, frente a 0,05 MPa con la placa del caso base}\vspace{4mm}\par
+\dato{0,26 MPa}{para posicionar el stent, frente a 0,05 MPa con la placa del caso base}\vspace{4mm}\par
 \idea[A la presión normal]{Con 0,1 MPa el radio llega solo a 1,65 mm y el stent mide 1,75 mm.}
 \end{column}
 \end{columns}
@@ -179,15 +179,39 @@ Stent & 0,0408 & 0,0381 & 0,0236 & +7\,\% & +73\,\%\\\bottomrule
 \end{columns}
 \end{frame}
 
-\begin{frame}{La placa densa aplasta el stent}
+\begin{frame}{La placa densa comprime el stent}
 \begin{columns}[c]
 \begin{column}{.63\linewidth}\includegraphics[width=\linewidth]{radio-placa-densa}\end{column}
 \begin{column}{.34\linewidth}
 \dato{1,624 mm}{de radio interno con el stent, frente a 1,607 mm sin él}\vspace{4mm}\par
 \dato{+4\,\%}{de caudal, frente a +23\,\% con la placa del caso base}\vspace{4mm}\par
-\idea[Cómo convergió]{El alambre se aplasta a saltos. La descarga se resolvió con inercia para poder seguirlos.}
+\idea[Cómo convergió]{Tras la fluencia, la descarga presenta inestabilidades locales. Se resolvió con efectos de inercia.}
 \end{column}
 \end{columns}
+\end{frame}
+
+\begin{frame}{El diseño propuesto se confirma con este modelo}
+\begin{columns}[c]
+\begin{column}{.38\linewidth}\includegraphics[width=\linewidth]{von-mises-propuesta}\\[1mm]{\small Von Mises en el vaso, en MPa}\end{column}
+\begin{column}{.6\linewidth}\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcc@{}}\toprule
+ & \textbf{Implementación} & \textbf{Reconstrucción}\\\midrule
+Radio interno medio (mm) & 1,711 & 1,711\\
+Caudal estimado & +24\,\% & +24\,\%\\
+Von Mises en el vaso (MPa) & 0,379 & 0,385\\
+Esfuerzo en el alambre (MPa) & 512 & 580\\
+Factor a fatiga, 80 a 120 mmHg & 2,28 & 2,04\\\bottomrule
+\end{tabular}\end{column}
+\end{columns}\vspace{3mm}
+\idea[Conclusión]{El resultado en el vaso coincide. El alambre trabaja cerca de la fluencia, 547 MPa, en los anillos de los extremos.}
+\end{frame}
+
+\begin{frame}{ANSYS Fluent confirma el aumento de caudal}
+\begin{columns}[c]
+\begin{column}{.6\linewidth}\includegraphics[width=\linewidth]{flujo-caudal}\end{column}
+\begin{column}{.37\linewidth}\includegraphics[width=\linewidth]{flujo-esfuerzo-pared}\\[1mm]{\small Esfuerzo cortante en la pared, en Pa, a 60 ml/min}\end{column}
+\end{columns}\vspace{3mm}
+\idea[Modelo]{Flujo laminar y permanente en el lumen deformado. La diferencia con la ley de Poiseuille es menor al 1\,\%.}
 \end{frame}
 
 \begin{frame}{Un modelo 1D propio confirma la etapa del balón}
@@ -211,16 +235,16 @@ Densa, 0,35 MPa & 0,218 & 0,222 & −2,2\,\%\\\bottomrule
 \item \textbf{Nitinol elástico.} No incluye superelasticidad.
 \item \textbf{Colocación simplificada.} El stent aparece en su diámetro final y sin esfuerzos.
 \item \textbf{Geometría ideal.} La placa y la arteria son cilindros concéntricos.
-\item \textbf{Caudal estimado.} No se resolvió el flujo de sangre.
+\item \textbf{Flujo simplificado.} Pared rígida, régimen permanente y alambres no incluidos.
 \end{itemize}
 \end{frame}
 
 \begin{frame}{Conclusiones}
 \begin{itemize}\setlength{\itemsep}{8pt}
 \item El modelo hecho desde cero queda a 3\,\% o menos del archivo original de ANSYS. Ninguno de los dos reproduce las figuras publicadas.
-\item El acero abre más el vaso. El Nitinol carga menos el tejido.
-\item En una placa densa el stent no cabe con la presión normal del balón y, si se coloca con más presión, la placa lo aplasta.
-\item El acero cede incluso en el caso base. El stent se deforma más, pero el vaso queda casi igual de abierto.
+\item El acero da mayor radio de lumen. El Nitinol induce menor esfuerzo en la pared.
+\item En una placa densa el stent no se puede posicionar con la presión original del balón. Con más presión, la placa lo comprime al retirar el balón.
+\item El acero 316L fluye incluso en el caso base. El stent se deforma más, pero el radio del lumen cambia solo 0,5\,\%.
 \end{itemize}\vspace{3mm}
 \idea[Informe, scripts y resultados]{github.com/DavidPirateque/Elementos-Finitos}
 \end{frame}

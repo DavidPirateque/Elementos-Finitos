@@ -30,24 +30,25 @@
 \newcommand{\MPa}{\,\text{MPa}}\newcommand{\mm}{\,\text{mm}}
 \hypersetup{pdftitle={Fundamento teórico del modelo de stent},pdfauthor={David Santiago Pirateque Suárez, Samuel Esteban Bermudez Villarreal},pdflang={es}}
 \setlength{\cftsecnumwidth}{2em}
+\flushbottom\setlength{\parskip}{6pt plus 5pt}\setlength{\textfloatsep}{12pt plus 14pt}\setlength{\floatsep}{10pt plus 12pt}\setlength{\intextsep}{10pt plus 12pt}
 \begin{document}
 \newgeometry{hmargin=2.8cm,top=2.7cm,bottom=2.3cm}
 \begin{titlepage}\centering
-\rule{\linewidth}{1pt}\par\vspace{.6cm}
-\includegraphics[width=3.4cm]{escudo}\par\vspace{.55cm}
+\rule{\linewidth}{1pt}\par\vspace{0.47cm}
+\includegraphics[width=3.4cm]{escudo}\par\vspace{0.43cm}
 {\large\bfseries Universidad Nacional de Colombia\par}\vspace{3pt}
-{\color{suave}Facultad de Ingeniería\\ Departamento de Ingeniería Mecánica y Mecatrónica\par}\vspace{.8cm}
-\rule{\linewidth}{.4pt}\par\vspace{.7cm}
-{\large\color{suave}Effect of Stent Placement in Increasing Blood Flow\par}\vspace{9pt}
+{\color{suave}Facultad de Ingeniería\\ Departamento de Ingeniería Mecánica y Mecatrónica\par}\vspace{0.62cm}
+\rule{\linewidth}{.4pt}\par\vspace{0.55cm}
+{\large\color{suave}Reconstrucción y verificación independiente del modelo\\ de un stent coronario en una arteria con placa\par}\vspace{9pt}
 {\LARGE\bfseries Fundamento teórico\\[5pt] del modelo\par}\vspace{11pt}
-{\color{suave}Ecuaciones, deducciones y comprobaciones\par}\vspace{.8cm}
-\rule{\linewidth}{.4pt}\par\vspace{.7cm}
+{\color{suave}Ecuaciones, deducciones y comprobaciones\par}\vspace{0.62cm}
+\rule{\linewidth}{.4pt}\par\vspace{0.55cm}
 \begin{minipage}[t]{.47\linewidth}\vspace{0pt}\centering\small
 \textbf{Docentes:}\\[6pt] David Felipe Torres Arce\\[5pt] Diego Alexander Garzón Alvarado
 \end{minipage}\hfill\begin{minipage}[t]{1pt}\vspace{0pt}\rule{.8pt}{2.6cm}\end{minipage}\hfill
 \begin{minipage}[t]{.47\linewidth}\vspace{0pt}\centering\small
 \textbf{Estudiantes:}\\[6pt] David Santiago Pirateque Suárez\\ {\footnotesize\ttfamily dpirateque@unal.edu.co}\\[5pt] Samuel Esteban Bermudez Villarreal\\ {\footnotesize\ttfamily sabermudezv@unal.edu.co}
-\end{minipage}\par\vspace{.6cm}
+\end{minipage}\par\vspace{0.47cm}
 \vfill
 \rule{\linewidth}{.4pt}\par\vspace{5pt}
 {\small\color{suave}\textbf{Asignatura:} Aplicaciones de Elementos Finitos, 2026-1\par\vspace{9pt}
@@ -57,13 +58,13 @@
 \restoregeometry
 \pagenumbering{roman}\setcounter{page}{1}
 \section*{Propósito}
-Este documento explica las ecuaciones que hay detrás del modelo de stent: de dónde salen, qué supone cada una y dónde se usa en ANSYS o en Python. Complementa el informe, que presenta el modelo y los resultados.
+Este documento presenta las ecuaciones del modelo de stent: su origen, sus hipótesis y su uso en ANSYS o en Python. Complementa el informe, que presenta el modelo y los resultados.
 
 Cada tema termina, cuando es posible, con una comprobación numérica hecha con el mismo código del proyecto. La tabla~\ref{tab:comprobaciones} las reúne.
 
 \section*{Índice}
 {\setlength{\parskip}{0pt}\makeatletter\@starttoc{toc}\makeatother}
-\clearpage\pagenumbering{arabic}
+\pagenumbering{arabic}\setcounter{page}{1}
 
 \section{Cinemática de grandes deformaciones}
 Las secciones 1 a 4 siguen la notación de Holzapfel~\cite{holzapfel} y Simo y Hughes~\cite{simo}; la de contacto, la de Wriggers~\cite{wriggers}.
@@ -108,10 +109,10 @@ La carga se aplica en incrementos. Si uno no converge, ANSYS lo divide y vuelve 
 \begin{equation}
 \bm F_\text{est}=c\,\bm M^{*}\frac{\Delta\bm u}{\Delta t}.
 \end{equation}
-Donde el modelo es estable, $\Delta\bm u$ es pequeño y el término casi no actúa. Donde un punto salta de golpe, lo frena. El programa calcula $c$ a partir de la relación entre la energía disipada y la energía de deformación, que aquí se fijó en 0,1 como máximo previsto, igual que en el caso de referencia~\cite{showcase,estab}.
+Donde el modelo es estable, $\Delta\bm u$ es pequeño y el término casi no actúa. Donde se presenta una inestabilidad local, limita el desplazamiento. El programa calcula $c$ a partir de la relación entre la energía disipada y la energía de deformación, que aquí se fijó en 0,1 como máximo previsto, igual que en el caso de referencia~\cite{showcase,estab}.
 
 \subsection{Descarga con inercia}\label{sec:inercia}
-Con la placa densa la estabilización no alcanzó. El alambre se aplasta a saltos, y en cada salto $\bm K_T$ deja de ser definida positiva: no hay un equilibrio estático cercano al que llegar. En esa descarga se agregó la inercia, con el método de Euler implícito:
+Con la placa densa la estabilización no fue suficiente. Después de la fluencia, la descarga presenta inestabilidades locales en las que $\bm K_T$ deja de ser definida positiva: no existe un equilibrio estático cercano. En esa descarga se agregó la inercia, con el método de Euler implícito:
 \begin{gather}
 \bm M\,\bm a+\bm f_\text{int}(\bm u)=\bm f_\text{ext},\qquad \bm a\approx\frac{1}{\Delta t}\left(\frac{\bm u_{n+1}-\bm u_n}{\Delta t}-\bm v_n\right),\\
 \left(\frac{\bm M}{\Delta t^2}+\bm K_T\right)\Delta\bm u=\bm R .
@@ -163,9 +164,9 @@ El acero es elástico mientras el esfuerzo equivalente de von Mises no llega a l
 \begin{equation}
 f=\sqrt{\tfrac32\,\bm s:\bm s}-\left(\sigma_y+H\bar\varepsilon^{p}\right)\le 0,\qquad \dot{\bm\varepsilon}^{p}=\dot\gamma\,\frac{3\,\bm s}{2\,\sigma_\text{eq}},\qquad \dot\gamma\ge0,\quad \dot\gamma f=0,
 \end{equation}
-donde $\bm s$ es la parte del esfuerzo que cambia la forma. El modelo bilineal se define con $\sigma_y=207\MPa$ y el módulo tangente $E_T=692\MPa$, y $H=E\,E_T/(E-E_T)=694\MPa$. Como $E_T$ es apenas el 0,35\,\% de $E$, una vez que el alambre cede casi no gana resistencia.
+donde $\bm s$ es la parte del esfuerzo que cambia la forma. El modelo bilineal se define con $\sigma_y=207\MPa$ y el módulo tangente $E_T=692\MPa$, y $H=E\,E_T/(E-E_T)=694\MPa$. Como $E_T$ es apenas el 0,35\,\% de $E$, después de la fluencia el alambre conserva poca rigidez.
 
-\textbf{Qué aguanta el alambre.} En una sección circular de diámetro $d=0{,}1\mm$ sometida a flexión, la superficie empieza a ceder con $M_y=\pi d^3\sigma_y/32=0{,}0203\,\text{N\,mm}$ y toda la sección cede con $M_p=d^3\sigma_y/6=0{,}0345\,\text{N\,mm}$, 1,70 veces más. Pasado ese punto, el alambre dobla en las coronas como si tuviera una bisagra.
+\textbf{Capacidad a flexión del alambre.} En una sección circular de diámetro $d=0{,}1\mm$ sometida a flexión, la fluencia inicia en la superficie con $M_y=\pi d^3\sigma_y/32=0{,}0203\,\text{N\,mm}$ y toda la sección fluye con $M_p=d^3\sigma_y/6=0{,}0345\,\text{N\,mm}$, 1,70 veces más. Pasado ese punto, se forman rótulas plásticas en las coronas.
 
 \section{Elementos finitos}
 \subsection{Hexaedro de 8 nodos y bloqueo volumétrico}\label{sec:bloqueo}
@@ -251,10 +252,10 @@ Acero elastoplástico, placa densa & 1,627 & 0,038\\\bottomrule
 
 Dos conclusiones:
 \begin{itemize}
-\item El Nitinol queda en un radio menor porque cede más, y por eso recibe menos carga (tabla~\ref{tab:ps}).
-\item Mantener la placa densa en 1,75\mm\ exigiría 0,243\MPa, unas ocho veces la carga con la que el alambre del caso base ya cedió. El stent se tiene que aplastar hasta un radio donde el tejido empuje menos. Sin stent, esa placa vuelve a 1,607\mm. ANSYS dio 1,627\mm\ en el centro, donde el tejido empuja 0,038\MPa: cerca de lo que ese alambre soporta en el caso base.
+\item El Nitinol queda en un radio menor porque su retroceso radial es mayor, y por eso recibe menos carga (tabla~\ref{tab:ps}).
+\item Mantener la placa densa en 1,75\mm\ exigiría 0,243\MPa, unas ocho veces la carga con la que el alambre del caso base ya fluye. El stent se comprime hasta un radio en el que la carga del tejido es menor. Sin stent, esa placa regresa a 1,607\mm. ANSYS dio 1,627\mm\ en el centro, donde la carga del tejido es 0,038\MPa, cercana a la que ese alambre soporta en el caso base.
 \end{itemize}
-Es una estimación: supone una pared uniforme y no ve cómo el tejido se mete entre los alambres.
+Es una estimación: supone una pared uniforme y no representa el prolapso del tejido entre los alambres.
 
 \section{Caudal}
 Para un fluido newtoniano en flujo laminar, el equilibrio de un cilindro de fluido de radio $s$ da el esfuerzo cortante $\tau=s\,\Delta P/(2L)$. Con $\tau=-\mu\,dv/ds$ y $v(r)=0$,

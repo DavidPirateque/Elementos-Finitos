@@ -1,48 +1,102 @@
-\documentclass[11pt,letterpaper]{article}\usepackage[spanish,es-noshorthands]{babel}\usepackage[T1]{fontenc}\usepackage{lmodern,graphicx,booktabs,geometry,array}\geometry{margin=2cm}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\pagestyle{plain}
+\documentclass[11pt,letterpaper]{article}\usepackage[spanish,es-noshorthands]{babel}\usepackage[T1]{fontenc}\usepackage{lmodern,graphicx,booktabs,geometry,array}\geometry{hmargin=2cm,top=1.5cm,bottom=1.7cm}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\pagestyle{plain}
+\usepackage[hidelinks,pdftitle={Registro de simulaciones. Reconstrucción independiente del caso}]{hyperref}
 \begin{document}{\LARGE\bfseries Registro de simulaciones}\par
-Stent en una arteria con placa. Placa normal, balón de 0,1\,MPa. Las siete corridas se hicieron en Mechanical, con el tubo completo, el 22 de diciembre de 2026.\par
-\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{p{6.4cm}rrlccc}\toprule
-Corrida & Nodos & Tiempo & Estado & Vaso (mm) & Von Mises (MPa) & Stent (mm)\\\midrule
-Malla gruesa & 11.888 & 12 min & Resuelto & 0,1592 & 0,2134 & 0,0506\\
-Malla media, caso base & 26.398 & 43 min & Resuelto & 0,1507 & 0,2147 & 0,0432\\
-Malla media, más densa en los extremos & 26.398 & 25 min & Resuelto & 0,1500 & 0,2034 & 0,0451\\
-Malla fina & 64.984 & 78 min & Resuelto & 0,1468 & 0,2237 & 0,0408\\
-Contacto de Lagrange aumentado & 26.398 & 23 min & Resuelto & 0,1506 & 0,2140 & 0,0432\\
-Stent de Nitinol & 26.398 & 39 min & Resuelto & 0,1291 & 0,1781 & 0,0765\\
-Acero que cede (elastoplástico) & 26.398 & 64 min & Resuelto & 0,1413 & 0,2028 & 0,0758\\
+\textbf{Reconstrucción y verificación independiente del modelo de un stent coronario en una arteria con placa}\par
+David Santiago Pirateque Suárez\\ Samuel Esteban Bermudez Villarreal\par
+La geometría, la malla, las uniones y el contacto se construyeron desde cero. Todas las corridas se hicieron en Workbench y Mechanical, con el tubo completo, el 25 de diciembre de 2026. Cada una conserva su propio bloque en el proyecto.\par
+\begin{center}\footnotesize\setlength{\tabcolsep}{2.6pt}\begin{tabular}{r>{\raggedright}p{4.6cm}crrrlccc}\toprule
+N.º & Corrida & Sección & Nodos & Elementos & Tiempo & Estado & Vaso (mm) & Stent (mm) & V.\,Mises (MPa)\\\midrule
+1 & Malla gruesa & 4 & 11.888 & 7.892 & 7 min & Resuelto & 0,1592 & 0,0506 & 0,2134\\
+2 & Malla media & 4 & 26.398 & 20.612 & 33 min & Resuelto & 0,1507 & 0,0432 & 0,2147\\
+3 & Malla fina & 4 & 64.984 & 55.412 & 60 min & Resuelto & 0,1468 & 0,0408 & 0,2237\\
+4 & Malla media, refinada en los extremos & 4 & 26.398 & 20.612 & 23 min & Resuelto & 0,1500 & 0,0451 & 0,2034\\
+5 & Contacto de Lagrange aumentado & 4 & 26.398 & 20.612 & 31 min & Resuelto & 0,1506 & 0,0432 & 0,2140\\
+6 & Stent de Nitinol & 6.2 & 26.398 & 20.612 & 28 min & Resuelto & 0,1291 & 0,0765 & 0,1781\\
+7 & Acero elastoplástico & 6.3 & 26.398 & 20.612 & 42 min & Resuelto & 0,1413 & 0,0758 & 0,2028\\
+8 & Diseño propuesto: cobalto-cromo de 0,13 mm, radio de 1,72 mm & 6.5 & 26.398 & 20.612 & 35 min & Resuelto & 0,1325 & 0,0228 & 0,3847\\
 \bottomrule\end{tabular}\end{center}
-{\footnotesize Vaso, von Mises y stent son valores máximos con el stent puesto. El estado y las cifras vienen del registro que Mechanical escribió al terminar cada corrida.}
+{\footnotesize Vaso, stent y von Mises son valores máximos con el stent implantado (paso 4). Von Mises promediado entre elementos vecinos.}
 
-\textbf{Qué hay guardado de cada una:} el archivo de entrada completo de ANSYS (sirve para repetirla), el registro con sus cifras, once imágenes o más exportadas por Mechanical y los valores nodo por nodo en texto.
+\subsection*{Comparación con la Showcase, malla fina}
+\begin{center}\small\begin{tabular}{lccccc}\toprule
+ & & \multicolumn{2}{c}{Archivo original de ANSYS} & \multicolumn{2}{c}{Publicado}\\
+Desplazamiento & Este modelo & Valor & Diferencia & Valor & Diferencia\\\midrule
+Arteria con el balón, máximo & 0,3565 mm & 0,3554 mm & 0,3\,\% & No publicado & No publicado\\
+Arteria con el stent, máximo & 0,1468 mm & 0,1512 mm & 2,9\,\% & 0,1856 mm & 21\,\%\\
+Stent, máximo & 0,0408 mm & 0,0381 mm & 7,1\,\% & 0,0236 mm & 73\,\%\\\bottomrule\end{tabular}\end{center}
+{\footnotesize \emph{Archivo original}: el archivo de entrada de la Showcase, resuelto sin cambios. \emph{Publicado}: los valores escritos en las figuras 25.11 y 25.13.}
 
-\textbf{Qué no hay:} el archivo de resultados que se abre en Mechanical ni un pantallazo del árbol con los chulos, porque cada corrida reemplazó a la anterior en el mismo bloque. La placa densa sí conserva ambas cosas.
-\vspace{4pt}
+\subsection*{Repetibilidad}
+Las corridas 1 a 7 repiten las del 22 de diciembre de 2026, que compartían un mismo bloque del proyecto. Los resultados son idénticos. La placa densa se documenta aparte, en el registro de iteraciones del repositorio.
+\clearpage\subsection*{Corrida 1. Malla gruesa}
+{\small Sección 4 del informe \textbullet\ 11.888 nodos, 7.892 elementos \textbullet\ 7 minutos \textbullet\ Estado en Mechanical: \textbf{Resuelto}}\par\medskip
+\begin{minipage}{.53\linewidth}\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}p{6.9cm}r@{}}\toprule Resultado & Valor\\\midrule Arteria con el balón, desplazamiento máximo & 0,3549 mm\\ Arteria con el stent, desplazamiento máximo & 0,1592 mm\\ Stent, desplazamiento máximo & 0,0506 mm\\ Stent, desplazamiento promedio & 0,0305 mm\\ Radio interno medio, zona del stent & 1,741 mm\\ Von Mises máximo en el vaso, promediado & 0,2134 MPa\\ Von Mises máximo en el vaso, sin promediar & 0,2351 MPa\\ Von Mises máximo en la arteria & 0,0435 MPa\\\bottomrule\end{tabular}\end{minipage}\hfill\begin{minipage}{.44\linewidth}\centering\includegraphics[width=\linewidth]{caso_rec_gruesa_desplazamiento_del_stent_paso_4}\\[3pt]{\footnotesize Desplazamiento del stent}\end{minipage}\par\medskip
+\textbf{Árbol del modelo en Mechanical, de arriba hacia abajo}\par\smallskip\hfil\includegraphics[width=.74\linewidth]{arbol_rec_gruesa}\par\medskip
+\textbf{Malla y desplazamiento del vaso con el balón}\par\smallskip
+\hfill\includegraphics[width=.41\linewidth]{caso_rec_gruesa_malla_corte}\hfill\includegraphics[width=.41\linewidth]{caso_rec_gruesa_desplazamiento_del_vaso_paso_1}\hfill\null\par\medskip
+\textbf{Con el stent implantado: desplazamiento del vaso y esfuerzo de von Mises}\par\nobreak\smallskip
+\hfill\includegraphics[width=.41\linewidth]{caso_rec_gruesa_desplazamiento_del_vaso_paso_4}\hfill\includegraphics[width=.41\linewidth]{caso_rec_gruesa_von_mises_vaso_paso_4}\hfill\null\par
 
-\begin{minipage}{\linewidth}\subsection*{Malla gruesa}
-\includegraphics[width=.495\linewidth]{malla_gruesa_desplazamiento_del}\hfill\includegraphics[width=.495\linewidth]{malla_gruesa_von_mises}\par\vspace{2pt}
-{\footnotesize Desplazamiento del vaso (izquierda) y esfuerzo de von Mises (derecha), con el stent puesto. Archivos: \texttt{malla\_gruesa\_ds.dat}, \texttt{log\_serie.txt} y \texttt{figuras/malla\_gruesa\_*}.}\end{minipage}\par\vspace{14pt}
+\clearpage\subsection*{Corrida 2. Malla media}
+{\small Sección 4 del informe \textbullet\ 26.398 nodos, 20.612 elementos \textbullet\ 33 minutos \textbullet\ Estado en Mechanical: \textbf{Resuelto}}\par\medskip
+\begin{minipage}{.53\linewidth}\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}p{6.9cm}r@{}}\toprule Resultado & Valor\\\midrule Arteria con el balón, desplazamiento máximo & 0,3561 mm\\ Arteria con el stent, desplazamiento máximo & 0,1507 mm\\ Stent, desplazamiento máximo & 0,0432 mm\\ Stent, desplazamiento promedio & 0,0272 mm\\ Radio interno medio, zona del stent & 1,731 mm\\ Von Mises máximo en el vaso, promediado & 0,2147 MPa\\ Von Mises máximo en el vaso, sin promediar & 0,2389 MPa\\ Von Mises máximo en la arteria & 0,0507 MPa\\ Esfuerzo máximo en el alambre, axial más flexión & 689 MPa\\\bottomrule\end{tabular}\end{minipage}\hfill\begin{minipage}{.44\linewidth}\centering\includegraphics[width=\linewidth]{caso_rec_media_desplazamiento_del_stent_paso_4}\\[3pt]{\footnotesize Desplazamiento del stent}\end{minipage}\par\medskip
+\textbf{Árbol del modelo en Mechanical, de arriba hacia abajo}\par\smallskip\hfil\includegraphics[width=.74\linewidth]{arbol_rec_media}\par\medskip
+\textbf{Malla y desplazamiento del vaso con el balón}\par\smallskip
+\hfill\includegraphics[width=.41\linewidth]{caso_rec_media_malla_corte}\hfill\includegraphics[width=.41\linewidth]{caso_rec_media_desplazamiento_del_vaso_paso_1}\hfill\null\par\medskip
+\textbf{Con el stent implantado: desplazamiento del vaso y esfuerzo de von Mises}\par\nobreak\smallskip
+\hfill\includegraphics[width=.41\linewidth]{caso_rec_media_desplazamiento_del_vaso_paso_4}\hfill\includegraphics[width=.41\linewidth]{caso_rec_media_von_mises_vaso_paso_4}\hfill\null\par
 
-\begin{minipage}{\linewidth}\subsection*{Malla media, caso base}
-\includegraphics[width=.495\linewidth]{malla_media_desplazamiento_del}\hfill\includegraphics[width=.495\linewidth]{malla_media_von_mises}\par\vspace{2pt}
-{\footnotesize Desplazamiento del vaso (izquierda) y esfuerzo de von Mises (derecha), con el stent puesto. Archivos: \texttt{01\_replica\_ds.dat}, \texttt{log\_01\_replica.txt} y \texttt{figuras/malla\_media\_*}.}\end{minipage}\par\vspace{14pt}
+\clearpage\subsection*{Corrida 3. Malla fina}
+{\small Sección 4 del informe \textbullet\ 64.984 nodos, 55.412 elementos \textbullet\ 60 minutos \textbullet\ Estado en Mechanical: \textbf{Resuelto}}\par\medskip
+\begin{minipage}{.53\linewidth}\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}p{6.9cm}r@{}}\toprule Resultado & Valor\\\midrule Arteria con el balón, desplazamiento máximo & 0,3565 mm\\ Arteria con el stent, desplazamiento máximo & 0,1468 mm\\ Stent, desplazamiento máximo & 0,0408 mm\\ Stent, desplazamiento promedio & 0,0258 mm\\ Radio interno medio, zona del stent & 1,726 mm\\ Von Mises máximo en el vaso, promediado & 0,2237 MPa\\ Von Mises máximo en el vaso, sin promediar & 0,2565 MPa\\ Von Mises máximo en la arteria & 0,0558 MPa\\ Esfuerzo máximo en el alambre, axial más flexión & 651 MPa\\\bottomrule\end{tabular}\end{minipage}\hfill\begin{minipage}{.44\linewidth}\centering\includegraphics[width=\linewidth]{caso_rec_fina_desplazamiento_del_stent_paso_4}\\[3pt]{\footnotesize Desplazamiento del stent}\end{minipage}\par\medskip
+\textbf{Árbol del modelo en Mechanical, de arriba hacia abajo}\par\smallskip\hfil\includegraphics[width=.74\linewidth]{arbol_rec_fina}\par\medskip
+\textbf{Malla y desplazamiento del vaso con el balón}\par\smallskip
+\hfill\includegraphics[width=.41\linewidth]{caso_rec_fina_malla_corte}\hfill\includegraphics[width=.41\linewidth]{caso_rec_fina_desplazamiento_del_vaso_paso_1}\hfill\null\par\medskip
+\textbf{Con el stent implantado: desplazamiento del vaso y esfuerzo de von Mises}\par\nobreak\smallskip
+\hfill\includegraphics[width=.41\linewidth]{caso_rec_fina_desplazamiento_del_vaso_paso_4}\hfill\includegraphics[width=.41\linewidth]{caso_rec_fina_von_mises_vaso_paso_4}\hfill\null\par
 
-\begin{minipage}{\linewidth}\subsection*{Malla media, más densa en los extremos}
-\includegraphics[width=.495\linewidth]{malla_showcase_desplazamiento_del}\hfill\includegraphics[width=.495\linewidth]{malla_showcase_von_mises}\par\vspace{2pt}
-{\footnotesize Desplazamiento del vaso (izquierda) y esfuerzo de von Mises (derecha), con el stent puesto. Archivos: \texttt{malla\_showcase\_ds.dat}, \texttt{log\_serie.txt} y \texttt{figuras/malla\_showcase\_*}.}\end{minipage}\par\vspace{14pt}
+\clearpage\subsection*{Corrida 4. Malla media, refinada en los extremos}
+{\small Sección 4 del informe \textbullet\ 26.398 nodos, 20.612 elementos \textbullet\ 23 minutos \textbullet\ Estado en Mechanical: \textbf{Resuelto}}\par\medskip
+\begin{minipage}{.53\linewidth}\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}p{6.9cm}r@{}}\toprule Resultado & Valor\\\midrule Arteria con el balón, desplazamiento máximo & 0,3561 mm\\ Arteria con el stent, desplazamiento máximo & 0,1500 mm\\ Stent, desplazamiento máximo & 0,0451 mm\\ Stent, desplazamiento promedio & 0,0276 mm\\ Radio interno medio, zona del stent & 1,731 mm\\ Von Mises máximo en el vaso, promediado & 0,2034 MPa\\ Von Mises máximo en el vaso, sin promediar & 0,2291 MPa\\ Von Mises máximo en la arteria & 0,0469 MPa\\\bottomrule\end{tabular}\end{minipage}\hfill\begin{minipage}{.44\linewidth}\centering\includegraphics[width=\linewidth]{caso_rec_extremos_desplazamiento_del_stent_paso_4}\\[3pt]{\footnotesize Desplazamiento del stent}\end{minipage}\par\medskip
+\textbf{Árbol del modelo en Mechanical, de arriba hacia abajo}\par\smallskip\hfil\includegraphics[width=.74\linewidth]{arbol_rec_extremos}\par\medskip
+\textbf{Malla y desplazamiento del vaso con el balón}\par\smallskip
+\hfill\includegraphics[width=.41\linewidth]{caso_rec_extremos_malla_corte}\hfill\includegraphics[width=.41\linewidth]{caso_rec_extremos_desplazamiento_del_vaso_paso_1}\hfill\null\par\medskip
+\textbf{Con el stent implantado: desplazamiento del vaso y esfuerzo de von Mises}\par\nobreak\smallskip
+\hfill\includegraphics[width=.41\linewidth]{caso_rec_extremos_desplazamiento_del_vaso_paso_4}\hfill\includegraphics[width=.41\linewidth]{caso_rec_extremos_von_mises_vaso_paso_4}\hfill\null\par
 
-\begin{minipage}{\linewidth}\subsection*{Malla fina}
-\includegraphics[width=.495\linewidth]{malla_fina_desplazamiento_del}\hfill\includegraphics[width=.495\linewidth]{malla_fina_von_mises}\par\vspace{2pt}
-{\footnotesize Desplazamiento del vaso (izquierda) y esfuerzo de von Mises (derecha), con el stent puesto. Archivos: \texttt{malla\_fina\_ds.dat}, \texttt{log\_serie.txt} y \texttt{figuras/malla\_fina\_*}.}\end{minipage}\par\vspace{14pt}
+\clearpage\subsection*{Corrida 5. Contacto de Lagrange aumentado}
+{\small Sección 4 del informe \textbullet\ 26.398 nodos, 20.612 elementos \textbullet\ 31 minutos \textbullet\ Estado en Mechanical: \textbf{Resuelto}}\par\medskip
+\begin{minipage}{.53\linewidth}\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}p{6.9cm}r@{}}\toprule Resultado & Valor\\\midrule Arteria con el balón, desplazamiento máximo & 0,3561 mm\\ Arteria con el stent, desplazamiento máximo & 0,1506 mm\\ Stent, desplazamiento máximo & 0,0432 mm\\ Stent, desplazamiento promedio & 0,0272 mm\\ Radio interno medio, zona del stent & 1,731 mm\\ Von Mises máximo en el vaso, promediado & 0,2140 MPa\\ Von Mises máximo en el vaso, sin promediar & 0,2387 MPa\\ Von Mises máximo en la arteria & 0,0507 MPa\\\bottomrule\end{tabular}\end{minipage}\hfill\begin{minipage}{.44\linewidth}\centering\includegraphics[width=\linewidth]{caso_rec_aumentado_desplazamiento_del_stent_paso_4}\\[3pt]{\footnotesize Desplazamiento del stent}\end{minipage}\par\medskip
+\textbf{Árbol del modelo en Mechanical, de arriba hacia abajo}\par\smallskip\hfil\includegraphics[width=.74\linewidth]{arbol_rec_aumentado}\par\medskip
+\textbf{Malla y desplazamiento del vaso con el balón}\par\smallskip
+\hfill\includegraphics[width=.41\linewidth]{caso_rec_aumentado_malla_corte}\hfill\includegraphics[width=.41\linewidth]{caso_rec_aumentado_desplazamiento_del_vaso_paso_1}\hfill\null\par\medskip
+\textbf{Con el stent implantado: desplazamiento del vaso y esfuerzo de von Mises}\par\nobreak\smallskip
+\hfill\includegraphics[width=.41\linewidth]{caso_rec_aumentado_desplazamiento_del_vaso_paso_4}\hfill\includegraphics[width=.41\linewidth]{caso_rec_aumentado_von_mises_vaso_paso_4}\hfill\null\par
 
-\begin{minipage}{\linewidth}\subsection*{Contacto de Lagrange aumentado}
-\includegraphics[width=.495\linewidth]{base_aumentado_desplazamiento_del}\hfill\includegraphics[width=.495\linewidth]{base_aumentado_von_mises}\par\vspace{2pt}
-{\footnotesize Desplazamiento del vaso (izquierda) y esfuerzo de von Mises (derecha), con el stent puesto. Archivos: \texttt{base\_aumentado\_ds.dat}, \texttt{log\_serie2.txt} y \texttt{figuras/base\_aumentado\_*}.}\end{minipage}\par\vspace{14pt}
+\clearpage\subsection*{Corrida 6. Stent de Nitinol}
+{\small Sección 6.2 del informe \textbullet\ 26.398 nodos, 20.612 elementos \textbullet\ 28 minutos \textbullet\ Estado en Mechanical: \textbf{Resuelto}}\par\medskip
+\begin{minipage}{.53\linewidth}\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}p{6.9cm}r@{}}\toprule Resultado & Valor\\\midrule Arteria con el balón, desplazamiento máximo & 0,3561 mm\\ Arteria con el stent, desplazamiento máximo & 0,1291 mm\\ Stent, desplazamiento máximo & 0,0765 mm\\ Stent, desplazamiento promedio & 0,0531 mm\\ Radio interno medio, zona del stent & 1,709 mm\\ Von Mises máximo en el vaso, promediado & 0,1781 MPa\\ Von Mises máximo en el vaso, sin promediar & 0,1892 MPa\\ Von Mises máximo en la arteria & 0,0461 MPa\\ Esfuerzo máximo en el alambre, axial más flexión & 475 MPa\\\bottomrule\end{tabular}\end{minipage}\hfill\begin{minipage}{.44\linewidth}\centering\includegraphics[width=\linewidth]{caso_rec_nitinol_desplazamiento_del_stent_paso_4}\\[3pt]{\footnotesize Desplazamiento del stent}\end{minipage}\par\medskip
+\textbf{Árbol del modelo en Mechanical, de arriba hacia abajo}\par\smallskip\hfil\includegraphics[width=.74\linewidth]{arbol_rec_nitinol}\par\medskip
+\textbf{Malla y desplazamiento del vaso con el balón}\par\smallskip
+\hfill\includegraphics[width=.41\linewidth]{caso_rec_nitinol_malla_corte}\hfill\includegraphics[width=.41\linewidth]{caso_rec_nitinol_desplazamiento_del_vaso_paso_1}\hfill\null\par\medskip
+\textbf{Con el stent implantado: desplazamiento del vaso y esfuerzo de von Mises}\par\nobreak\smallskip
+\hfill\includegraphics[width=.41\linewidth]{caso_rec_nitinol_desplazamiento_del_vaso_paso_4}\hfill\includegraphics[width=.41\linewidth]{caso_rec_nitinol_von_mises_vaso_paso_4}\hfill\null\par
 
-\begin{minipage}{\linewidth}\subsection*{Stent de Nitinol}
-\includegraphics[width=.495\linewidth]{nitinol_desplazamiento_del}\hfill\includegraphics[width=.495\linewidth]{nitinol_von_mises}\par\vspace{2pt}
-{\footnotesize Desplazamiento del vaso (izquierda) y esfuerzo de von Mises (derecha), con el stent puesto. Archivos: \texttt{nitinol\_ds.dat}, \texttt{log\_serie.txt} y \texttt{figuras/nitinol\_*}.}\end{minipage}\par\vspace{14pt}
+\clearpage\subsection*{Corrida 7. Acero elastoplástico}
+{\small Sección 6.3 del informe \textbullet\ 26.398 nodos, 20.612 elementos \textbullet\ 42 minutos \textbullet\ Estado en Mechanical: \textbf{Resuelto}}\par\medskip
+\begin{minipage}{.53\linewidth}\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}p{6.9cm}r@{}}\toprule Resultado & Valor\\\midrule Arteria con el balón, desplazamiento máximo & 0,3561 mm\\ Arteria con el stent, desplazamiento máximo & 0,1413 mm\\ Stent, desplazamiento máximo & 0,0758 mm\\ Stent, desplazamiento promedio & 0,0394 mm\\ Radio interno medio, zona del stent & 1,722 mm\\ Von Mises máximo en el vaso, promediado & 0,2028 MPa\\ Von Mises máximo en el vaso, sin promediar & 0,2195 MPa\\ Von Mises máximo en la arteria & 0,0486 MPa\\ Esfuerzo máximo en el alambre & 230 MPa\\ Deformación plástica máxima del alambre & 2,5\,\%\\\bottomrule\end{tabular}\end{minipage}\hfill\begin{minipage}{.44\linewidth}\centering\includegraphics[width=\linewidth]{caso_rec_plastico_desplazamiento_del_stent_paso_4}\\[3pt]{\footnotesize Desplazamiento del stent}\end{minipage}\par\medskip
+\textbf{Árbol del modelo en Mechanical, de arriba hacia abajo}\par\smallskip\hfil\includegraphics[width=.74\linewidth]{arbol_rec_plastico}\par\medskip
+\textbf{Malla y desplazamiento del vaso con el balón}\par\smallskip
+\hfill\includegraphics[width=.41\linewidth]{caso_rec_plastico_malla_corte}\hfill\includegraphics[width=.41\linewidth]{caso_rec_plastico_desplazamiento_del_vaso_paso_1}\hfill\null\par\medskip
+\textbf{Con el stent implantado: desplazamiento del vaso y esfuerzo de von Mises}\par\nobreak\smallskip
+\hfill\includegraphics[width=.41\linewidth]{caso_rec_plastico_desplazamiento_del_vaso_paso_4}\hfill\includegraphics[width=.41\linewidth]{caso_rec_plastico_von_mises_vaso_paso_4}\hfill\null\par
 
-\begin{minipage}{\linewidth}\subsection*{Acero que cede (elastoplástico)}
-\includegraphics[width=.495\linewidth]{base_plastico_desplazamiento_del}\hfill\includegraphics[width=.495\linewidth]{base_plastico_von_mises}\par\vspace{2pt}
-{\footnotesize Desplazamiento del vaso (izquierda) y esfuerzo de von Mises (derecha), con el stent puesto. Archivos: \texttt{base\_plastico\_ds.dat}, \texttt{log\_serie3.txt} y \texttt{figuras/base\_plastico\_*}.}\end{minipage}\par\vspace{14pt}
+\clearpage\subsection*{Corrida 8. Diseño propuesto: cobalto-cromo de 0,13 mm, radio de 1,72 mm}
+{\small Sección 6.5 del informe \textbullet\ 26.398 nodos, 20.612 elementos \textbullet\ 35 minutos \textbullet\ Estado en Mechanical: \textbf{Resuelto}}\par\medskip
+\begin{minipage}{.53\linewidth}\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}p{6.9cm}r@{}}\toprule Resultado & Valor\\\midrule Arteria con el balón, desplazamiento máximo & 0,2542 mm\\ Arteria con el stent, desplazamiento máximo & 0,1325 mm\\ Stent, desplazamiento máximo & 0,0228 mm\\ Stent, desplazamiento promedio & 0,0139 mm\\ Radio interno medio, zona del stent & 1,711 mm\\ Von Mises máximo en el vaso, promediado & 0,3847 MPa\\ Von Mises máximo en el vaso, sin promediar & 0,5330 MPa\\ Von Mises máximo en la arteria & 0,0468 MPa\\ Esfuerzo máximo en el alambre & 580 MPa\\ Deformación plástica máxima del alambre & 0,0\,\%\\ Factor de seguridad a fatiga, 80 a 120 mmHg & 2,04\\\bottomrule\end{tabular}\end{minipage}\hfill\begin{minipage}{.44\linewidth}\centering\includegraphics[width=\linewidth]{caso_rec_final_desplazamiento_del_stent_paso_4}\\[3pt]{\footnotesize Desplazamiento del stent}\end{minipage}\par\medskip
+\textbf{Árbol del modelo en Mechanical, de arriba hacia abajo}\par\smallskip\hfil\includegraphics[width=.74\linewidth]{arbol_rec_final}\par\medskip
+\textbf{Malla y desplazamiento del vaso con el balón}\par\smallskip
+\hfill\includegraphics[width=.41\linewidth]{caso_rec_final_malla_corte}\hfill\includegraphics[width=.41\linewidth]{caso_rec_final_desplazamiento_del_vaso_paso_1}\hfill\null\par\medskip
+\textbf{Con el stent implantado: desplazamiento del vaso y esfuerzo de von Mises}\par\nobreak\smallskip
+\hfill\includegraphics[width=.41\linewidth]{caso_rec_final_desplazamiento_del_vaso_paso_4}\hfill\includegraphics[width=.41\linewidth]{caso_rec_final_von_mises_vaso_paso_4}\hfill\null\par
 \end{document}

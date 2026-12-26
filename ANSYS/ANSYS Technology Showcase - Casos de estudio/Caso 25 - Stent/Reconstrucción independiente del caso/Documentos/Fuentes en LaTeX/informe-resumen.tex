@@ -1,0 +1,27 @@
+\section*{Resumen}
+Se construyó desde cero un modelo de elementos finitos de la implantación de un stent en una arteria coronaria con placa, el problema del capítulo 25 de la \emph{Technology Showcase} de ANSYS. La geometría, la malla, las uniones entre anillos y el contacto se generaron a partir de las dimensiones del caso, sin usar su archivo de entrada. El desplazamiento de la arteria difiere 3\,\% o menos del que da ese archivo, y el radio del lumen cambia 0,3\,\% en el último refinamiento de malla.
+
+El modelo cumple dos funciones. La primera es verificar de forma independiente el modelo de la \href{https://github.com/DavidPirateque/Elementos-Finitos/tree/main/ANSYS/ANSYS\%20Technology\%20Showcase\%20-\%20Casos\%20de\%20estudio/Caso\%2025\%20-\%20Stent/Implementaci\%C3\%B3n\%20del\%20caso}{\textcolor{enlace}{implementación del caso}}. La segunda es comprobar el diseño que se propone allí para una lesión calcificada. Los dos modelos dan el mismo radio del lumen y el mismo aumento de caudal, 24\,\%. La reconstrucción da un esfuerzo 13\,\% mayor en el alambre, 580 frente a 512~MPa, localizado en los anillos de los extremos, donde se supera el límite de fluencia de 547~MPa. El flujo resuelto en ANSYS Fluent confirma el aumento de caudal: 23 a 25\,\% con la misma caída de presión.
+
+\section*{Abstract}
+\begin{otherlanguage}{english}
+A finite element model of the implantation of a stent in a coronary artery with plaque, the problem described in chapter 25 of the ANSYS \emph{Technology Showcase}, was built from scratch. The geometry, mesh, ring connections and contact were generated from the dimensions of the case, without using its input file. The artery displacement is within 3\,\% of the value given by that file, and the lumen radius changes by 0.3\,\% in the last mesh refinement.
+
+The model serves two purposes: to verify independently the model of the \href{https://github.com/DavidPirateque/Elementos-Finitos/tree/main/ANSYS/ANSYS\%20Technology\%20Showcase\%20-\%20Casos\%20de\%20estudio/Caso\%2025\%20-\%20Stent/Implementaci\%C3\%B3n\%20del\%20caso}{\textcolor{enlace}{case implementation}}, and to check the design proposed there for a calcified lesion. Both models give the same lumen radius and the same increase in flow rate, 24\,\%. The reconstruction gives a 13\,\% higher stress in the wire, 580 versus 512~MPa, localized in the end rings, where the yield strength of 547~MPa is exceeded. The flow field solved in ANSYS Fluent confirms the increase in flow rate: 23 to 25\,\% at the same pressure drop.
+\end{otherlanguage}
+
+\begin{figure}[H]\centering \includegraphics[width=\anchoportada\linewidth]{desplazamiento-stent}
+\caption*{Desplazamiento del vaso con el stent implantado, en mm. Malla fina.}\end{figure}
+
+\section*{Resultados principales}
+\begin{table}[H]\centering\footnotesize\rowcolors{2}{white}{franja}
+\begin{tabularx}{\linewidth}{>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X}\toprule\rowcolor{carbon}
+\cab{Resultado} & \cab{Valor}\\\midrule
+Diferencia con el archivo original de ANSYS, desplazamiento de la arteria & 0,3\,\% con el balón y 2,9\,\% con el stent\\
+Cambio del radio interno medio entre la malla media y la fina & 0,3\,\%\\
+Efecto del Nitinol frente al acero & 17\,\% menos esfuerzo en la pared y 5\,\% menos caudal\\
+Ganancia de caudal del stent original en una placa calcificada & 4\,\%\\
+Ganancia de caudal del diseño propuesto & 24\,\% en los dos modelos\\
+Esfuerzo máximo en el alambre del diseño propuesto & 580~MPa, frente a 512 en la implementación y 547 de fluencia\\
+Ganancia de caudal calculada en ANSYS Fluent, con la misma caída de presión & 23 a 25\,\%\\\bottomrule
+\end{tabularx}\end{table}
