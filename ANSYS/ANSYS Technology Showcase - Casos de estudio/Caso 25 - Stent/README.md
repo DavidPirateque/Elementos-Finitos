@@ -9,8 +9,9 @@
 | **Autores** | David Santiago Pirateque Suárez<br>Samuel Esteban Bermudez Villarreal |
 | **Curso** | Aplicaciones de Elementos Finitos, 2026-1. Universidad Nacional de Colombia, sede Bogotá |
 | **Tipo de análisis** | Estático no lineal: grandes deformaciones, hiperelasticidad, plasticidad y contacto |
-| **Herramientas** | ANSYS Student 2027 R1 (Workbench, SpaceClaim y Mechanical) y Python |
+| **Herramientas** | ANSYS Student 2027 R1 (Workbench, SpaceClaim, Mechanical y Fluent) y Python |
 | **Informe** | [Informe técnico en línea](Implementaci%C3%B3n%20del%20caso) · [Informe técnico (PDF)](Implementaci%C3%B3n%20del%20caso/Documentos/Informe%20t%C3%A9cnico.pdf) |
+| **Modelo independiente** | [Informe en línea](Reconstrucci%C3%B3n%20independiente%20del%20caso) · [Informe (PDF)](Reconstrucci%C3%B3n%20independiente%20del%20caso/Documentos/Informe%20t%C3%A9cnico.pdf) |
 
 <div align="center">
 
@@ -24,7 +25,7 @@
 
 Una placa aterosclerótica reduce el lumen de una arteria coronaria. En la angioplastia, un balón expande el vaso, se implanta un stent y, al retirar el balón, la pared se apoya sobre el alambre. El proyecto determina el radio final del lumen, del que depende el caudal, con un modelo de elementos finitos en ANSYS Mechanical.
 
-El trabajo tiene tres partes: la implementación del caso de la *Technology Showcase* y su verificación contra el archivo original de ANSYS; el estudio de convergencia de malla; y un estudio de diseño que termina en una propuesta de stent para una lesión calcificada, verificada a fatiga. Un modelo propio en Python, de una dimensión, verifica la etapa del balón con una formulación independiente.
+El trabajo tiene cuatro partes: la implementación del caso de la *Technology Showcase* y su verificación contra el archivo original de ANSYS; el estudio de convergencia de malla; un estudio de diseño que termina en una propuesta de stent para una lesión calcificada, verificada a fatiga y con un modelo de flujo en ANSYS Fluent; y la comprobación de esa propuesta con un segundo modelo, construido desde cero. Un modelo propio en Python, de una dimensión, verifica la etapa del balón con una formulación independiente.
 
 ## Resultados principales
 
@@ -33,7 +34,9 @@ El trabajo tiene tres partes: la implementación del caso de la *Technology Show
 | Diferencia con el archivo original de ANSYS, desplazamiento de la arteria | 0,4 % o menos |
 | Cambio del radio interno medio entre la malla media y la fina | 0,3 % |
 | Ganancia de caudal del stent original en una placa calcificada | 4 % |
-| Ganancia de caudal del diseño propuesto en la misma lesión | 24 %, sin fluencia del alambre |
+| Ganancia de caudal del diseño propuesto en la misma lesión | 24 % |
+| Ganancia de caudal calculada en ANSYS Fluent, con la misma caída de presión | 23 a 25 % |
+| Comprobación del diseño con un modelo independiente | Mismo radio del lumen y mismo caudal; 13 % más de esfuerzo en el alambre |
 | Factor de seguridad a fatiga del diseño propuesto, 4 × 10⁸ ciclos | 2,28 |
 | Diferencia del modelo propio en Python frente a ANSYS, etapa del balón | 1,4 a 2,2 % |
 
@@ -41,11 +44,12 @@ El trabajo tiene tres partes: la implementación del caso de la *Technology Show
 
 ## Contenido del proyecto
 
-| Carpeta | Contenido | Estado |
-|---|---|---|
-| [**Implementación del caso**](Implementaci%C3%B3n%20del%20caso) | Informe técnico del proyecto: formulación, modelo en ANSYS con la geometría, las uniones, el contacto y la malla del caso original, convergencia de malla, comparación con la Showcase, estudio de diseño y verificación a fatiga | Vigente |
-| [**Simulador en Python**](Simulador%20en%20Python) | Modelo propio de una dimensión, con verificación contra la solución de Lamé y contra ANSYS. Incluye un cuaderno que se ejecuta en Colab | Vigente |
-| [**Reconstrucción independiente del caso**](Reconstrucci%C3%B3n%20independiente%20del%20caso) | Modelo construido desde cero a partir de la descripción del caso, sin usar el archivo original | En actualización |
+| Carpeta | Contenido |
+|---|---|
+| [**Implementación del caso**](Implementaci%C3%B3n%20del%20caso) | Informe técnico del proyecto: formulación, modelo en ANSYS con la geometría, las uniones, el contacto y la malla del caso original, convergencia de malla, comparación con la Showcase, estudio de diseño, verificación a fatiga y flujo de sangre |
+| [**Simulador en Python**](Simulador%20en%20Python) | Modelo propio de una dimensión, con verificación contra la solución de Lamé y contra ANSYS. Incluye un cuaderno que se ejecuta en Colab |
+| [**Reconstrucción independiente del caso**](Reconstrucci%C3%B3n%20independiente%20del%20caso) | Informe del segundo modelo, construido desde cero sin usar el archivo original. Verifica el modelo de la implementación y comprueba el diseño propuesto |
+| [**Modelo de flujo en Fluent**](Modelo%20de%20flujo%20en%20Fluent) | Scripts del modelo de flujo y geometrías del lumen, comunes a los dos informes |
 
 Cada carpeta de modelo tiene la misma organización: `Documentos` (informes en PDF y sus fuentes en LaTeX), `Modelo en ANSYS` (scripts que construyen y resuelven el modelo) y `Figuras`.
 
