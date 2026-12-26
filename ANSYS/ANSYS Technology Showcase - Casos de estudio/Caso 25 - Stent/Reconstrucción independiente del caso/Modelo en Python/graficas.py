@@ -26,7 +26,7 @@ for a, y, ref, tit, lim, f, ticks in ((ax[0], [.15923, .15073, .14677], .151238,
     for n, v in zip(nodos, y): a.annotate(coma(f)(v), (n, v), xytext=(-4 if n < 20000 else 0, -17), textcoords='offset points', ha='center', fontsize=9)
     a.set(title=tit, xlabel='Nodos de la malla', ylim=lim, xlim=(0, 75000)); a.grid(axis='x', visible=False)
     a.set_xticks([0, 20000, 40000, 60000]); a.xaxis.set_major_formatter(lambda v, _: f'{v:,.0f}'.replace(',', '.')); a.yaxis.set_major_formatter(coma('%.2f')); a.set_yticks(ticks)
-fig.tight_layout(w_pad=3); fig.savefig(SAL + '/convergencia-malla.png'); plt.close(fig)
+fig.tight_layout(w_pad=3); fig.savefig(SAL + '/grafica-convergencia-malla.png'); plt.close(fig)
 
 # Presión del balón contra radio del lumen: modelo 1D y ANSYS
 def curva(E, nu, pmax, n):
@@ -34,7 +34,7 @@ def curva(E, nu, pmax, n):
     return P, np.array([1.6 + (c.resolver(p, pasos=max(4, int(200*p)))[0] if p else 0) for p in P])
 fig, a = plt.subplots(figsize=(7.4, 4.2))
 a.axhline(1.75, color=GRIS, lw=1.5, ls=(0, (4, 2.7))); a.text(.4, 1.755, 'Radio del stent 1,75 mm', ha='right', va='bottom', color=GRIS, fontsize=9)
-for (E, nu, pm, n), col, nom, (pa, ra), xy in (((2.19, .49, .12, 25), AZUL, 'Placa del Showcase, E = 2,19 MPa', (.1, 1.938), (.127, 1.985)),
+for (E, nu, pm, n), col, nom, (pa, ra), xy in (((2.19, .49, .12, 25), AZUL, 'Placa de referencia, E = 2,19 MPa', (.1, 1.938), (.127, 1.985)),
                                                ((12., .30, .4, 33), NARANJA, 'Placa densa, E = 12 MPa', (.35, 1.822), (.205, 1.685))):
     P, r = curva(E, nu, pm, n); a.plot(P, r, color=col, lw=2, solid_capstyle='round'); a.plot([pa], [ra], color=col, ls='', **punto)
     a.text(*xy, nom, fontsize=9.5)
@@ -57,12 +57,12 @@ a.set_xticklabels(['2', '4', '8', '16', '32']); a.set_yticklabels(['10⁻⁸', '
 fig.tight_layout(); fig.savefig(SAL + '/convergencia-1d.png')
 plt.close(fig)
 
-# Radio interno a lo largo del vaso con el stent puesto (resultados de ANSYS)
+# Radio interno a lo largo del vaso con el stent implantado (resultados de ANSYS)
 filas = list(csv.DictReader(open(os.path.join(SAL, '..', 'Resultados', 'radio_eje.csv')), delimiter=';'))
 sin = 1.6 + Cilindro(8, 2).resolver(.0133)[0]
 def radio(casos, nombre):
     fig, a = plt.subplots(figsize=(8.2, 3.9))
-    a.axvspan(0, 15, color='#f4f4f4', lw=0); a.text(7.5, 1.762, 'Largo del stent', ha='center', va='center', color=GRIS, fontsize=9)
+    a.axvspan(0, 15, color='#f4f4f4', lw=0); a.text(7.5, 1.762, 'Longitud del stent', ha='center', va='center', color=GRIS, fontsize=9)
     a.axhline(sin, color=GRIS, lw=1.5, ls=(0, (4, 2.7))); a.text(7.5, sin + .003, 'Sin stent ' + coma('%.3f')(sin), ha='center', va='bottom', color=GRIS, fontsize=9)
     for caso, col, nom in casos:
         f = [r for r in filas if r['caso'] == caso]; z = [float(r['z_mm']) for r in f]
@@ -75,3 +75,16 @@ def radio(casos, nombre):
 
 radio((('acero', AZUL, 'Acero 316L'), ('nitinol', NARANJA, 'Nitinol')), 'radio-eje.png')
 radio((('acero', AZUL, 'Acero elástico'), ('acero_plastico', AGUA, 'Acero elastoplástico')), 'radio-plasticidad.png')
+
+# Las dos placas, con acero elastoplastico. El radio sin stent es el del modelo 1D a presion sanguinea
+fig, a = plt.subplots(figsize=(8.2, 3.9))
+a.axvspan(0, 15, color='#f4f4f4', lw=0)
+for caso, col, nom, r0 in (('acero_plastico', AZUL, 'Placa de referencia', sin), ('placa_densa', NARANJA, 'Placa densa', 1.607)):
+    f = [r for r in filas if r['caso'] == caso]; z = [float(r['z_mm']) for r in f]
+    a.fill_between(z, [float(r['radio_min_mm']) for r in f], [float(r['radio_max_mm']) for r in f], color=col, alpha=.12, lw=0)
+    a.plot(z, [float(r['radio_medio_mm']) for r in f], color=col, lw=2, label=nom); a.axhline(r0, color=col, lw=1.2, ls=(0, (4, 2.7)))
+a.plot([], [], color=GRIS, lw=1.2, ls=(0, (4, 2.7)), label='Sin stent')
+a.legend(frameon=False, loc='upper center', ncol=3, fontsize=9)
+a.set(title='Radio interno con el stent implantado, acero elastoplástico (mm)', xlabel='Posición a lo largo del vaso (mm)', xlim=(-3, 18), ylim=(1.585, 1.79), xticks=range(-3, 19, 3), yticks=[1.6, 1.65, 1.7, 1.75])
+a.yaxis.set_major_formatter(coma('%.2f')); a.grid(axis='x', visible=False)
+fig.tight_layout(); fig.savefig(SAL + '/radio-placa-densa.png'); plt.close(fig)
