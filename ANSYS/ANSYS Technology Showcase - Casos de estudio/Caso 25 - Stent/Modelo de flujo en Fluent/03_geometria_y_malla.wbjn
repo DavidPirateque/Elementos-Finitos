@@ -1,0 +1,39 @@
+# encoding: utf-8
+# Flujo de sangre con Fluent en tres lumenes deformados: cada uno en su bloque Fluid Flow (Fluent), con su geometria y su malla
+import traceback, os
+DIR = r"D:\Proyecto - Elementos Finitos\Stent desde cero"
+S = DIR + r"\scripts"
+def log(t):
+    f = open(DIR + r"\log_flujo.txt", "a"); f.write(str(t) + "\n"); f.close()
+CASOS = [("sin_stent", "Flujo, arteria sin stent"), ("implementacion", "Flujo, diseno propuesto en la implementacion"), ("reconstruccion", "Flujo, diseno propuesto en la reconstruccion")]
+log("inicio: geometria y malla")
+sis = dict((x.DisplayText, x) for x in GetAllSystems())
+for n in list(sis):
+    try: sis[n].GetContainer(ComponentName="Model").Exit()
+    except: pass
+def plantilla():
+    for k in (dict(TemplateName="Fluid Flow", Solver="FLUENT"), dict(TemplateName="Fluid Flow (Fluent)"), dict(TemplateName="Fluid Flow"), dict(TemplateName="FLUENT")):
+        try:
+            t = GetTemplate(**k); log("  plantilla %s" % k); return t
+        except: log("  no hay plantilla %s" % k)
+    raise Exception("sin plantilla de Fluent")
+for caso, nombre in CASOS:
+    try:
+        log("caso " + caso)
+        f = open(S + r"\caso_flujo.txt", "w"); f.write(caso); f.close()
+        if nombre in sis: x = sis[nombre]; log("  bloque existente")
+        else: x = plantilla().CreateSystem(); x.DisplayText = nombre
+        geo = x.GetContainer(ComponentName="Geometry")
+        geo.Edit(IsSpaceClaimGeometry=True)
+        geo.RunScript(ScriptFile=S + r"\01_lumen.py")
+        geo.Exit(); log("  geometria lista")
+        x.GetComponent(Name="Mesh").Refresh()
+        mesh = x.GetContainer(ComponentName="Mesh"); mesh.Edit()
+        mesh.SendCommand(Language="Python", Command="CASO = %r\n" % caso + open(S + r"\02_malla.py").read())
+        mesh.Exit()
+        x.GetComponent(Name="Mesh").Update(AllDependencies=True)
+        log("  malla lista")
+    except: log(traceback.format_exc())
+    try: Save(Overwrite=True); log("  guardado")
+    except: log(traceback.format_exc())
+log("fin: geometria y malla")

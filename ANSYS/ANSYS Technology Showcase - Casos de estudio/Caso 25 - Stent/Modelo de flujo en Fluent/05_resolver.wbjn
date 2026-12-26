@@ -1,0 +1,41 @@
+# encoding: utf-8
+# Abre Fluent en cada bloque de flujo y corre 04_fluent.py. Los casos se leen de casos_fluent.txt
+import traceback, os, time
+DIR = r"D:\Proyecto - Elementos Finitos\Stent desde cero"
+S = DIR + r"\scripts"
+def log(t):
+    f = open(DIR + r"\log_flujo.txt", "a"); f.write(str(t) + "\n"); f.close()
+NOMBRES = {"sin_stent": "Flujo, arteria sin stent", "implementacion": "Flujo, diseno propuesto en la implementacion", "reconstruccion": "Flujo, diseno propuesto en la reconstruccion"}
+sis = dict((x.DisplayText, x) for x in GetAllSystems())
+log("inicio: Fluent")
+for caso in open(S + r"\casos_fluent.txt").read().split():
+    try:
+        log("Fluent " + caso)
+        f = open(S + r"\caso_flujo.txt", "w"); f.write(caso); f.close()
+        x = sis[NOMBRES[caso]]
+        log("  componentes %s" % [c.DisplayText for c in x.Components] if hasattr(x, "Components") else "")
+        x.GetComponent(Name="Setup").Refresh()
+        s = x.GetContainer(ComponentName="Setup")
+        try:
+            l = s.GetFluentLauncherSettings()
+            l.SetEntityProperties(Properties=Set(Precision="Double", RunParallel=True, NumberOfProcessors=4))
+        except: log(traceback.format_exc())
+        s.Edit(); log("  Fluent abierto")
+        reg = DIR + r"\log_fluent_%s.txt" % caso
+        if os.path.exists(reg): os.remove(reg)
+        for c in ('/file/read-journal "%s"' % (S + r"\04_fluent.py").replace("\\", "/"), '(%%py-exec "exec(open(r\'%s\').read())")' % (S + r"\04_fluent.py").replace("\\", "/")):
+            try: s.SendCommand(Command=c); log("  enviado " + c)
+            except: log("  no acepto %s\n%s" % (c, traceback.format_exc()))
+            if os.path.exists(reg): break
+        cerrado = False
+        for i in range(120):
+            try: s.Exit(); cerrado = True; break
+            except:
+                if i == 0: log("  esperando a cerrar: " + traceback.format_exc()[-300:])
+                time.sleep(10)
+        if not cerrado: log("  Fluent no se pudo cerrar; se detiene la cola"); Save(Overwrite=True); break
+        log("  Fluent cerrado")
+    except: log(traceback.format_exc()); log("  se detiene la cola"); break
+    try: Save(Overwrite=True); log("  guardado")
+    except: log(traceback.format_exc())
+log("fin: Fluent")

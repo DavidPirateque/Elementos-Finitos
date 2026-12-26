@@ -1,0 +1,36 @@
+# encoding: utf-8
+# Configura cada bloque de flujo a 60 ml/min y lo actualiza desde Workbench: Setup, Solution y Results
+import traceback, os, time
+DIR = r"D:\Proyecto - Elementos Finitos\Stent desde cero"
+S = DIR + r"\scripts"
+def log(t):
+    f = open(DIR + r"\log_actualiza.txt", "a"); f.write(time.strftime("%H:%M:%S ") + str(t) + "\n"); f.close()
+NOMBRES = {"sin_stent": "Flujo, arteria sin stent", "implementacion": "Flujo, diseno propuesto en la implementacion", "reconstruccion": "Flujo, diseno propuesto en la reconstruccion"}
+sis = dict((x.DisplayText, x) for x in GetAllSystems())
+def estado(x):
+    for n in ("Setup", "Solution", "Results"):
+        c = x.GetComponent(Name=n)
+        for f in (lambda: c.GetComponentState().State, lambda: c.GetComponentState(), lambda: c.State):
+            try: log("    %s: %s" % (n, f())); break
+            except: pass
+log("inicio")
+for caso in open(S + r"\casos_fluent.txt").read().split():
+    try:
+        log(caso)
+        f = open(S + r"\caso_flujo.txt", "w"); f.write(caso); f.close()
+        x = sis[NOMBRES[caso]]; estado(x)
+        s = x.GetContainer(ComponentName="Setup"); s.Edit(); log("  Fluent abierto")
+        try: s.SendCommand(Command='/file/read-journal "%s"' % (S + r"\06_ajuste.py").replace("\\", "/"))
+        except: log("  " + traceback.format_exc()[-200:])
+        for i in range(60):
+            try: s.Exit(); break
+            except: time.sleep(10)
+        log("  Fluent cerrado"); estado(x)
+        for n in ("Setup", "Solution", "Results"):
+            try: x.GetComponent(Name=n).Update(AllDependencies=True); log("  %s actualizado" % n)
+            except: log("  %s: %s" % (n, traceback.format_exc()[-600:]))
+        estado(x)
+    except: log(traceback.format_exc())
+    try: Save(Overwrite=True); log("  guardado")
+    except: log(traceback.format_exc())
+log("fin")
