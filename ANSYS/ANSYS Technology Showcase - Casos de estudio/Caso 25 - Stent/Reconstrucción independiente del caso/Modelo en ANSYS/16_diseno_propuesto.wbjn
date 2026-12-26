@@ -1,0 +1,44 @@
+# encoding: utf-8
+# Verificacion independiente del diseno propuesto: placa modificada, cobalto-cromo L605, alambre de 0,13 mm y radio nominal de 1,72 mm, sobre el modelo reconstruido
+import traceback, os
+DIR = r"D:\Proyecto - Elementos Finitos\Stent desde cero"
+S = DIR + r"\scripts"
+def log(t):
+    f = open(DIR + r"\log_cola_reconstruccion.txt", "a"); f.write(str(t) + "\n"); f.close()
+CASO, NOMBRE = "rec_final", "Reconstruccion, diseno propuesto de cobalto-cromo"
+# material, presion, contacto y pasos iguales a los de 16_propuesta_final.wbjn de la implementacion; malla media de la reconstruccion
+P = dict(resolver=True, circ=30, rad=3, ax=100, sesgo=False, aumentado=False, plastico=True, densa=True,
+         stent="Cobalto-cromo L605", plast="547,2000", placa="Placa ablandada", pB=0.13, fkn="0.5475")
+def cambia(t, a, b):
+    if a not in t: raise Exception("03_modelo.py no tiene " + a)
+    return t.replace(a, b)
+sis = dict((x.DisplayText, x) for x in GetAllSystems())
+for n in list(sis):                                      # cierra las ventanas de las corridas ya guardadas para liberar memoria
+    try: sis[n].GetContainer(ComponentName="Model").Exit()
+    except: pass
+try:
+    if NOMBRE in sis: raise Exception("el bloque ya existe")
+    log("inicio " + CASO)
+    x = GetTemplate(TemplateName="Static Structural", Solver="ANSYS").CreateSystem()
+    x.DisplayText = NOMBRE
+    geo = x.GetContainer(ComponentName="Geometry")
+    geo.GetGeometryProperties().GeometryImportLineBodies = True
+    geo.Edit(IsSpaceClaimGeometry=True)
+    geo.RunScript(ScriptFile=S + r"\14_geometria_172.py")
+    geo.Exit()
+    log("  geometria lista")
+    x.GetComponent(Name="Model").Refresh()
+    mod = x.GetContainer(ComponentName="Model")
+    mod.Edit()
+    modelo = open(S + r"\03_modelo.py").read()
+    modelo = cambia(modelo, r"\scripts\materiales.xml", r"\scripts\materiales_2.xml")
+    modelo = cambia(modelo, "log_modelo.txt", "log_modelo_%s.txt" % CASO)
+    modelo = cambia(modelo, r"\stent_ds.dat", r"\modelo_%s_ds.dat" % CASO)
+    mod.SendCommand(Language="Python", Command=modelo)
+    log("  modelo armado")
+    mod.SendCommand(Language="Python", Command="CASO = %r\nEXACTO = False\nP = %r\n" % (CASO, P) + open(S + r"\15_caso_propuesta.py").read())
+    log("  resuelto y documentado")
+except: log(traceback.format_exc())
+try: Save(Overwrite=True); log("  guardado")
+except: log(traceback.format_exc())
+log("fin de la corrida extra")

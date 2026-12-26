@@ -1,0 +1,60 @@
+# encoding: utf-8
+# Repite las siete corridas de la reconstruccion independiente. Cada una queda en su propio bloque de Workbench, con su geometria, su malla y sus resultados
+import traceback, os
+DIR = r"D:\Proyecto - Elementos Finitos\Stent desde cero"
+S = DIR + r"\scripts"
+def log(t):
+    f = open(DIR + r"\log_cola_reconstruccion.txt", "a"); f.write(str(t) + "\n"); f.close()
+# Los mismos parametros de las corridas originales (08, 09 y 10)
+BASE = dict(resolver=True, circ=30, rad=3, ax=100, sesgo=False, stent="Acero 316L", aumentado=False, plastico=False, densa=False)
+CASOS = [
+    ("rec_gruesa", "Reconstruccion, malla gruesa", dict(circ=20, rad=2, ax=66)),
+    ("rec_media", "Reconstruccion, malla media", dict()),
+    ("rec_extremos", "Reconstruccion, malla media refinada en los extremos", dict(sesgo=True)),
+    ("rec_aumentado", "Reconstruccion, contacto de Lagrange aumentado", dict(aumentado=True)),
+    ("rec_nitinol", "Reconstruccion, Nitinol", dict(stent="Nitinol austenita")),
+    ("rec_plastico", "Reconstruccion, acero elastoplastico", dict(aumentado=True, plastico=True)),
+    ("rec_fina", "Reconstruccion, malla fina", dict(circ=44, rad=4, ax=150))]
+def corre(mod, caso, d):
+    mod.SendCommand(Language="Python", Command="CASO = %r\nEXACTO = False\nP = %r\n" % (caso, d) + open(S + r"\17_caso.py").read())
+sis = dict((x.DisplayText, x) for x in GetAllSystems())
+abierto = None
+log("inicio de la cola")
+for n in list(sis):                                      # cierra las ventanas de las corridas ya guardadas para liberar memoria
+    try: sis[n].GetContainer(ComponentName="Model").Exit()
+    except: pass
+for caso, nombre, cambios in CASOS:
+    if nombre in sis or os.path.exists(DIR + r"\parar.txt"): continue
+    try:
+        log("inicio " + caso)
+        d = dict(BASE); d.update(cambios)
+        x = GetTemplate(TemplateName="Static Structural", Solver="ANSYS").CreateSystem()
+        x.DisplayText = nombre
+        geo = x.GetContainer(ComponentName="Geometry")
+        geo.GetGeometryProperties().GeometryImportLineBodies = True
+        geo.SetFile(FilePath=S + r"\geometria_reconstruccion.scdocx")
+        x.GetComponent(Name="Model").Refresh()
+        mod = x.GetContainer(ComponentName="Model")
+        mod.Edit()
+        modelo = open(S + r"\03_modelo.py").read()
+        if "log_modelo.txt" not in modelo or r"\stent_ds.dat" not in modelo: raise Exception("03_modelo.py no es el esperado")
+        modelo = modelo.replace("log_modelo.txt", "log_modelo_%s.txt" % caso).replace(r"\stent_ds.dat", r"\modelo_%s_ds.dat" % caso)
+        mod.SendCommand(Language="Python", Command=modelo)
+        log("  modelo armado")
+        corre(mod, caso, d)
+        log("  resuelto y documentado")
+        Save(Overwrite=True)
+        log("  guardado")
+        if abierto is not None:                          # queda abierta la ventana del ultimo caso, para el pantallazo
+            try: abierto.Exit()
+            except: log(traceback.format_exc())
+        abierto = mod
+    except:
+        log(traceback.format_exc())
+        try: Save(Overwrite=True)
+        except: pass
+try:                                                     # abre la corrida del diseno propuesto, para el pantallazo de su arbol
+    dict((x.DisplayText, x) for x in GetAllSystems())["Propuesta final, cobalto-cromo de 0,13 mm y radio 1,72 mm"].GetContainer(ComponentName="Model").Edit()
+    log("abierto el bloque del diseno propuesto")
+except: log(traceback.format_exc())
+log("fin de la cola")

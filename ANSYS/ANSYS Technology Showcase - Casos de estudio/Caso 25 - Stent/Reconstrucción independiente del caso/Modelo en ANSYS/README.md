@@ -17,7 +17,12 @@ Los scripts construyen el modelo completo, lo resuelven y exportan las figuras. 
 | `11_placa_densa.py` | Mechanical | Placa densa con ajustes de convergencia |
 | `12_placa_densa_dinamica.py` | Mechanical | Pasa la descarga de la placa densa a cálculo dinámico |
 | `13_resolver_placa_densa.py` | Mechanical | Resuelve ese caso y anota los resultados |
-| `materiales.xml` | | Propiedades de los cinco materiales |
+| `14_geometria_172.py` | SpaceClaim | Geometría del diseño propuesto: alambre de 0,13 mm y radio nominal de 1,72 mm. Lo llama `16`. |
+| `15_caso_propuesta.py` | Mechanical | Material, cargas, pasos de fatiga y resultados del diseño propuesto. Lo llama `16`. |
+| `16_diseno_propuesto.wbjn` | Workbench | Crea el bloque del diseño propuesto y lo resuelve |
+| `17_caso.py` | Mechanical | Configura y resuelve una corrida. Lo llama `18`. |
+| `18_una_corrida_por_bloque.wbjn` | Workbench | Repite las siete corridas anteriores, cada una en su propio bloque |
+| `materiales.xml` y `materiales_2.xml` | | Propiedades de los materiales. El segundo agrega el cobalto-cromo L605. |
 
 ## Cómo correrlos
 
@@ -26,4 +31,6 @@ Los scripts construyen el modelo completo, lo resuelven y exportan las figuras. 
 3. En Workbench, use *File > Scripting > Run Script File* con `02`, `04` y `06`, en ese orden.
 4. En Mechanical, use *Automation > Run Macro* con los archivos `07` a `13`, en orden.
 
-En un portátil de 4 núcleos, el caso base tarda unos 25 minutos, la malla fina cerca de 80 y el caso elastoplástico cerca de 65. La placa densa con cálculo dinámico tardó 160 minutos.
+En un portátil de 4 núcleos, cada corrida con la malla media toma entre 23 y 43 minutos, y la malla fina, 60. La placa densa con cálculo dinámico tomó 160 minutos.
+
+El modelo de flujo está en [Modelo de flujo en Fluent](../../Modelo%20de%20flujo%20en%20Fluent).
