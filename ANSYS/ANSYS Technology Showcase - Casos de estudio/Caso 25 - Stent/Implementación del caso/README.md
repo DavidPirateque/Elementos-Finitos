@@ -10,20 +10,20 @@
 | **Curso** | Aplicaciones de Elementos Finitos, 2026-1. Universidad Nacional de Colombia, sede Bogotá |
 | **Docentes** | David Felipe Torres Arce y Diego Alexander Garzón Alvarado |
 | **Tipo de análisis** | Estático no lineal: grandes deformaciones, hiperelasticidad, plasticidad y contacto |
-| **Herramientas** | ANSYS Student 2027 R1 (Workbench, SpaceClaim y Mechanical) y Python |
+| **Herramientas** | ANSYS Student 2027 R1 (Workbench, SpaceClaim, Mechanical y Fluent) y Python |
 | **Versión en PDF** | [Informe técnico](Documentos/Informe%20t%C3%A9cnico.pdf) |
 
 ## Resumen
 
 Se implementó en ANSYS Mechanical el caso 25 de la *Technology Showcase*: la implantación de un stent en una arteria coronaria con placa, un problema con grandes deformaciones, hiperelasticidad y contacto. El modelo usa la geometría, las uniones, el contacto y la malla del archivo original, y reproduce su desplazamiento de la arteria con una diferencia de 0,4 % o menos. El estudio de convergencia, con tres mallas, muestra que el radio del lumen cambia 0,3 % en el último refinamiento.
 
-Como extensión se evaluó el efecto del material del stent, de la fluencia del acero y de la rigidez de la placa, y se propuso un diseño para una lesión calcificada: cobalto-cromo L605, alambre de 0,13 mm y radio nominal de 1,72 mm, con la placa modificada antes de la implantación. Un modelo propio en Python, de una dimensión, verifica la etapa del balón.
+Como extensión se evaluó el efecto del material del stent, de la fluencia del acero y de la rigidez de la placa, y se propuso un diseño para una lesión calcificada: cobalto-cromo L605, alambre de 0,13 mm y radio nominal de 1,72 mm, con la placa modificada antes de la implantación. Ese diseño aumenta el caudal 24 %, valor que se confirmó con un modelo de flujo en ANSYS Fluent y con un [segundo modelo](../Reconstrucci%C3%B3n%20independiente%20del%20caso), construido de forma independiente. Un modelo propio en Python, de una dimensión, verifica la etapa del balón.
 
 ## Abstract
 
 Case 25 of the ANSYS *Technology Showcase*, the implantation of a stent in a coronary artery with plaque, was implemented in ANSYS Mechanical. The problem involves large deformations, hyperelasticity and contact. The model uses the geometry, connections, contact definition and mesh of the original input file and reproduces its artery displacement to within 0.4 %. A convergence study with three meshes shows that the lumen radius changes by 0.3 % in the last refinement.
 
-As an extension, the effects of the stent material, the yielding of the steel and the plaque stiffness were evaluated, and a design was proposed for a calcified lesion: L605 cobalt-chromium, a 0.13 mm wire and a nominal radius of 1.72 mm, with the plaque modified before implantation. This design increases the flow rate by 24 %, shows no yielding and has a fatigue safety factor of 2.28 for 4 × 10⁸ cycles. A one-dimensional in-house Python model verifies the balloon stage to within about 2 % of ANSYS.
+As an extension, the effects of the stent material, the yielding of the steel and the plaque stiffness were evaluated, and a design was proposed for a calcified lesion: L605 cobalt-chromium, a 0.13 mm wire and a nominal radius of 1.72 mm, with the plaque modified before implantation. This design increases the flow rate by 24 %, which was confirmed with a flow model in ANSYS Fluent and with a second, independently built model, and has a fatigue safety factor of 2.28 for 4 × 10⁸ cycles. A one-dimensional in-house Python model verifies the balloon stage to within about 2 % of ANSYS.
 
 **Resultados principales**
 
@@ -32,7 +32,9 @@ As an extension, the effects of the stent material, the yielding of the steel an
 | Diferencia con el archivo original de ANSYS, desplazamiento de la arteria | 0,4 % o menos |
 | Cambio del radio interno medio entre la malla media y la fina | 0,3 % |
 | Ganancia de caudal del stent original en una placa calcificada | 4 % |
-| Ganancia de caudal del diseño propuesto en la misma lesión | 24 %, sin fluencia del alambre |
+| Ganancia de caudal del diseño propuesto en la misma lesión | 24 % |
+| Ganancia de caudal calculada en ANSYS Fluent, con la misma caída de presión | 23 a 25 % |
+| Comprobación del diseño con un modelo independiente | Mismo radio del lumen y mismo caudal; 13 % más de esfuerzo en el alambre |
 | Factor de seguridad a fatiga del diseño propuesto, 4 × 10⁸ ciclos | 2,28 |
 | Diferencia del modelo propio en Python frente a ANSYS, etapa del balón | 1,4 a 2,2 % |
 
@@ -73,9 +75,11 @@ As an extension, the effects of the stent material, the yielding of the steel an
    - 6.5 [Alternativas para la placa densa](#65-alternativas-para-la-placa-densa)
    - 6.6 [Diámetro del alambre y radio de expansión](#66-diámetro-del-alambre-y-radio-de-expansión)
    - 6.7 [Verificación a fatiga](#67-verificación-a-fatiga)
-   - 6.8 [Modelo simplificado independiente en Python](#68-modelo-simplificado-independiente-en-python)
-   - 6.9 [Discusión: decisiones de diseño que soporta el estudio](#69-discusión-decisiones-de-diseño-que-soporta-el-estudio)
-   - 6.10 [Limitaciones](#610-limitaciones)
+   - 6.8 [Flujo de sangre en ANSYS Fluent](#68-flujo-de-sangre-en-ansys-fluent)
+   - 6.9 [Comprobación con un modelo independiente](#69-comprobación-con-un-modelo-independiente)
+   - 6.10 [Modelo simplificado independiente en Python](#610-modelo-simplificado-independiente-en-python)
+   - 6.11 [Discusión: decisiones de diseño que soporta el estudio](#611-discusión-decisiones-de-diseño-que-soporta-el-estudio)
+   - 6.12 [Limitaciones](#612-limitaciones)
 7. [Conclusiones](#7-conclusiones)
 8. [Referencias](#8-referencias)
 9. [Archivos y reproducibilidad](#9-archivos-y-reproducibilidad)
@@ -145,7 +149,7 @@ El problema es no lineal por tres razones: grandes deformaciones de la pared, co
 - El stent se introduce en su geometría expandida y sin esfuerzos. No se simula su expansión con el balón.
 - El balón se representa como una presión uniforme, no como un cuerpo en contacto.
 - El acero y la placa son elásticos lineales. No se incluyen plasticidad ni fractura.
-- El contacto no tiene fricción, no se resuelve el flujo y la presión no es pulsátil.
+- El contacto no tiene fricción, y la presión no es pulsátil. El flujo se resuelve aparte, con la pared rígida.
 
 ### 2.5 Solución analítica de un caso límite
 
@@ -313,9 +317,11 @@ Primero se modificó una variable a la vez, con la malla media y el tubo complet
 | Alternativas para la placa densa | Placa modificada a 4 MPa y alambre de cobalto-cromo L605 | ¿Qué se requiere para recuperar el caudal en esa lesión? |
 | Diámetro del alambre y radio de expansión | Alambre de 0,10 y 0,13 mm; radio nominal de 1,75 y 1,72 mm | ¿Qué combinación evita la fluencia del alambre? |
 | Fatiga | Presión pulsátil de 80 a 120 mmHg sobre el stent implantado | ¿Resiste el alambre 4 × 10⁸ ciclos? |
+| Flujo en Fluent | Lumen deformado, con el diseño propuesto y sin stent | ¿Es válida la estimación del caudal con la ley de Poiseuille? |
+| Modelo independiente | Geometría, malla y uniones construidas desde cero | ¿Depende el resultado de la forma de construir el modelo? |
 | Modelo propio en Python | El vaso como un tubo de dos capas, en una dimensión | ¿Qué presión requiere cada placa y qué rigidez de metal se justifica? |
 
-El caudal se estima con la ley de Poiseuille, $Q\propto r^4$, con la misma caída de presión y en los 15 mm que cubre el stent. Se compara con el mismo vaso sin stent, cuyo radio se obtiene del modelo en Python. En Workbench, los bloques de la placa modificada se llaman *Placa ablandada*.
+El caudal se estima con la ley de Poiseuille, $Q\propto r^4$, con la misma caída de presión y en los 15 mm que cubre el stent. Se compara con el mismo vaso sin stent, cuyo radio se obtiene del modelo en Python. La sección 6.8 comprueba esa estimación. En Workbench, los bloques de la placa modificada se llaman *Placa ablandada*.
 
 ### 6.2 Stent de Nitinol
 
@@ -465,7 +471,7 @@ Para eliminar la fluencia se evaluaron dos variables de diseño sobre la placa m
 
 **Radio de expansión.** Reducir el radio nominal 0,03 mm disminuye la interferencia entre el stent y el vaso. Con alambre de 0,13 mm, el esfuerzo máximo baja a 512 MPa, por debajo de la fluencia, y la deformación plástica es nula. Con alambre de 0,10 mm la fluencia persiste, y su factor de seguridad a fatiga con amplitud de presión de 100 mmHg es 1,09. Un radio mayor no es viable: con 1,85 mm el modelo en Python estima 63 % más de caudal, pero el esfuerzo en la pared pasa de 0,37 a 0,58 MPa y el alambre supera la fluencia.
 
-**Diseño propuesto: cobalto-cromo L605, alambre de 0,13 mm y radio nominal de 1,72 mm, con placa modificada.** Es la única combinación sin fluencia y la de mayor factor de seguridad a fatiga. El caudal aumenta 24 %, prácticamente igual que con el alambre de 0,10 mm a 1,75. Frente al mismo alambre a 1,75 mm, se ceden 8 puntos de caudal a cambio de 24 % menos esfuerzo en la pared.
+**Diseño propuesto: cobalto-cromo L605, alambre de 0,13 mm y radio nominal de 1,72 mm, con placa modificada.** Es la única combinación sin fluencia en este modelo y la de mayor factor de seguridad a fatiga. El caudal aumenta 24 %, prácticamente igual que con el alambre de 0,10 mm a 1,75. Frente al mismo alambre a 1,75 mm, se ceden 8 puntos de caudal a cambio de 24 % menos esfuerzo en la pared.
 
 <div align="center">
 
@@ -503,7 +509,84 @@ Aquí $\sigma_u$ es la resistencia última del cobalto-cromo L605 y $\sigma_e$, 
 
 **El diseño propuesto cumple, y domina el esfuerzo medio.** La presión pulsátil aporta una amplitud pequeña; el esfuerzo medio proviene de la carga radial permanente del vaso. El esfuerzo máximo durante el ciclo es 534 MPa, inferior a la fluencia, por lo que no hay plasticidad cíclica. La fila de 100 mmHg se obtiene escalando la amplitud calculada, no de otra corrida, y permite comparar con la referencia. En los diseños con fluencia, el cálculo con esfuerzos elásticos de sección es conservador.
 
-### 6.8 Modelo simplificado independiente en Python
+### 6.8 Flujo de sangre en ANSYS Fluent
+
+La ganancia de caudal se estimó con la ley de Poiseuille, que supone un tubo recto de sección circular. El lumen deformado no lo es: el radio cambia a lo largo del vaso y el tejido se desplaza hacia el interior de las celdas. Para comprobar la estimación se resolvieron las ecuaciones de Navier-Stokes en ANSYS Fluent, dentro del proyecto de Workbench.
+
+**Modelo.** El dominio es el lumen deformado a presión sanguínea, tomado de los nodos de la pared interna en el paso 4. Se comparan dos geometrías: el vaso sin stent y el vaso con el diseño propuesto.
+
+| Característica | Valor |
+|---|---|
+| Fluido | Sangre newtoniana e incompresible, $\rho=1060$ kg/m³ y $\mu=0{,}0035$ Pa·s |
+| Régimen | Laminar y permanente; número de Reynolds de 60 a 180 |
+| Entrada | Perfil parabólico de velocidad, con caudales de 30, 60 y 90 ml/min |
+| Salida y pared | Presión manométrica nula; pared rígida sin deslizamiento |
+| Malla | Hexaedros por barrido, con diez capas junto a la pared: 645 750 elementos con el diseño propuesto y 605 430 sin stent |
+| Solución | Acoplada, en doble precisión, hasta que la caída de presión y el esfuerzo en la pared cambian menos de 0,002 % |
+
+La variable de comparación es la caída de presión total en los 15 mm del stent, que mide las pérdidas por fricción. La presión estática incluye además la recuperación que se produce cuando el lumen se ensancha a la entrada del stent.
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/flujo-oscuro.png">
+  <img alt="Resultados de Fluent y de la ley de Poiseuille" src="Figuras/flujo.png">
+</picture>
+
+</div>
+
+**La ley de Poiseuille es una buena aproximación en este caso.** La caída de presión de Fluent difiere 0,9 % o menos de la calculada con el radio medio equivalente. Con la misma caída de presión, el diseño propuesto conduce entre 23 y 25 % más de caudal, frente al 24 % estimado.
+
+<div align="center">
+
+<img src="Figuras/flujo-caudal.png" width="660" alt="Caída de presión total según el caudal">
+
+*Caída de presión total en la zona del stent. Líneas: ley de Poiseuille. Puntos: ANSYS Fluent.*
+
+</div>
+
+**El esfuerzo cortante en la pared disminuye al aumentar el radio.** A 60 ml/min, el promedio pasa de 1,04 a 0,90 Pa, 14 % menos. Su distribución reproduce la huella de las celdas del stent. El mínimo es 0,53 Pa a 60 ml/min y 0,30 Pa a 30 ml/min. Los valores menores a 0,4 Pa se asocian con zonas propensas a la aterosclerosis [6], de modo que con el caudal más bajo hay una zona de atención junto a la entrada del stent, donde el lumen se ensancha.
+
+<div align="center">
+
+| Vaso sin stent | Diseño propuesto |
+|:---:|:---:|
+| ![Velocidad en el vaso sin stent](Figuras/flujo-velocidad-sin-stent.jpg) | ![Velocidad con el diseño propuesto](Figuras/flujo-velocidad.jpg) |
+
+*Magnitud de la velocidad en el plano medio, en m/s, a 60 ml/min. La sangre circula de derecha a izquierda.*
+
+</div>
+
+<div align="center">
+
+| Vaso sin stent | Diseño propuesto |
+|:---:|:---:|
+| ![Esfuerzo cortante en la pared sin stent](Figuras/flujo-esfuerzo-pared-sin-stent.jpg) | ![Esfuerzo cortante en la pared con el diseño propuesto](Figuras/flujo-esfuerzo-pared.jpg) |
+
+*Esfuerzo cortante en la pared, en Pa, a 60 ml/min. Cada figura tiene su propia escala.*
+
+</div>
+
+**Alcance.** Los alambres no se modelaron como obstáculos: el resultado describe el efecto de la forma del lumen, no la perturbación local junto a cada alambre. La reconstrucción independiente da el mismo resultado, con 23 a 25 % más de caudal ([sección 6.6](../Reconstrucci%C3%B3n%20independiente%20del%20caso#66-flujo-de-sangre-en-ansys-fluent)).
+
+### 6.9 Comprobación con un modelo independiente
+
+El diseño propuesto se comprobó con un segundo modelo, construido desde cero: la [reconstrucción independiente del caso](../Reconstrucci%C3%B3n%20independiente%20del%20caso). Ese modelo no usa el archivo de ANSYS. La geometría, la malla y las uniones entre anillos son propias, y el alambre se modela con otro elemento de viga. Allí no se repite la exploración del espacio de diseño: se resuelve únicamente la configuración propuesta.
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/diseno-propuesto-oscuro.png">
+  <img alt="Diseño propuesto en este modelo y en la reconstrucción independiente" src="Figuras/diseno-propuesto.png">
+</picture>
+
+</div>
+
+**El resultado en el vaso se confirma.** El radio del lumen y el aumento de caudal son iguales, y el esfuerzo en la pared difiere 1,5 %.
+
+**El margen del alambre es menor de lo que indica este modelo.** La reconstrucción da 580 MPa, frente a 512 de este modelo y a un límite de fluencia de 547. El exceso se limita a la fibra extrema de las coronas del primer y del último anillo. La deformación plástica en los puntos de integración es nula en los dos modelos. El factor de seguridad a fatiga pasa de 2,28 a 2,04, y se mantiene por encima de la unidad. El alambre trabaja, entonces, cerca de la fluencia en los anillos de los extremos. El detalle está en la [sección 6.5](../Reconstrucci%C3%B3n%20independiente%20del%20caso#65-comprobación-del-diseño-propuesto) de ese informe.
+
+### 6.10 Modelo simplificado independiente en Python
 
 Lejos de los extremos y antes del contacto con el stent, el vaso es un tubo de dos capas con deformación axisimétrica. La forma débil queda en una dimensión:
 
@@ -533,21 +616,21 @@ Las dos curvas tienden a una asíntota. De 75 a 200 GPa el radio aumenta 1,5 %; 
 
 **Capacidad de predicción.** Para el diseño propuesto, el modelo da 25 % de caudal y 455 MPa en el alambre; ANSYS, 24 % y 512 MPa. El caudal difiere en un punto y el esfuerzo del alambre queda 11 % por debajo.
 
-### 6.9 Discusión: decisiones de diseño que soporta el estudio
+### 6.11 Discusión: decisiones de diseño que soporta el estudio
 
 - **Seleccionar el metal.** El acero da más caudal; el Nitinol induce menor esfuerzo en la pared. La diferencia es de 5 % en caudal y de 16 % en esfuerzo.
 - **Delimitar la validez del modelo elástico.** Es válido para el radio del lumen, pero no para evaluar la resistencia del alambre.
 - **Identificar una lesión en la que el stent original es insuficiente.** Con la placa densa se requiere cinco veces más presión y la ganancia de caudal es de solo 4 %.
-- **Definir un diseño para esa lesión.** Placa modificada, cobalto-cromo L605, alambre de 0,13 mm y radio nominal de 1,72 mm: 24 % de caudal, sin fluencia y con factor de seguridad a fatiga de 2,28.
+- **Definir un diseño para esa lesión.** Placa modificada, cobalto-cromo L605, alambre de 0,13 mm y radio nominal de 1,72 mm: 24 % más de caudal y factor de seguridad a fatiga de 2,28, con el alambre cerca de la fluencia.
 
-### 6.10 Limitaciones
+### 6.12 Limitaciones
 
 - El Nitinol se modeló elástico lineal. No se incluye su superelasticidad, que es la razón principal para usarlo.
 - El stent se introduce en su geometría expandida y sin esfuerzos. No se simula la expansión con el balón ni el endurecimiento por deformación que produce.
 - La rigidez de la placa modificada, 4 MPa, es un supuesto. El módulo tangente del cobalto-cromo, 2000 MPa, es una estimación.
 - La verificación a fatiga no incluye los esfuerzos residuales de la expansión ni defectos del material.
 - La placa es un tubo homogéneo. Una lesión real es irregular y puede fracturarse.
-- El caudal es una estimación con la ley de Poiseuille: no se resolvió el flujo.
+- En Fluent no se incluyen los alambres como obstáculos. La pared es rígida, el flujo es permanente y la sangre se trata como un fluido newtoniano.
 - El radio del vaso sin stent con la placa modificada proviene del modelo en Python, no de ANSYS.
 - El modelo en Python con stent se calibró con dos corridas, de modo que coincidir con ellas no lo valida por sí solo.
 
@@ -559,8 +642,9 @@ Las dos curvas tienden a una asíntota. De 75 a 200 GPa el radio aumenta 1,5 %; 
 4. **El acero 316L entra en fluencia.** Con el modelo elastoplástico, el esfuerzo del alambre baja de 606 a 241 MPa, pero el radio del vaso cambia solo 0,6 %.
 5. **La rigidez de la placa domina la respuesta.** Con una placa calcificada, el mismo stent aumenta el caudal solo 4 %.
 6. **Para la placa calcificada se requieren dos cambios combinados.** Modificar la placa y usar cobalto-cromo L605 eleva la ganancia de caudal a 25 %.
-7. **El diseño propuesto no presenta fluencia y cumple a fatiga.** Con alambre de 0,13 mm y radio nominal de 1,72 mm, el esfuerzo máximo es 512 MPa, el caudal aumenta 24 % y el factor de seguridad a fatiga es 2,28 para 4 × 10⁸ ciclos.
-8. **Un modelo unidimensional bien planteado orienta el diseño.** Queda a 2 % de ANSYS con el balón, anticipó que el stent no se podía posicionar en la placa densa y estimó el caudal del diseño propuesto con un punto de diferencia.
+7. **El diseño propuesto cumple a fatiga y el alambre trabaja cerca de la fluencia.** El esfuerzo máximo es 512 MPa en este modelo y 580 en la reconstrucción independiente, frente a un límite de 547. El factor de seguridad a fatiga es 2,28 y 2,04, respectivamente, para 4 × 10⁸ ciclos. El caudal aumenta 24 % en los dos.
+8. **El flujo resuelto en ANSYS Fluent confirma la estimación del caudal.** Con la misma caída de presión, el diseño propuesto conduce 23 a 25 % más de caudal, y la ley de Poiseuille difiere 0,9 % o menos de Fluent.
+9. **Un modelo unidimensional bien planteado orienta el diseño.** Queda a 2 % de ANSYS con el balón, anticipó que el stent no se podía posicionar en la placa densa y estimó el caudal del diseño propuesto con un punto de diferencia.
 
 ## 8. Referencias
 
@@ -569,6 +653,7 @@ Las dos curvas tienden a una asíntota. De 75 a 200 GPa el radio aumenta 1,5 %; 
 3. N. Angsubhakorn y otros. "Contemporary Management of Severely Calcified Coronary Lesions". *Journal of Personalized Medicine* 12(10), 1638, 2022. [doi:10.3390/jpm12101638](https://doi.org/10.3390/jpm12101638).
 4. R. V. Marrey, R. Burgermeister, R. B. Grishaber y R. O. Ritchie. "Fatigue and life prediction for cobalt-chromium stents: A fracture mechanics analysis". *Biomaterials* 27, 2006. [www2.lbl.gov/ritchie](https://www2.lbl.gov/ritchie/Library/PDF/Cordis-Biomaterials.pdf).
 5. N. Nikam, T. B. Steinberg y D. H. Steinberg. "Advances in stent technologies and their effect on clinical efficacy and safety". *Medical Devices: Evidence and Research* 7, 165-178, 2014. [doi:10.2147/MDER.S31869](https://doi.org/10.2147/MDER.S31869).
+6. A. M. Malek, S. L. Alper y S. Izumo. "Hemodynamic shear stress and its role in atherosclerosis". *JAMA* 282(21), 2035-2042, 1999. [doi:10.1001/jama.282.21.2035](https://doi.org/10.1001/jama.282.21.2035).
 
 Caso original: ANSYS, *Mechanical APDL Technology Showcase: Example Problems*, capítulo 25, "Cardiovascular Stent Simulation". [Ayuda de ANSYS](https://ansyshelp.ansys.com/public/Views/Secured/corp/v252/en/ans_tec/tecstentresults.html).
 
@@ -580,6 +665,8 @@ Caso original: ANSYS, *Mechanical APDL Technology Showcase: Example Problems*, c
 | Entregas por capa (PDF) | [Capa 1: comprensión del caso](Documentos/01%20Comprensi%C3%B3n%20del%20caso.pdf) · [Capa 2: implementación y verificación](Documentos/02%20Implementaci%C3%B3n%20y%20verificaci%C3%B3n.pdf) · [Capa 3: estudio de extensión](Documentos/03%20Estudio%20de%20extensi%C3%B3n.pdf) |
 | Registro de simulaciones (PDF) | Las doce corridas, con resultados, árbol de Mechanical y figuras: [corridas 1 a 6](Documentos/Registro%20de%20simulaciones%20-%20Parte%201.pdf) · [corridas 7 a 12](Documentos/Registro%20de%20simulaciones%20-%20Parte%202.pdf) |
 | [Modelo en ANSYS](Modelo%20en%20ANSYS) | Scripts que construyen y resuelven el modelo en Workbench, SpaceClaim y Mechanical |
+| [Modelo de flujo en Fluent](../Modelo%20de%20flujo%20en%20Fluent) | Scripts del modelo de flujo y geometrías del lumen |
+| [Reconstrucción independiente](../Reconstrucci%C3%B3n%20independiente%20del%20caso) | Segundo modelo, construido desde cero, y su informe |
 | [Documentos/Fuentes en LaTeX](Documentos/Fuentes%20en%20LaTeX) | Fuentes de los documentos |
 | [Figuras](Figuras) | Imágenes de esta página y de los documentos |
 | [Simulador en Python](../Simulador%20en%20Python) | Modelo propio de una dimensión y cuaderno de Colab |
