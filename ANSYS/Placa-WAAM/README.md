@@ -125,7 +125,9 @@ Esta sección presenta las ecuaciones que resuelve el modelo. Después de cada u
 
 El calor del arco se reparte por el sustrato y las mesas mediante conducción. La temperatura de cada punto en cada instante se obtiene del balance de energía:
 
-$$\rho\,\frac{\partial H}{\partial t} = \nabla\cdot\left(k\,\nabla T\right) + q \tag{1}$$
+```math
+\rho\,\frac{\partial H}{\partial t} = \nabla\cdot\left(k\,\nabla T\right) + q \qquad (1)
+```
 
 El término de la izquierda es la energía que se acumula en el punto por segundo, que es lo que lo calienta o lo enfría. A la derecha, el primer término es el calor neto que llega por conducción desde el material vecino y el segundo es el calor que entrega el arco. Los símbolos son:
 
@@ -145,7 +147,9 @@ La ecuación se resuelve por pasos de tiempo con un esquema implícito (Euler ha
 
 El calor del arco no entra por un solo punto, sino que se reparte en un volumen con forma de gota alrededor de él. Ese reparto se representa con el doble elipsoide de Goldak [2], formado por medio elipsoide delante del arco y otro más largo detrás:
 
-$$q=\frac{6\sqrt{3}\,f\,Q}{a\,b\,c\,\pi\sqrt{\pi}}\,\exp\left(-\frac{3\xi^{2}}{a^{2}}-\frac{3y^{2}}{b^{2}}-\frac{3z^{2}}{c^{2}}\right) \tag{2}$$
+```math
+q=\frac{6\sqrt{3}\,f\,Q}{a\,b\,c\,\pi\sqrt{\pi}}\,\exp\left(-\frac{3\xi^{2}}{a^{2}}-\frac{3y^{2}}{b^{2}}-\frac{3z^{2}}{c^{2}}\right) \qquad (2)
+```
 
 La fracción es la potencia por unidad de volumen en el centro del arco, que es la máxima. La exponencial la reduce al alejarse del centro: a una distancia igual al tamaño del elipsoide queda el 5 % del máximo. Los símbolos son:
 
@@ -163,7 +167,9 @@ La fracción es la potencia por unidad de volumen en el centro del arco, que es 
 
 La potencia neta se calcula con los parámetros eléctricos de la soldadura:
 
-$$Q=\eta\,U\,I \tag{3}$$
+```math
+Q=\eta\,U\,I \qquad (3)
+```
 
 - $\eta$: eficiencia del arco, sin unidad; 0,8 en todos los casos.
 - $U$: tensión del arco (V): 13, 18 o 20 V, según el caso.
@@ -173,7 +179,9 @@ Resultan 416 W con 13 V y 40 A, 864 W con 18 V y 60 A, y 2048 W con 20 V y 128 A
 
 Para comparar casos con distinta potencia o velocidad se usa el aporte térmico:
 
-$$E=\frac{Q}{v} \tag{4}$$
+```math
+E=\frac{Q}{v} \qquad (4)
+```
 
 - $E$: aporte térmico, la energía que recibe cada milímetro de cordón (J/mm).
 - $Q$: potencia neta del arco (W, es decir, J/s).
@@ -183,9 +191,13 @@ $$E=\frac{Q}{v} \tag{4}$$
 
 Las caras en contacto con el aire pierden calor por convección natural y por radiación. Las dos pérdidas se calculan juntas:
 
-$$q_p=h_{eq}\,(T-T_\infty) \tag{5}$$
+```math
+q_p=h_{eq}\,(T-T_\infty) \qquad (5)
+```
 
-$$h_{eq}=h_c+\varepsilon\,\sigma\,(T^{2}+T_\infty^{2})\,(T+T_\infty) \tag{6}$$
+```math
+h_{eq}=h_c+\varepsilon\,\sigma\,(T^{2}+T_\infty^{2})\,(T+T_\infty) \qquad (6)
+```
 
 En la ecuación (6), $h_c$ es la parte de la convección y el segundo término es la radiación, escrita como si fuera un coeficiente de película. Los símbolos son:
 
@@ -199,7 +211,9 @@ En la ecuación (6), $h_c$ es la parte de la convección y el segundo término e
 
 Entre dos piezas que se tocan el calor no pasa libremente, porque el contacto real se da solo en algunas zonas de la superficie. Ese efecto se representa con una conductancia:
 
-$$q_k=h_k\,(T_1-T_2) \tag{7}$$
+```math
+q_k=h_k\,(T_1-T_2) \qquad (7)
+```
 
 - $q_k$: calor que pasa de una superficie a la otra por unidad de área (W/m²).
 - $h_k$: conductancia de contacto. Entre el sustrato y la mesa se usa 1000 W/m² °C. En la junta de 1 mm entre las dos mesas se usa 30 W/m² °C, que reúne la conducción a través del aire quieto (26) y la radiación entre los bordes (4).
@@ -209,7 +223,9 @@ $$q_k=h_k\,(T_1-T_2) \tag{7}$$
 
 Al calentarse, la mesa intenta dilatarse. Como la zona caliente está rodeada de material frío que se lo impide, aparecen esfuerzos. La dilatación libre de cada punto es:
 
-$$\boldsymbol{\varepsilon}^{th}=\alpha\,(T-T_{ref})\,\mathbf{I} \tag{8}$$
+```math
+\boldsymbol{\varepsilon}^{th}=\alpha\,(T-T_{ref})\,\mathbf{I} \qquad (8)
+```
 
 - $\boldsymbol{\varepsilon}^{th}$: deformación térmica, sin unidad (milímetros de dilatación por milímetro de material).
 - $\alpha$: coeficiente de dilatación térmica del acero, 1,17 × 10⁻⁵ °C⁻¹: cada metro se alarga 0,0117 mm por cada grado.
@@ -219,7 +235,9 @@ $$\boldsymbol{\varepsilon}^{th}=\alpha\,(T-T_{ref})\,\mathbf{I} \tag{8}$$
 
 El esfuerzo proviene de la parte de la deformación que no es dilatación libre (ley de Hooke):
 
-$$\boldsymbol{\sigma}=\mathbf{D}\,(\boldsymbol{\varepsilon}-\boldsymbol{\varepsilon}^{th}) \tag{9}$$
+```math
+\boldsymbol{\sigma}=\mathbf{D}\,(\boldsymbol{\varepsilon}-\boldsymbol{\varepsilon}^{th}) \qquad (9)
+```
 
 - $\boldsymbol{\sigma}$: esfuerzos en el punto (MPa), en todas las direcciones. No debe confundirse con la constante $\sigma$ de la ecuación (6).
 - $\boldsymbol{\varepsilon}$: deformación total del punto, que se obtiene de los desplazamientos calculados. No debe confundirse con la emisividad.
@@ -227,7 +245,9 @@ $$\boldsymbol{\sigma}=\mathbf{D}\,(\boldsymbol{\varepsilon}-\boldsymbol{\varepsi
 
 Para comparar esos esfuerzos con la resistencia del acero se reducen a un solo valor, el esfuerzo de von Mises:
 
-$$\sigma_{vM}=\sqrt{\frac{(\sigma_1-\sigma_2)^{2}+(\sigma_2-\sigma_3)^{2}+(\sigma_3-\sigma_1)^{2}}{2}} \tag{10}$$
+```math
+\sigma_{vM}=\sqrt{\frac{(\sigma_1-\sigma_2)^{2}+(\sigma_2-\sigma_3)^{2}+(\sigma_3-\sigma_1)^{2}}{2}} \qquad (10)
+```
 
 - $\sigma_{vM}$: esfuerzo de von Mises (MPa). Si es menor que el límite de fluencia, 250 MPa en el acero A36, la mesa recupera su forma al enfriarse.
 - $\sigma_1$, $\sigma_2$ y $\sigma_3$: esfuerzos principales (MPa), es decir, los esfuerzos en las tres direcciones en las que el material solo se estira o se comprime, sin cortante.
@@ -390,7 +410,9 @@ En las partes 1 y 2 el calor del arco entra directamente al sustrato. En el proc
 
 El volumen de alambre que entra por segundo es igual al volumen de cordón que queda depositado, de donde resulta:
 
-$$A_c=\frac{\pi d^{2}}{4}\,\frac{v_a}{v} \tag{11}$$
+```math
+A_c=\frac{\pi d^{2}}{4}\,\frac{v_a}{v} \qquad (11)
+```
 
 - $A_c$: sección transversal del cordón (mm²), es decir, el área que se ve al cortarlo de través.
 - $\pi d^{2}/4$: sección del alambre (mm²).
@@ -626,7 +648,9 @@ El gas de protección (75 % Ar + 25 % CO₂, 14 L/min por una boquilla de 15 mm)
 
 El cálculo parte del número de Reynolds, que compara la velocidad del chorro con la viscosidad del gas y describe el tipo de flujo:
 
-$$Re=\frac{V\,D_b}{\nu} \tag{12}$$
+```math
+Re=\frac{V\,D_b}{\nu} \qquad (12)
+```
 
 - $Re$: número de Reynolds, sin unidad; aquí, 1180.
 - $V$: velocidad del gas a la salida de la boquilla, 1,32 m/s con 14 L/min.
@@ -635,7 +659,9 @@ $$Re=\frac{V\,D_b}{\nu} \tag{12}$$
 
 Con él se obtiene el número de Nusselt, que mide cuánto calor extrae el chorro frente al que se conduciría por el gas en reposo:
 
-$$Nu=2\,G\,Pr^{0.42}\,\sqrt{Re\,(1+0.005\,Re^{0.55})} \tag{13}$$
+```math
+Nu=2\,G\,Pr^{0.42}\,\sqrt{Re\,(1+0.005\,Re^{0.55})} \qquad (13)
+```
 
 - $Nu$: número de Nusselt promedio en la zona que barre el chorro, sin unidad; resulta 17,8.
 - $Pr$: número de Prandtl, sin unidad; compara la facilidad del gas para transportar movimiento con su facilidad para transportar calor. Vale 0,72 en esta mezcla.
@@ -643,7 +669,9 @@ $$Nu=2\,G\,Pr^{0.42}\,\sqrt{Re\,(1+0.005\,Re^{0.55})} \tag{13}$$
 
 Por último, el coeficiente de película es:
 
-$$h_g=\frac{Nu\,k_g}{D_b} \tag{14}$$
+```math
+h_g=\frac{Nu\,k_g}{D_b} \qquad (14)
+```
 
 - $h_g$: coeficiente de película del chorro de gas (W/m² °C).
 - $k_g$: conductividad térmica de la mezcla de gases, 0,0174 W/m °C.
@@ -708,7 +736,9 @@ El efecto calculado corresponde únicamente al enfriamiento por convección del 
 
 El modelo permite estimar qué parte del sustrato se funde bajo el primer cordón. Para ello se obtuvo en Mechanical la temperatura máxima que alcanza cada punto del sustrato durante toda la secuencia (resultado de temperatura con la opción *Maximum Over Time*) y se midió la zona que supera el intervalo de fusión del modelo de material: 1450 °C (solidus) y 1520 °C (liquidus). En cada sección transversal la dilución se calcula con el área fundida del sustrato y la sección del cordón:
 
-$$D=\frac{A_s}{A_s+A_c}\times 100 \tag{15}$$
+```math
+D=\frac{A_s}{A_s+A_c}\times 100 \qquad (15)
+```
 
 - $D$: dilución (%), la parte del metal fundido que proviene del sustrato.
 - $A_s$: área del sustrato que se funde, medida en la sección transversal (mm²).
