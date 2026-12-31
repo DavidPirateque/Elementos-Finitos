@@ -1,0 +1,286 @@
+! ==============================================================================================
+! Placa WAAM. Arco movil (doble elipsoide de Goldak), espera entre pasadas y enfriamiento final.
+! Objeto Commands (APDL) del analisis Transient Thermal. Unidades: m, kg, s, W, grados Celsius.
+! El sustrato va de x = 0 a 0,25 m, de y = -0,075 a 0,075 m y de z = 0 a 0,0127 m; el cordon va por y = 0.
+! Usa las selecciones con nombre SUSTRATO (cuerpo) que crea Mechanical.
+! ==============================================================================================
+npas_=6                 ! numero de pasadas
+dta_=0.5                ! paso de tiempo con el arco encendido, s
+tint_=120               ! temperatura de interpase, C
+tenf_=1800              ! enfriamiento despues de la ultima pasada, s
+tfin_=3100              ! tiempo final del analisis, igual al de Analysis Settings, s
+qarc_=2048              ! potencia neta del arco: 20 V x 128 A x 0,8, W
+varc_=0.13/60           ! velocidad de avance, m/s
+xini_=0.05              ! inicio del cordon, m
+xfin_=0.20              ! fin del cordon, m
+gaf_=0.004              ! Goldak: semieje delantero, m
+gar_=0.008              ! Goldak: semieje trasero, m
+gb_=0.004               ! Goldak: semiancho, m
+gc_=0.005               ! Goldak: profundidad, m
+gff_=0.6                ! Goldak: fraccion delantera
+gfr_=1.4                ! Goldak: fraccion trasera
+ncol_=100               ! elementos del sustrato en x
+nfil_=60                ! elementos del sustrato en y
+ncap_=8                 ! elementos del sustrato en z
+/nopr
+dx_=0.25/ncol_
+dy_=0.15/nfil_
+dz_=0.0127/ncap_
+
+! ---------- mapa de elementos del sustrato: columna, fila y capa de cada uno ----------
+cmsel,s,SUSTRATO
+*get,nes_,elem,0,count
+*if,nes_,ne,ncol_*nfil_*ncap_,then
+*msg,error,nes_
+El sustrato no tiene la malla estructurada esperada: tiene %i elementos.
+*endif
+*del,emap_,,nopr
+*dim,emap_,array,ncol_,nfil_,ncap_
+e_=0
+*do,i_,1,nes_
+e_=elnext(e_)
+ic_=nint((centrx(e_)-dx_/2)/dx_)+1
+if_=nint((centry(e_)+0.075-dy_/2)/dy_)+1
+il_=nint((centrz(e_)-dz_/2)/dz_)+1
+emap_(ic_,if_,il_)=e_
+*enddo
+nvac_=0
+*do,il_,1,ncap_
+*do,if_,1,nfil_
+*vscfun,mn_,min,emap_(1,if_,il_)
+*if,mn_,lt,1,then
+nvac_=nvac_+1
+*endif
+*enddo
+*enddo
+*if,nvac_,gt,0,then
+*msg,error,nvac_
+El mapa de elementos del sustrato quedo incompleto en %i filas.
+*endif
+*get,vc_,elem,emap_(1,1,1),volu
+*if,abs(vc_/(dx_*dy_*dz_)-1),gt,1e-4,then
+*msg,error,vc_
+El volumen del elemento no coincide con la malla esperada: %g m3. Revisar las unidades del solver.
+*endif
+
+! ---------- reparto del calor en el ancho y en la profundidad (no cambian con el tiempo) ----------
+*del,gy_,,nopr
+*del,gz_,,nopr
+*dim,gy_,array,8
+*dim,gz_,array,ncap_
+sy_=0
+*do,j_,1,8
+y_=(nfil_/2-4+j_-0.5)*dy_-0.075
+gy_(j_)=exp(-3*y_*y_/(gb_*gb_))
+sy_=sy_+gy_(j_)
+*enddo
+sz_=0
+*do,il_,1,ncap_
+d_=0.0127-(il_-0.5)*dz_
+gz_(il_)=exp(-3*d_*d_/(gc_*gc_))
+sz_=sz_+gz_(il_)
+*enddo
+gym_=0
+gzm_=0
+*do,j_,1,8
+gy_(j_)=gy_(j_)/sy_
+gym_=max(gym_,gy_(j_))
+*enddo
+*do,il_,1,ncap_
+gz_(il_)=gz_(il_)/sz_
+gzm_=max(gzm_,gz_(il_))
+*enddo
+! pares fila-capa que pueden recibir calor (los demas quedan por debajo de 1e-5 del maximo)
+*del,pf_,,nopr
+*del,pl_,,nopr
+*del,pq_,,nopr
+*dim,pf_,array,64
+*dim,pl_,array,64
+*dim,pq_,array,64
+npar_=0
+*do,j_,1,8
+*do,il_,1,ncap_
+*if,gy_(j_)*gz_(il_),ge,1e-5*gym_*gzm_,then
+npar_=npar_+1
+pf_(npar_)=nfil_/2-4+j_
+pl_(npar_)=il_
+pq_(npar_)=gy_(j_)*gz_(il_)
+*endif
+*enddo
+*enddo
+
+! ---------- nodos para vigilar la linea del cordon: celdas de la capa superior junto a y = 0 ----------
+ncm1_=nint(xini_/dx_)+1
+ncm2_=nint(xfin_/dx_)
+nmon_=ncm2_-ncm1_+1
+*del,mnod_,,nopr
+*dim,mnod_,array,nmon_,8
+*do,i_,1,nmon_
+*do,j_,1,8
+mnod_(i_,j_)=nelem(emap_(ncm1_+i_-1,nfil_/2+1,ncap_),j_)
+*enddo
+*enddo
+
+! ---------- pasos del arco ----------
+tarc_=(xfin_-xini_)/varc_
+nst_=nint(tarc_/dta_)
+hst_=tarc_/nst_
+nwin_=9
+*del,gx_,,nopr
+*del,gk_,,nopr
+*del,gp_,,nopr
+*del,qv_,,nopr
+*del,ev_,,nopr
+*dim,gx_,array,2*nwin_+1
+*dim,gk_,array,2*nwin_+1
+*dim,gp_,array,4
+*dim,qv_,array,(2*nwin_+1)*64
+*dim,ev_,array,(2*nwin_+1)*64
+gp_(1)=0.125,0.375,0.625,0.875
+
+allsel,all
+kbc,1
+autots,on
+nsubst,1,50,1
+neqit,30
+lnsrch,on
+tintp,,,,1.0
+outres,erase
+outres,all,none
+outres,nsol,all
+tt_=0
+tc_=0
+*do,ip_,1,npas_
+dir_=1
+*if,mod(ip_,2),eq,0,then
+dir_=-1
+*endif
+tini_=tt_
+arc_=1
+*do,is_,1,nst_
+! reparto en x: promedio de cuatro posiciones del arco dentro del paso
+s_=(is_-0.5)*hst_*varc_
+xa_=xini_+s_
+*if,dir_,lt,0,then
+xa_=xfin_-s_
+*endif
+icc_=nint((xa_-dx_/2)/dx_)+1
+ic1_=max(icc_-nwin_,1)
+ic2_=min(icc_+nwin_,ncol_)
+nw_=ic2_-ic1_+1
+*do,j_,1,nw_
+gx_(j_)=0
+*enddo
+*do,k_,1,4
+s_=(is_-1+gp_(k_))*hst_*varc_
+xa_=xini_+s_
+*if,dir_,lt,0,then
+xa_=xfin_-s_
+*endif
+sg_=0
+*do,j_,1,nw_
+xi_=((ic1_+j_-1-0.5)*dx_-xa_)*dir_
+a_=gar_
+f_=gfr_
+*if,xi_,ge,0,then
+a_=gaf_
+f_=gff_
+*endif
+gk_(j_)=f_/a_*exp(-3*xi_*xi_/(a_*a_))
+sg_=sg_+gk_(j_)
+*enddo
+*do,j_,1,nw_
+gx_(j_)=gx_(j_)+gk_(j_)/sg_/4
+*enddo
+*enddo
+gxm_=0
+*do,j_,1,nw_
+gxm_=max(gxm_,gx_(j_))
+*enddo
+! elementos que reciben calor y su fraccion
+qlim_=1e-5*gxm_*gym_*gzm_
+nq_=0
+ssum_=0
+*do,j_,1,nw_
+*do,k_,1,npar_
+q_=gx_(j_)*pq_(k_)
+*if,q_,gt,qlim_,then
+nq_=nq_+1
+qv_(nq_)=q_
+ev_(nq_)=emap_(ic1_+j_-1,pf_(k_),pl_(k_))
+ssum_=ssum_+q_
+*endif
+*enddo
+*enddo
+allsel,all
+bfedele,all,hgen
+*do,i_,1,nq_
+bfe,ev_(i_),hgen,,qarc_*qv_(i_)/ssum_/vc_
+*enddo
+tt_=tt_+hst_
+time,tt_
+solve
+tc_=0
+*do,i_,1,nmon_
+s1_=temp(mnod_(i_,1))+temp(mnod_(i_,2))+temp(mnod_(i_,3))+temp(mnod_(i_,4))
+s2_=temp(mnod_(i_,5))+temp(mnod_(i_,6))+temp(mnod_(i_,7))+temp(mnod_(i_,8))
+tc_=max(tc_,(s1_+s2_)/8)
+*enddo
+*cfopen,'RUTA_MONITOR',txt,,append
+*vwrite,tt_,arc_,ip_,tc_,nq_
+(f12.4,f4.0,f4.0,f12.3,f8.0)
+*cfclos
+*enddo
+tarf_=tt_
+
+! ---------- enfriamiento: hasta el interpase o, tras la ultima pasada, durante tenf_ ----------
+allsel,all
+bfedele,all,hgen
+arc_=0
+esp_=0
+dtt_=0.5
+*do,jc_,1,5000
+tv0_=tc_
+tt_=tt_+dtt_
+esp_=esp_+dtt_
+time,tt_
+solve
+tc_=0
+*do,i_,1,nmon_
+s1_=temp(mnod_(i_,1))+temp(mnod_(i_,2))+temp(mnod_(i_,3))+temp(mnod_(i_,4))
+s2_=temp(mnod_(i_,5))+temp(mnod_(i_,6))+temp(mnod_(i_,7))+temp(mnod_(i_,8))
+tc_=max(tc_,(s1_+s2_)/8)
+*enddo
+*cfopen,'RUTA_MONITOR',txt,,append
+*vwrite,tt_,arc_,ip_,tc_,dtt_
+(f12.4,f4.0,f4.0,f12.3,f8.3)
+*cfclos
+*if,ip_,lt,npas_,then
+*if,tc_,le,tint_+0.02,exit
+raz_=(tv0_-tc_)/dtt_
+dtt_=min(dtt_*1.2,5)
+*if,raz_,gt,1e-6,then
+dtt_=min(dtt_,max((tc_-tint_)/raz_,0.05))
+*endif
+*else
+*if,esp_,ge,tenf_-0.01,exit
+dtt_=min(dtt_*1.2,60)
+dtt_=min(dtt_,tenf_-esp_)
+*endif
+*enddo
+*cfopen,'RUTA_PASADAS',txt,,append
+*vwrite,ip_,tini_,tarf_,tt_,esp_,tc_
+(f4.0,5f12.3)
+*cfclos
+*enddo
+
+! ---------- ultimo paso: lo resuelve Mechanical hasta el tiempo final de Analysis Settings ----------
+allsel,all
+bfedele,all,hgen
+*if,tt_,gt,tfin_-5,then
+tfin_=tt_+60
+*endif
+time,tfin_
+autots,on
+deltim,min(30,tfin_-tt_),1,60
+/gopr

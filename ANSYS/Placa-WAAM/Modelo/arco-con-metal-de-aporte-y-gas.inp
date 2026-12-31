@@ -1,0 +1,562 @@
+! ==============================================================================================
+! Placa WAAM. Arco movil (doble elipsoide de Goldak) con metal de aporte y gas de proteccion, espera entre pasadas y
+! enfriamiento final.
+! Objeto Commands (APDL) del analisis Transient Thermal. Unidades: m, kg, s, W, grados Celsius.
+! El sustrato va de x = 0 a 0,25 m, de y = -0,075 a 0,075 m y de z = 0 a 0,0127 m; el cordon va por y = 0.
+! Los cordones estan mallados desde el principio, pero sus elementos empiezan desactivados (EKILL) y se activan
+! (EALIVE) detras del arco: cada pasada deposita una capa sobre la anterior. El calor entra en la capa que se deposita
+! y en el metal que tiene debajo. Las caras libres del cordon pierden calor por conveccion y radiacion (SURF152).
+! El gas de proteccion enfria por conveccion forzada las superficies que quedan a menos de rgas_ del eje de la pistola
+! mientras el arco esta encendido (segunda capa de SURF152, con coeficiente de pelicula hgas_ y gas a tgas_).
+! Usa las selecciones con nombre SUSTRATO y CORDONES (cuerpos) que crea Mechanical.
+! ==============================================================================================
+npas_=6                 ! numero de pasadas
+dta_=0.5                ! paso de tiempo con el arco encendido, s
+tint_=120               ! temperatura de interpase, C
+tenf_=1800              ! enfriamiento despues de la ultima pasada, s
+tfin_=3100              ! tiempo final del analisis, igual al de Analysis Settings, s
+qarc_=2048              ! potencia neta del arco: 20 V x 128 A x 0,8, W
+varc_=0.13/60           ! velocidad de avance, m/s
+xini_=0.05              ! inicio del cordon, m
+xfin_=0.20              ! fin del cordon, m
+gaf_=0.004              ! Goldak: semieje delantero, m
+gar_=0.008              ! Goldak: semieje trasero, m
+gb_=0.004               ! Goldak: semiancho, m
+gc_=0.005               ! Goldak: profundidad, m
+gff_=0.6                ! Goldak: fraccion delantera
+gfr_=1.4                ! Goldak: fraccion trasera
+ncol_=100               ! elementos del sustrato en x
+nfil_=60                ! elementos del sustrato en y
+ncap_=8                 ! elementos del sustrato en z
+wcor_=0.010             ! ancho del cordon, m
+hcor_=0.0029            ! altura de cada capa, m
+nzb_=2                  ! elementos por capa del cordon en z
+ncor_=6                 ! capas del cordon que hay en la geometria (npas_ no puede ser mayor)
+tamb_=25                ! temperatura ambiente, C
+hgas_=29                ! gas de proteccion: coeficiente de pelicula medio bajo la boquilla, W/m2 C (0 = sin gas)
+rgas_=0.030             ! gas de proteccion: radio de la zona que barre el gas alrededor del eje de la pistola, m
+tgas_=25                ! gas de proteccion: temperatura del gas, C
+/nopr
+dx_=0.25/ncol_
+dy_=0.15/nfil_
+dz_=0.0127/ncap_
+zs_=0.0127
+dzb_=hcor_/nzb_
+nrb_=nint(wcor_/dy_)
+tz_=dzb_/10
+tx_=dx_/10
+ncm1_=nint(xini_/dx_)+1
+ncm2_=nint(xfin_/dx_)
+ncb_=ncm2_-ncm1_+1
+nlb_=ncor_*nzb_
+
+! ---------- mapa de elementos del sustrato: columna, fila y capa de cada uno ----------
+cmsel,s,SUSTRATO
+*get,nes_,elem,0,count
+*if,nes_,ne,ncol_*nfil_*ncap_,then
+*msg,error,nes_
+El sustrato no tiene la malla estructurada esperada: tiene %i elementos.
+*endif
+*del,emap_,,nopr
+*dim,emap_,array,ncol_,nfil_,ncap_
+e_=0
+*do,i_,1,nes_
+e_=elnext(e_)
+ic_=nint((centrx(e_)-dx_/2)/dx_)+1
+if_=nint((centry(e_)+0.075-dy_/2)/dy_)+1
+il_=nint((centrz(e_)-dz_/2)/dz_)+1
+emap_(ic_,if_,il_)=e_
+*enddo
+nvac_=0
+*do,il_,1,ncap_
+*do,if_,1,nfil_
+*vscfun,mn_,min,emap_(1,if_,il_)
+*if,mn_,lt,1,then
+nvac_=nvac_+1
+*endif
+*enddo
+*enddo
+*if,nvac_,gt,0,then
+*msg,error,nvac_
+El mapa de elementos del sustrato quedo incompleto en %i filas.
+*endif
+*get,vc_,elem,emap_(1,1,1),volu
+*if,abs(vc_/(dx_*dy_*dz_)-1),gt,1e-4,then
+*msg,error,vc_
+El volumen del elemento no coincide con la malla esperada: %g m3. Revisar las unidades del solver.
+*endif
+
+! ---------- mapa de elementos de los cordones: columna, fila y nivel de cada uno ----------
+cmsel,s,CORDONES
+*get,neb_,elem,0,count
+*if,neb_,ne,ncb_*nrb_*nlb_,then
+*msg,error,neb_
+Los cordones no tienen la malla estructurada esperada: tienen %i elementos.
+*endif
+*del,cmap_,,nopr
+*dim,cmap_,array,ncb_,nrb_,nlb_
+e_=0
+*do,i_,1,neb_
+e_=elnext(e_)
+ic_=nint((centrx(e_)-dx_/2)/dx_)+1-ncm1_+1
+if_=nint((centry(e_)+wcor_/2-dy_/2)/dy_)+1
+il_=nint((centrz(e_)-zs_-dzb_/2)/dzb_)+1
+cmap_(ic_,if_,il_)=e_
+*enddo
+nvac_=0
+*do,il_,1,nlb_
+*do,if_,1,nrb_
+*vscfun,mn_,min,cmap_(1,if_,il_)
+*if,mn_,lt,1,then
+nvac_=nvac_+1
+*endif
+*enddo
+*enddo
+*if,nvac_,gt,0,then
+*msg,error,nvac_
+El mapa de elementos de los cordones quedo incompleto en %i filas.
+*endif
+*get,vb_,elem,cmap_(1,1,1),volu
+*if,abs(vb_/(dx_*dy_*dzb_)-1),gt,1e-4,then
+*msg,error,vb_
+El volumen del elemento del cordon no coincide con la malla esperada: %g m3.
+*endif
+
+! ---------- superficies libres de los cordones: elementos SURF152 con el coeficiente de pelicula del sustrato ----------
+! (conveccion natural y radiacion equivalentes, evaluadas a la temperatura de la superficie, igual que en Mechanical)
+fini
+/prep7
+*get,ets_,etyp,0,num,max
+ets_=ets_+1
+et,ets_,152
+keyopt,ets_,4,1
+keyopt,ets_,8,3
+type,ets_
+*do,k_,1,ncor_
+zb_=zs_+(k_-1)*hcor_
+zt_=zs_+k_*hcor_
+*do,m_,1,5
+cmsel,s,CORDONES
+esel,r,cent,z,zb_,zt_
+nsle,s
+*if,m_,eq,1,then
+nsel,r,loc,z,zt_-tz_,zt_+tz_
+*elseif,m_,eq,2
+nsel,r,loc,y,wcor_/2-tx_,wcor_/2+tx_
+*elseif,m_,eq,3
+nsel,r,loc,y,-wcor_/2-tx_,-wcor_/2+tx_
+*elseif,m_,eq,4
+nsel,r,loc,x,xini_-tx_,xini_+tx_
+*else
+nsel,r,loc,x,xfin_-tx_,xfin_+tx_
+*endif
+esurf
+*enddo
+*enddo
+esel,s,type,,ets_
+*get,nsup_,elem,0,count
+nesp_=ncor_*(ncb_*nrb_+2*ncb_*nzb_+2*nrb_*nzb_)
+*if,nsup_,ne,nesp_,then
+*msg,error,nsup_,nesp_
+Las superficies de los cordones tienen %i elementos y se esperaban %i.
+*endif
+! ---------- superficies que barre el gas de proteccion ----------
+! Sobre el sustrato, alrededor del cordon, va una segunda capa de SURF152 (solo en la franja que alcanza el chorro, para no
+! pasar el limite de elementos de la licencia). En las caras libres de los cordones no se crean elementos nuevos: sus propias
+! superficies cambian de la pelicula natural (hcb_) a la pelicula natural mas la del gas (hcg_) mientras estan bajo el chorro.
+etg_=ets_+1
+et,etg_,152
+keyopt,etg_,4,1
+keyopt,etg_,8,3
+type,etg_
+ngm_=nint(rgas_/dx_)
+icg1_=max(ncm1_-1-ngm_,0)
+icg2_=min(ncm2_+ngm_,ncol_)
+ifg_=min(ngm_,nfil_/2)
+xg1_=icg1_*dx_
+xg2_=icg2_*dx_
+yg_=ifg_*dy_
+cmsel,s,SUSTRATO
+esel,r,cent,z,zs_-dz_,zs_
+esel,r,cent,x,xg1_,xg2_
+esel,r,cent,y,-yg_,yg_
+nsle,s
+nsel,r,loc,z,zs_-tz_,zs_+tz_
+esurf
+esel,s,type,,etg_
+*get,nsg_,elem,0,count
+nesg_=(icg2_-icg1_)*2*ifg_
+*if,nsg_,ne,nesg_,then
+*msg,error,nsg_,nesg_
+Las superficies del gas de proteccion tienen %i elementos y se esperaban %i.
+*endif
+allsel,all
+*get,netot_,elem,0,count
+*msg,info,netot_,nsup_,nsg_
+Elementos del modelo: %i en total (superficies de los cordones %i, superficies del gas %i).
+!TABLA_PELICULA
+! pelicula de las caras de los cordones bajo el chorro: la natural mas la del gas. La tabla hcg_ la escribe el script que
+! arma los comandos, valor por valor (una tabla no se puede copiar por indices: hcb_(i,j) interpola, no lee la casilla).
+!TABLA_GAS
+! comprobacion: a 100, 1000 y 2000 C la pelicula con gas debe ser la natural mas hgas_
+*do,i_,1,3
+tchk_=100
+*if,i_,eq,2,then
+tchk_=1000
+*elseif,i_,eq,3
+tchk_=2000
+*endif
+hn_=hcb_(tchk_)
+hg_=hcg_(tchk_)
+*msg,info,tchk_,hn_,hg_
+Pelicula a %g C: natural %g W/m2 C, con gas %g W/m2 C.
+*if,abs(hg_-hn_-hgas_),gt,0.01,then
+*msg,error,tchk_,hn_,hg_
+La tabla de pelicula con gas no es la natural mas la del gas (a %g C: %g y %g).
+*endif
+*enddo
+fini
+/solu
+esel,s,type,,ets_
+sfe,all,1,conv,1,%hcb_%
+sfe,all,1,conv,2,tamb_
+allsel,all
+nropt,full
+timint,on
+thopt,full
+cnvtol,heat,,1.e-003,,1.e-006
+
+! ---------- al empezar no hay cordon: sus elementos quedan desactivados y sus nodos a temperatura ambiente ----------
+esel,s,cent,z,zs_+tz_,9
+ekill,all
+nsle,s
+nsel,r,loc,z,zs_+tz_,9
+d,all,temp,tamb_
+allsel,all
+
+! ---------- reparto del calor en el ancho (no cambia con el tiempo) ----------
+*del,gy_,,nopr
+*dim,gy_,array,8
+*do,j_,1,8
+y_=(nfil_/2-4+j_-0.5)*dy_-0.075
+gy_(j_)=exp(-3*y_*y_/(gb_*gb_))
+*enddo
+nlt_=ncap_+nlb_
+*del,pf_,,nopr
+*del,pl_,,nopr
+*del,pq_,,nopr
+*del,pv_,,nopr
+*dim,pf_,array,8*nlt_
+*dim,pl_,array,8*nlt_
+*dim,pq_,array,8*nlt_
+*dim,pv_,array,8*nlt_
+jb1_=5-nrb_/2
+jb2_=4+nrb_/2
+*del,mnod_,,nopr
+*dim,mnod_,array,ncb_,8
+nmon_=ncb_
+
+! ---------- pasos del arco ----------
+tarc_=(xfin_-xini_)/varc_
+nst_=nint(tarc_/dta_)
+hst_=tarc_/nst_
+nwin_=9
+*del,gx_,,nopr
+*del,gk_,,nopr
+*del,gp_,,nopr
+*del,qv_,,nopr
+*del,ev_,,nopr
+*dim,gx_,array,2*nwin_+1
+*dim,gk_,array,2*nwin_+1
+*dim,gp_,array,4
+*del,vv_,,nopr
+*dim,qv_,array,(2*nwin_+1)*8*nlt_
+*dim,ev_,array,(2*nwin_+1)*8*nlt_
+*dim,vv_,array,(2*nwin_+1)*8*nlt_
+gp_(1)=0.125,0.375,0.625,0.875
+
+allsel,all
+kbc,1
+autots,on
+nsubst,1,50,1
+neqit,30
+nropt,full
+lnsrch,on
+tintp,,,,1.0
+outres,erase
+outres,all,none
+outres,nsol,all
+tt_=0
+tc_=0
+*do,ip_,1,npas_
+dir_=1
+*if,mod(ip_,2),eq,0,then
+dir_=-1
+*endif
+tini_=tt_
+arc_=1
+! cotas de la capa que se deposita en esta pasada
+zb_=zs_+(ip_-1)*hcor_
+zt_=zs_+ip_*hcor_
+! pares fila-nivel que pueden recibir calor: el elipsoide se centra en la cara superior de la capa que se deposita
+npar_=0
+*do,j_,1,8
+*do,il_,1,ncap_+ip_*nzb_
+*if,il_,le,ncap_,then
+zc_=(il_-0.5)*dz_
+v_=vc_
+ok_=1
+*else
+zc_=zs_+(il_-ncap_-0.5)*dzb_
+v_=vb_
+ok_=0
+*if,j_,ge,jb1_,and,j_,le,jb2_,then
+ok_=1
+*endif
+*endif
+*if,ok_,eq,1,then
+d_=zt_-zc_
+npar_=npar_+1
+pf_(npar_)=j_
+pl_(npar_)=il_
+pq_(npar_)=gy_(j_)*exp(-3*d_*d_/(gc_*gc_))*v_
+pv_(npar_)=v_
+*endif
+*enddo
+*enddo
+! nodos para vigilar la linea del cordon: celdas del nivel superior de la capa que se deposita, junto a y = 0
+*do,i_,1,ncb_
+*do,j_,1,8
+mnod_(i_,j_)=nelem(cmap_(i_,nrb_/2+1,ip_*nzb_),j_)
+*enddo
+*enddo
+! frente de activacion: ultima columna de la capa que ya tiene metal
+cfr_=ncm1_-1
+*if,dir_,lt,0,then
+cfr_=ncm2_+1
+*endif
+*do,is_,1,nst_
+! reparto en x: promedio de cuatro posiciones del arco dentro del paso
+s_=(is_-0.5)*hst_*varc_
+xa_=xini_+s_
+*if,dir_,lt,0,then
+xa_=xfin_-s_
+*endif
+icc_=nint((xa_-dx_/2)/dx_)+1
+ic1_=max(icc_-nwin_,1)
+ic2_=min(icc_+nwin_,ncol_)
+nw_=ic2_-ic1_+1
+*do,j_,1,nw_
+gx_(j_)=0
+*enddo
+*do,k_,1,4
+s_=(is_-1+gp_(k_))*hst_*varc_
+xa_=xini_+s_
+*if,dir_,lt,0,then
+xa_=xfin_-s_
+*endif
+sg_=0
+*do,j_,1,nw_
+xi_=((ic1_+j_-1-0.5)*dx_-xa_)*dir_
+a_=gar_
+f_=gfr_
+*if,xi_,ge,0,then
+a_=gaf_
+f_=gff_
+*endif
+gk_(j_)=f_/a_*exp(-3*xi_*xi_/(a_*a_))
+sg_=sg_+gk_(j_)
+*enddo
+*do,j_,1,nw_
+gx_(j_)=gx_(j_)+gk_(j_)/sg_/4
+*enddo
+*enddo
+gxm_=0
+*do,j_,1,nw_
+gxm_=max(gxm_,gx_(j_))
+*enddo
+! metal que se deposita en este paso: columnas de la capa hasta el frente del elipsoide
+s_=is_*hst_*varc_
+*if,dir_,gt,0,then
+cn_=min(nint((xini_+s_+gaf_)/dx_),ncm2_)
+xlo_=cfr_*dx_
+xhi_=cn_*dx_
+nnu_=cn_-cfr_
+*else
+cn_=max(nint((xfin_-s_-gaf_)/dx_)+1,ncm1_)
+xlo_=(cn_-1)*dx_
+xhi_=(cfr_-1)*dx_
+nnu_=cfr_-cn_
+*endif
+*if,nnu_,gt,0,then
+esel,s,cent,z,zb_+tz_,zt_+tz_
+esel,r,cent,x,xlo_-tx_,xhi_+tx_
+ealive,all
+nsle,s
+nsel,r,loc,z,zb_+tz_,zt_+tz_
+ddele,all,temp
+*if,ip_,gt,1,then
+esel,s,type,,ets_
+esel,r,cent,z,zb_-tz_,zb_+tz_
+esel,r,cent,x,xlo_-tx_,xhi_+tx_
+ekill,all
+*endif
+esel,s,type,,etg_
+esel,r,cent,z,zb_-tz_,zb_+tz_
+esel,r,cent,x,xlo_-tx_,xhi_+tx_
+esel,r,cent,y,-wcor_/2,wcor_/2
+*get,nkg_,elem,0,count
+*if,nkg_,gt,0,then
+ekill,all
+*endif
+allsel,all
+cfr_=cn_
+*endif
+! elementos que reciben calor y su fraccion (ponderada con el volumen de cada elemento)
+nq_=0
+qmx_=0
+*do,j_,1,nw_
+ic_=ic1_+j_-1
+icb_=ic_-ncm1_+1
+*do,k_,1,npar_
+e_=0
+*if,pl_(k_),le,ncap_,then
+e_=emap_(ic_,nfil_/2-4+pf_(k_),pl_(k_))
+*elseif,icb_,ge,1,and,icb_,le,ncb_
+lb_=pl_(k_)-ncap_
+ok_=1
+*if,lb_,gt,(ip_-1)*nzb_,then
+*if,(ic_-cfr_)*dir_,gt,0,then
+ok_=0
+*endif
+*endif
+*if,ok_,eq,1,then
+e_=cmap_(icb_,pf_(k_)-jb1_+1,lb_)
+*endif
+*endif
+*if,e_,gt,0,then
+nq_=nq_+1
+qv_(nq_)=gx_(j_)*pq_(k_)
+ev_(nq_)=e_
+vv_(nq_)=pv_(k_)
+qmx_=max(qmx_,qv_(nq_))
+*endif
+*enddo
+*enddo
+ssum_=0
+*do,i_,1,nq_
+*if,qv_(i_),lt,1e-5*qmx_,then
+qv_(i_)=0
+*endif
+ssum_=ssum_+qv_(i_)
+*enddo
+allsel,all
+bfedele,all,hgen
+*do,i_,1,nq_
+*if,qv_(i_),gt,0,then
+bfe,ev_(i_),hgen,,qarc_*qv_(i_)/ssum_/vv_(i_)
+*endif
+*enddo
+! gas de proteccion: conveccion forzada en las superficies a menos de rgas_ del eje de la pistola (mitad del paso)
+ngz_=0
+*if,hgas_,gt,0,then
+xg_=xini_+(is_-0.5)*hst_*varc_
+*if,dir_,lt,0,then
+xg_=xfin_-(is_-0.5)*hst_*varc_
+*endif
+esel,s,type,,etg_
+sfedele,all,1,conv
+local,99,1,xg_,0,0
+esel,r,cent,x,0,rgas_
+csys,0
+*get,ngz_,elem,0,count
+*if,ngz_,gt,0,then
+sfe,all,1,conv,1,hgas_
+sfe,all,1,conv,2,tgas_
+*endif
+esel,s,type,,ets_
+sfe,all,1,conv,1,%hcb_%
+csys,99
+esel,r,cent,x,0,rgas_
+csys,0
+*get,ngc_,elem,0,count
+*if,ngc_,gt,0,then
+sfe,all,1,conv,1,%hcg_%
+*endif
+ngz_=ngz_+ngc_
+allsel,all
+*endif
+tt_=tt_+hst_
+time,tt_
+solve
+tc_=0
+*do,i_,1,nmon_
+s1_=temp(mnod_(i_,1))+temp(mnod_(i_,2))+temp(mnod_(i_,3))+temp(mnod_(i_,4))
+s2_=temp(mnod_(i_,5))+temp(mnod_(i_,6))+temp(mnod_(i_,7))+temp(mnod_(i_,8))
+tc_=max(tc_,(s1_+s2_)/8)
+*enddo
+*cfopen,'RUTA_MONITOR',txt,,append
+*vwrite,tt_,arc_,ip_,tc_,nq_,ngz_
+(f12.4,f4.0,f4.0,f12.3,f8.0,f8.0)
+*cfclos
+*enddo
+tarf_=tt_
+
+! ---------- enfriamiento: hasta el interpase o, tras la ultima pasada, durante tenf_ ----------
+allsel,all
+bfedele,all,hgen
+*if,hgas_,gt,0,then
+esel,s,type,,etg_
+sfedele,all,1,conv
+esel,s,type,,ets_
+sfe,all,1,conv,1,%hcb_%
+allsel,all
+*endif
+arc_=0
+esp_=0
+dtt_=0.5
+*do,jc_,1,5000
+tv0_=tc_
+tt_=tt_+dtt_
+esp_=esp_+dtt_
+time,tt_
+solve
+tc_=0
+*do,i_,1,nmon_
+s1_=temp(mnod_(i_,1))+temp(mnod_(i_,2))+temp(mnod_(i_,3))+temp(mnod_(i_,4))
+s2_=temp(mnod_(i_,5))+temp(mnod_(i_,6))+temp(mnod_(i_,7))+temp(mnod_(i_,8))
+tc_=max(tc_,(s1_+s2_)/8)
+*enddo
+*cfopen,'RUTA_MONITOR',txt,,append
+*vwrite,tt_,arc_,ip_,tc_,dtt_
+(f12.4,f4.0,f4.0,f12.3,f8.3)
+*cfclos
+*if,ip_,lt,npas_,then
+*if,tc_,le,tint_+0.02,exit
+raz_=(tv0_-tc_)/dtt_
+dtt_=min(dtt_*1.2,5)
+*if,raz_,gt,1e-6,then
+dtt_=min(dtt_,max((tc_-tint_)/raz_,0.05))
+*endif
+*else
+*if,esp_,ge,tenf_-0.01,exit
+dtt_=min(dtt_*1.2,60)
+dtt_=min(dtt_,tenf_-esp_)
+*endif
+*enddo
+*cfopen,'RUTA_PASADAS',txt,,append
+*vwrite,ip_,tini_,tarf_,tt_,esp_,tc_
+(f4.0,5f12.3)
+*cfclos
+*enddo
+
+! ---------- ultimo paso: lo resuelve Mechanical hasta el tiempo final de Analysis Settings ----------
+allsel,all
+bfedele,all,hgen
+*if,tt_,gt,tfin_-5,then
+tfin_=tt_+60
+*endif
+time,tfin_
+autots,on
+deltim,min(30,tfin_-tt_),1,60
+/gopr
