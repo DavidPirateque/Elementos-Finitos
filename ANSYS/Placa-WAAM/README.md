@@ -66,52 +66,173 @@ Todos los modelos se construyeron por el flujo estándar de Workbench (Engineeri
 
 ### 1.3 Términos usados en el informe
 
-- **Sustrato.** Placa de acero sobre la que se deposita el material.
-- **Mesa.** Placa de la máquina sobre la que se apoya el sustrato; también se nombra como placa base. La máquina tiene dos mesas, separadas por una holgura de 1 mm que aquí se llama junta.
+**Del proceso de fabricación**
+
+- **WAAM.** Siglas en inglés de fabricación aditiva por arco y alambre: la pieza se construye capa a capa, depositando metal con un equipo de soldadura.
+- **GMAW.** Siglas en inglés de soldadura por arco con electrodo metálico y gas de protección. Es el tipo de soldadura que usa la máquina.
+- **Sustrato.** Placa de acero sobre la que se deposita el metal.
+- **Mesa.** Placa de la máquina sobre la que se apoya el sustrato; también se nombra como placa base. La máquina tiene dos.
+- **Junta u holgura entre mesas.** Espacio de 1 mm que separa las dos mesas.
+- **Mesa maciza y mesa con ranuras.** La mesa maciza es una placa sin aberturas. La mesa con ranuras incluye las aberturas alargadas en las que se fijan los sujetadores.
+- **Niveladores.** Apoyos ajustables que sostienen cada mesa y permiten nivelarla.
 - **Arco.** Descarga eléctrica entre el alambre y la pieza, que produce el calor necesario para fundir el metal.
+- **Tensión del arco.** Diferencia de potencial eléctrico entre el alambre y la pieza, en voltios (V).
+- **Corriente del arco.** Corriente eléctrica que circula por el alambre y el arco, en amperios (A).
+- **Eficiencia del arco.** Parte de la potencia eléctrica que llega a la pieza como calor. Aquí es 0,8: el 20 % restante se pierde en el ambiente.
+- **Potencia neta del arco.** Calor que recibe la pieza por segundo, en vatios (W): tensión por corriente por eficiencia.
 - **Metal de aporte.** Alambre que el arco funde y que forma el cordón.
 - **Gas de protección.** Mezcla de argón y CO₂ que sale por la boquilla de la pistola y aísla del aire el metal fundido.
 - **Cordón y capa.** Un cordón es la línea de metal que deja el arco al avanzar. En este trabajo los seis cordones se depositan uno sobre otro, de modo que cada cordón es una capa de una pared.
-- **Pasada.** Recorrido del arco que deposita un cordón. En cada pasada el arco permanece encendido 69,2 s.
+- **Pasada.** Recorrido del arco que deposita un cordón de 150 mm. Dura 69,2 s con avance de 130 mm/min y 50 s con 180 mm/min.
+- **Velocidad de avance.** Velocidad con la que la pistola recorre el cordón (mm/min).
+- **Velocidad de alimentación del alambre.** Longitud de alambre que la pistola entrega por minuto (m/min).
 - **Temperatura de interpase.** Temperatura hasta la que debe enfriarse el último cordón antes de depositar el siguiente; aquí, 120 °C.
 - **Tiempo de espera entre pasadas.** Tiempo que transcurre con el arco apagado desde que termina una pasada hasta que el cordón se enfría a la temperatura de interpase y puede empezar la siguiente.
-- **Aporte térmico.** Energía que el arco entrega por cada milímetro de cordón: potencia neta dividida entre la velocidad de avance (J/mm).
+- **Aporte térmico.** Energía que el arco entrega por cada milímetro de cordón (J/mm).
+
+**De la transferencia de calor**
+
+- **Conducción.** Paso del calor a través de un material sólido, de la zona caliente a la fría.
+- **Convección.** Calor que una superficie cede al gas que la rodea. Es natural cuando el aire se mueve solo por estar caliente, y forzada cuando algo lo impulsa, como el chorro de gas de protección.
+- **Radiación.** Calor que una superficie emite por estar caliente, sin necesidad de un medio. Es la pérdida dominante a temperaturas altas.
+- **Conductividad térmica.** Facilidad con la que un material conduce el calor (W/m °C).
+- **Entalpía y calor latente.** La entalpía es la energía térmica almacenada en el material (J/kg). El calor latente es la parte de esa energía que se consume en fundir el metal sin que suba su temperatura.
+- **Coeficiente de película.** Calor que pierde una superficie hacia el gas que la rodea por unidad de área y por cada grado de diferencia de temperatura (W/m² °C).
+- **Conductancia de contacto.** Calor que pasa entre dos superficies en contacto por unidad de área y por cada grado de diferencia entre ellas (W/m² °C). Un contacto perfecto tendría un valor infinito.
 - **Solidus y liquidus.** Temperaturas a las que el acero empieza a fundirse (1450 °C) y a la que queda completamente líquido (1520 °C).
 - **Dilución.** Parte del metal fundido que proviene del sustrato y no del alambre, en porcentaje.
+
+**De la respuesta mecánica**
+
 - **Deflexión.** Desplazamiento vertical de la mesa respecto a su posición inicial.
-- **Esfuerzo de von Mises.** Valor único que resume los esfuerzos en un punto y se compara con el límite de fluencia del material para saber si este se deforma de manera permanente.
+- **Deformación térmica.** Cambio de tamaño del material por cambiar de temperatura.
+- **Esfuerzo.** Fuerza interna por unidad de área dentro del material, en megapascales (1 MPa = 1 N/mm²).
+- **Esfuerzo de von Mises.** Valor único que resume los esfuerzos que actúan en un punto en todas las direcciones. Se compara con el límite de fluencia.
 - **Límite de fluencia.** Esfuerzo a partir del cual el acero se deforma de manera permanente; 250 MPa en el acero A36 de la mesa.
-- **Coeficiente de película.** Calor que pierde una superficie hacia el aire por unidad de área y por cada grado de diferencia de temperatura (W/m² °C).
+
+**Del cálculo por elementos finitos**
+
+- **Malla, elemento y nodo.** La geometría se divide en bloques pequeños (elementos) unidos por sus vértices (nodos). El conjunto es la malla, y la temperatura y los desplazamientos se calculan en los nodos.
+- **Paso de tiempo.** Intervalo en que se divide la simulación. En cada paso se calcula de nuevo la temperatura de todos los nodos.
+- **Activación de elementos.** Técnica con la que el metal aparece en el modelo a medida que se deposita: los elementos del cordón existen desde el inicio, pero no participan en el cálculo hasta que el arco pasa por ellos.
+- **APDL.** Lenguaje de comandos de ANSYS, con el que se programó el movimiento del arco.
 
 ## 2. Formulación matemática
 
+Esta sección presenta las ecuaciones que resuelve el modelo. Después de cada una se indica qué representa cada símbolo, su unidad y el valor usado.
+
 ### 2.1 Conducción transitoria
 
-La temperatura $T(\mathbf{x},t)$ satisface el balance de energía
+El calor del arco se reparte por el sustrato y las mesas mediante conducción. La temperatura de cada punto en cada instante se obtiene del balance de energía:
 
-$$\rho\,\frac{\partial H}{\partial t} = \nabla\cdot\left(k(T)\,\nabla T\right) + q(\mathbf{x},t),$$
+$$\rho\,\frac{\partial H}{\partial t} = \nabla\cdot\left(k\,\nabla T\right) + q \tag{1}$$
 
-donde $H(T)$ es la entalpía específica, que incluye el calor latente de fusión, $k(T)$ la conductividad y $q$ la potencia volumétrica del arco. La integración temporal es implícita (Euler hacia atrás) con iteración de Newton-Raphson completa en cada paso.
+El término de la izquierda es la energía que se acumula en el punto por segundo, que es lo que lo calienta o lo enfría. A la derecha, el primer término es el calor neto que llega por conducción desde el material vecino y el segundo es el calor que entrega el arco. Los símbolos son:
+
+- $T$: temperatura del punto (°C). Es la incógnita del problema y depende de la posición y del tiempo.
+- $t$: tiempo (s), contado desde que se enciende el arco por primera vez.
+- $\rho$: densidad del acero, 7850 kg/m³.
+- $H$: entalpía específica (J/kg), la energía térmica almacenada en cada kilogramo de acero. Aumenta con la temperatura e incluye el calor latente de fusión, 270 kJ/kg entre 1450 y 1520 °C.
+- $k$: conductividad térmica del acero (W/m °C). Depende de la temperatura: 53 W/m °C a 25 °C y 27 W/m °C por encima de 800 °C. En el metal líquido se duplica, a 55 W/m °C, para representar el calor que mueve el flujo del baño.
+- $q$: potencia del arco por unidad de volumen (W/m³), definida en la ecuación (2). Vale cero lejos del arco y cuando el arco está apagado.
+- $\partial H/\partial t$: rapidez con la que cambia la entalpía en el tiempo.
+- $\nabla T$: gradiente de temperatura (°C/m), que indica en qué dirección aumenta la temperatura y con qué intensidad. El calor fluye en sentido contrario, de lo caliente a lo frío.
+- $\nabla\cdot$: divergencia. Aplicada al flujo de calor, da la diferencia entre el calor que entra y el que sale del punto.
+
+La ecuación se resuelve por pasos de tiempo con un esquema implícito (Euler hacia atrás): la temperatura de cada paso se calcula con las condiciones del final de ese paso, lo que mantiene estable la solución. Como $k$ y $H$ dependen de la temperatura que se busca, en cada paso se repite el cálculo y se corrige hasta que el balance de energía se cumple (método de Newton-Raphson).
 
 ### 2.2 Fuente de calor
 
-El arco se representa con el doble elipsoide de Goldak [2], que se desplaza a la velocidad de avance $v$:
+El calor del arco no entra por un solo punto, sino que se reparte en un volumen con forma de gota alrededor de él. Ese reparto se representa con el doble elipsoide de Goldak [2], formado por medio elipsoide delante del arco y otro más largo detrás:
 
-$$q(\xi,y,z)=\frac{6\sqrt{3}\,f\,Q}{a\,b\,c\,\pi\sqrt{\pi}}\exp\left(-\frac{3\xi^{2}}{a^{2}}-\frac{3y^{2}}{b^{2}}-\frac{3z^{2}}{c^{2}}\right),\qquad Q=\eta\,U\,I,$$
+$$q=\frac{6\sqrt{3}\,f\,Q}{a\,b\,c\,\pi\sqrt{\pi}}\,\exp\left(-\frac{3\xi^{2}}{a^{2}}-\frac{3y^{2}}{b^{2}}-\frac{3z^{2}}{c^{2}}\right) \tag{2}$$
 
-con $\xi$ la distancia al centro del arco en la dirección de avance. Delante del arco se usan $a_f$ = 4 mm y $f_f$ = 0,6; detrás, $a_r$ = 8 mm y $f_r$ = 1,4. El semiancho es $b$ = 4 mm y la profundidad $c$ = 5 mm. La eficiencia del arco es $\eta$ = 0,8. En el modelo discreto, la potencia se reparte entre los elementos ponderando con su volumen y se normaliza, de modo que la potencia aplicada es exactamente $Q$ en todos los pasos.
+La fracción es la potencia por unidad de volumen en el centro del arco, que es la máxima. La exponencial la reduce al alejarse del centro: a una distancia igual al tamaño del elipsoide queda el 5 % del máximo. Los símbolos son:
+
+- $q$: potencia por unidad de volumen que recibe el punto (W/m³).
+- $Q$: potencia neta del arco (W), definida en la ecuación (3).
+- $\xi$: distancia del punto al centro del arco, medida en la dirección de avance (m). Es positiva delante del arco y negativa detrás, y cambia en cada instante porque el arco se mueve.
+- $y$: distancia del punto a la línea del cordón, medida hacia los lados (m).
+- $z$: profundidad del punto bajo la superficie donde incide el arco (m).
+- $a$: longitud del elipsoide en la dirección de avance: 4 mm delante del arco ($a_f$) y 8 mm detrás ($a_r$).
+- $b$: semiancho del elipsoide, 4 mm hacia cada lado del cordón.
+- $c$: profundidad del elipsoide, 5 mm.
+- $f$: factor de reparto de la potencia entre las dos mitades: 0,6 delante ($f_f$) y 1,4 detrás ($f_r$). Los dos suman 2, de modo que el 30 % de la potencia entra por delante del arco y el 70 % por detrás.
+- $6\sqrt{3}/(\pi\sqrt{\pi})$: constante que hace que la suma del calor repartido en todo el volumen sea igual a $Q$.
+- $\exp$: función exponencial, $e$ elevado al valor entre paréntesis.
+
+La potencia neta se calcula con los parámetros eléctricos de la soldadura:
+
+$$Q=\eta\,U\,I \tag{3}$$
+
+- $\eta$: eficiencia del arco, sin unidad; 0,8 en todos los casos.
+- $U$: tensión del arco (V): 13, 18 o 20 V, según el caso.
+- $I$: corriente del arco (A): 40, 60 o 128 A, según el caso.
+
+Resultan 416 W con 13 V y 40 A, 864 W con 18 V y 60 A, y 2048 W con 20 V y 128 A. En cada paso de tiempo el modelo reparte esa potencia entre los elementos que están dentro del elipsoide y ajusta el reparto para que la suma sea exactamente $Q$.
+
+Para comparar casos con distinta potencia o velocidad se usa el aporte térmico:
+
+$$E=\frac{Q}{v} \tag{4}$$
+
+- $E$: aporte térmico, la energía que recibe cada milímetro de cordón (J/mm).
+- $Q$: potencia neta del arco (W, es decir, J/s).
+- $v$: velocidad de avance (mm/s): 2,17 mm/s con 130 mm/min y 3 mm/s con 180 mm/min.
 
 ### 2.3 Pérdidas y contacto térmico
 
-Las caras libres pierden calor por convección natural y radiación. Ambas se agrupan en un coeficiente de película equivalente, evaluado a la temperatura de la superficie:
+Las caras en contacto con el aire pierden calor por convección natural y por radiación. Las dos pérdidas se calculan juntas:
 
-$$h_{eq}(T)=h_c+\varepsilon\,\sigma\,\left(T^{2}+T_\infty^{2}\right)\left(T+T_\infty\right).$$
+$$q_p=h_{eq}\,(T-T_\infty) \tag{5}$$
 
-Entre el sustrato y la mesa se impone una conductancia de contacto de 1000 W/m² °C. En la junta entre las dos mesas, de 1 mm, la conductancia es de 30 W/m² °C.
+$$h_{eq}=h_c+\varepsilon\,\sigma\,(T^{2}+T_\infty^{2})\,(T+T_\infty) \tag{6}$$
+
+En la ecuación (6), $h_c$ es la parte de la convección y el segundo término es la radiación, escrita como si fuera un coeficiente de película. Los símbolos son:
+
+- $q_p$: calor que pierde la superficie por unidad de área (W/m²).
+- $h_{eq}$: coeficiente de película equivalente (W/m² °C), que reúne las dos pérdidas. En el sustrato vale 17 W/m² °C a 100 °C y 132 W/m² °C a 1000 °C.
+- $h_c$: coeficiente de convección natural: 10 W/m² °C en el sustrato, los cordones y las caras superior y laterales de las mesas; 5 W/m² °C en la cara inferior de las mesas y en las paredes de las ranuras, donde el aire circula menos.
+- $\varepsilon$: emisividad, sin unidad; indica cuánta radiación emite la superficie frente a la máxima posible. Se usa 0,8 en el sustrato y los cordones, y 0,7 en las mesas.
+- $\sigma$: constante de Stefan-Boltzmann, 5,67 × 10⁻⁸ W/m² K⁴, que relaciona la radiación con la temperatura.
+- $T$: temperatura de la superficie. En la ecuación (6) se expresa en kelvin (°C + 273,15).
+- $T_\infty$: temperatura del aire lejos de la superficie, 25 °C (298 K).
+
+Entre dos piezas que se tocan el calor no pasa libremente, porque el contacto real se da solo en algunas zonas de la superficie. Ese efecto se representa con una conductancia:
+
+$$q_k=h_k\,(T_1-T_2) \tag{7}$$
+
+- $q_k$: calor que pasa de una superficie a la otra por unidad de área (W/m²).
+- $h_k$: conductancia de contacto. Entre el sustrato y la mesa se usa 1000 W/m² °C. En la junta de 1 mm entre las dos mesas se usa 30 W/m² °C, que reúne la conducción a través del aire quieto (26) y la radiación entre los bordes (4).
+- $T_1$ y $T_2$: temperaturas de las dos superficies enfrentadas (°C).
 
 ### 2.4 Respuesta estructural
 
-La mesa se analiza en régimen elástico lineal con deformación térmica $\boldsymbol{\varepsilon}^{th}=\alpha\,(T-T_{ref})\,\mathbf{I}$. Los apoyos solo trabajan a compresión: la mesa puede separarse de ellos, lo que vuelve no lineal el problema aunque el material sea lineal.
+Al calentarse, la mesa intenta dilatarse. Como la zona caliente está rodeada de material frío que se lo impide, aparecen esfuerzos. La dilatación libre de cada punto es:
+
+$$\boldsymbol{\varepsilon}^{th}=\alpha\,(T-T_{ref})\,\mathbf{I} \tag{8}$$
+
+- $\boldsymbol{\varepsilon}^{th}$: deformación térmica, sin unidad (milímetros de dilatación por milímetro de material).
+- $\alpha$: coeficiente de dilatación térmica del acero, 1,17 × 10⁻⁵ °C⁻¹: cada metro se alarga 0,0117 mm por cada grado.
+- $T$: temperatura del punto, tomada del análisis térmico (°C).
+- $T_{ref}$: temperatura a la que la mesa no tiene dilatación, 25 °C.
+- $\mathbf{I}$: matriz identidad. Indica que la dilatación es igual en las tres direcciones y que no distorsiona el material.
+
+El esfuerzo proviene de la parte de la deformación que no es dilatación libre (ley de Hooke):
+
+$$\boldsymbol{\sigma}=\mathbf{D}\,(\boldsymbol{\varepsilon}-\boldsymbol{\varepsilon}^{th}) \tag{9}$$
+
+- $\boldsymbol{\sigma}$: esfuerzos en el punto (MPa), en todas las direcciones. No debe confundirse con la constante $\sigma$ de la ecuación (6).
+- $\boldsymbol{\varepsilon}$: deformación total del punto, que se obtiene de los desplazamientos calculados. No debe confundirse con la emisividad.
+- $\mathbf{D}$: matriz de rigidez del material. Se calcula con el módulo de elasticidad, 200 GPa, que mide la resistencia del acero a deformarse, y con el coeficiente de Poisson, 0,29, que mide cuánto se contrae hacia los lados al estirarse.
+
+Para comparar esos esfuerzos con la resistencia del acero se reducen a un solo valor, el esfuerzo de von Mises:
+
+$$\sigma_{vM}=\sqrt{\frac{(\sigma_1-\sigma_2)^{2}+(\sigma_2-\sigma_3)^{2}+(\sigma_3-\sigma_1)^{2}}{2}} \tag{10}$$
+
+- $\sigma_{vM}$: esfuerzo de von Mises (MPa). Si es menor que el límite de fluencia, 250 MPa en el acero A36, la mesa recupera su forma al enfriarse.
+- $\sigma_1$, $\sigma_2$ y $\sigma_3$: esfuerzos principales (MPa), es decir, los esfuerzos en las tres direcciones en las que el material solo se estira o se comprime, sin cortante.
+
+La mesa se analiza en régimen elástico lineal. Sus apoyos solo trabajan a compresión: la sostienen, pero no la retienen si se levanta. Eso vuelve no lineal el problema aunque el material sea lineal, porque la zona de contacto cambia durante el cálculo.
 
 ### 2.5 Hipótesis y simplificaciones
 
@@ -135,7 +256,7 @@ La mesa se analiza en régimen elástico lineal con deformación térmica $\bold
 
 ### 3.2 Material
 
-Acero al carbono con propiedades dependientes de la temperatura según EN 1993-1-2 [3]: densidad de 7850 kg/m³, conductividad $k(T)$ y entalpía $H(T)$ con el calor latente de fusión. Para el análisis estructural: módulo de elasticidad de 200 GPa, coeficiente de Poisson de 0,29 y coeficiente de dilatación de 1,17 × 10⁻⁵ °C⁻¹ con referencia a 25 °C. El material se define una sola vez en Engineering Data y lo comparten todos los sistemas.
+Acero al carbono con propiedades dependientes de la temperatura según EN 1993-1-2 [3]: densidad de 7850 kg/m³, conductividad $k$ y entalpía $H$ con los valores indicados en la sección 2.1. Para el análisis estructural: módulo de elasticidad de 200 GPa, coeficiente de Poisson de 0,29 y coeficiente de dilatación de 1,17 × 10⁻⁵ °C⁻¹ con referencia a 25 °C. El material se define una sola vez en Engineering Data y lo comparten todos los sistemas.
 
 ### 3.3 Malla y elementos
 
@@ -172,7 +293,7 @@ El proyecto de Workbench tiene un sistema de análisis por cada caso: todos comp
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-01-oscuro.png">
-  <img alt="Tabla 1. Temperaturas máximas al terminar la sexta pasada" src="Figuras/tabla-01.png">
+  <img alt="Tabla 1. Temperaturas en la mesa y el sustrato al terminar la sexta pasada" src="Figuras/tabla-01.png">
 </picture>
 
 </div>
@@ -194,7 +315,7 @@ La temperatura de la mesa coincide dentro de 0,6 % en todos los puntos de contro
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-03-oscuro.png">
-  <img alt="Tabla 3. Mesa bajo el peso de la pieza" src="Figuras/tabla-03.png">
+  <img alt="Tabla 3. Mesa bajo el peso de la pieza: cuánto baja y qué esfuerzo soporta" src="Figuras/tabla-03.png">
 </picture>
 
 </div>
@@ -203,12 +324,12 @@ La temperatura de la mesa coincide dentro de 0,6 % en todos los puntos de contro
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-04-oscuro.png">
-  <img alt="Tabla 4. Mesa bajo el calor de la soldadura: esfuerzo de von Mises máximo" src="Figuras/tabla-04.png">
+  <img alt="Tabla 4. Mesa bajo el calor de la soldadura: esfuerzo de von Mises máximo. Se compara con el límite de fluencia del acero, 250 MPa" src="Figuras/tabla-04.png">
 </picture>
 
 </div>
 
-El esfuerzo térmico, del orden de 200 MPa, es cien veces mayor que el debido al peso y queda por debajo del límite de fluencia del A36 (250 MPa), con un margen de 20 %. El modelo de referencia usa elementos de cáscara y entrega la deflexión del plano medio; el modelo sólido de ANSYS predice en ese plano un levantamiento de 0,0282 mm frente a 0,0276 mm (+2 %). En la cara superior el valor aumenta a 0,0390 mm porque se suma la dilatación de medio espesor.
+El esfuerzo térmico, del orden de 200 MPa, es cien veces mayor que el debido al peso y queda por debajo del límite de fluencia del A36 (250 MPa), con un margen de 20 %. El modelo de referencia usa elementos de cáscara, que representan la mesa como una superficie, y entrega la deflexión del plano medio; el modelo sólido de ANSYS predice en ese plano un levantamiento de 0,0282 mm frente a 0,0276 mm (+2 %). En la cara superior el valor aumenta a 0,0390 mm porque se suma la dilatación de medio espesor.
 
 ## 5. Parte 2. Dos mesas con el sustrato sobre la junta
 
@@ -231,7 +352,7 @@ La junta modifica de forma marginal la temperatura máxima, porque el calor entr
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-06-oscuro.png">
-  <img alt="Tabla 6. Dos mesas sobre sus niveladores" src="Figuras/tabla-06.png">
+  <img alt="Tabla 6. Dos mesas sobre sus niveladores: cuánto bajan y qué esfuerzo soportan" src="Figuras/tabla-06.png">
 </picture>
 
 </div>
@@ -244,7 +365,7 @@ El esfuerzo máximo se localiza en el borde de la junta, bajo el sustrato; fuera
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-07-oscuro.png">
-  <img alt="Tabla 7. Curvatura en el plano del borde de cada mesa y cierre de la holgura de 1 mm" src="Figuras/tabla-07.png">
+  <img alt="Tabla 7. Cierre de la holgura entre las mesas: el calor curva el borde de cada mesa hacia la otra" src="Figuras/tabla-07.png">
 </picture>
 
 </div>
@@ -258,33 +379,43 @@ Este es el resultado de diseño más relevante de la parte 2: con seis pasadas l
 
 ### 6.1 Planteamiento
 
-En las partes 1 y 2 el calor del arco entra directamente al sustrato. En el proceso real el arco funde el alambre y cada pasada deja un cordón sobre el anterior, de modo que la pieza crece mientras se calienta. Para representarlo, los cordones se incluyen en la geometría desde el inicio y su malla se activa de forma progresiva detrás del arco (técnica de nacimiento y muerte de elementos, comandos `EKILL` y `EALIVE`).
+En las partes 1 y 2 el calor del arco entra directamente al sustrato. En el proceso real el arco funde el alambre y cada pasada deja un cordón sobre el anterior, de modo que la pieza crece mientras se calienta. Para representarlo, los cordones se incluyen en la geometría desde el inicio y su malla se activa de forma progresiva detrás del arco (técnica de nacimiento y muerte de elementos, comandos `EKILL`, que desactiva elementos, y `EALIVE`, que los activa).
 
-- **Geometría del cordón.** Seis capas apiladas de 150 mm de longitud, cada una dividida en doce tramos de 12,5 mm, con topología compartida con el sustrato.
-- **Sección del cordón.** Se obtiene del balance de masa del alambre: $A = \dfrac{\pi d^{2}}{4}\,\dfrac{v_{a}}{v}$, con $d$ = 0,8 mm el diámetro del alambre, $v_a$ su velocidad de alimentación y $v$ = 130 mm/min la velocidad de avance.
+- **Geometría del cordón.** Seis capas apiladas de 150 mm de longitud, cada una dividida en doce tramos de 12,5 mm, con topología compartida con el sustrato (las dos piezas usan los mismos nodos en la cara que las une).
+- **Sección del cordón.** Se calcula con la ecuación (11), que iguala el alambre que se funde con el metal que se deposita.
 - **Activación.** En cada paso de tiempo se activan las columnas de la capa en curso que ya quedaron detrás del frente del elipsoide de Goldak. Los nodos del metal aún no depositado se mantienen a temperatura ambiente.
 - **Fuente de calor.** El elipsoide se centra en la cara superior de la capa que se deposita y reparte la potencia entre esa capa y el metal que tiene debajo.
 - **Pérdidas del cordón.** Las caras libres del metal depositado pierden calor por convección y radiación mediante elementos `SURF152` propios, que se desactivan cuando una capa nueva las cubre.
 - **Control de interpase.** La temperatura se vigila en la cara superior de la última capa depositada.
 
+El volumen de alambre que entra por segundo es igual al volumen de cordón que queda depositado, de donde resulta:
+
+$$A_c=\frac{\pi d^{2}}{4}\,\frac{v_a}{v} \tag{11}$$
+
+- $A_c$: sección transversal del cordón (mm²), es decir, el área que se ve al cortarlo de través.
+- $\pi d^{2}/4$: sección del alambre (mm²).
+- $d$: diámetro del alambre, 0,8 mm.
+- $v_a$: velocidad de alimentación del alambre: 2,17, 3,26 o 7,50 m/min, según la corriente.
+- $v$: velocidad de avance, 130 mm/min. Las dos velocidades deben estar en la misma unidad.
+
 <div align="center">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-08-oscuro.png">
-  <img alt="Tabla 8. Casos con metal de aporte (alambre ER70S-6 de 0,8 mm, avance de 130 mm/min, gas de protección 75 % Ar + 25 % CO₂)" src="Figuras/tabla-08.png">
+  <img alt="Tabla 8. Casos con metal de aporte. En todos: alambre ER70S-6 de 0,8 mm, avance de 130 mm/min y gas de protección 75 % Ar + 25 % CO₂" src="Figuras/tabla-08.png">
 </picture>
 
 </div>
 
-La velocidad de alambre se tomó de la tabla de procedimientos típicos del fabricante para ER70S-6 de 0,8 mm en transferencia por cortocircuito, interpolada a cada corriente. La fuente de soldadura del laboratorio es una Furius Flex 255P de 250 A.
+La velocidad de alambre se tomó de la tabla de procedimientos típicos del fabricante para ER70S-6 de 0,8 mm en transferencia por cortocircuito (el alambre toca la pieza y se funde en cada contacto), interpolada a cada corriente. La fuente de soldadura del laboratorio es una Furius Flex 255P de 250 A.
 
 ### 6.2 Verificación del modelo antes de resolver
 
-Al dividir el sustrato en bloques alrededor del cordón, el método MultiZone aplicado a todos los cuerpos generó una malla con el número correcto de nodos y elementos, pero asoció de forma incorrecta las caras de uno de los bloques del sustrato. El contacto térmico con la mesa quedó aplicado en la cara superior de ese bloque y la convección en la inferior. El defecto no produce ningún error durante la solución y se detectó porque las dos mesas, que deben responder de forma simétrica, alcanzaban 184,5 °C y 129,3 °C.
+Al dividir el sustrato en bloques alrededor del cordón, el método MultiZone (opción de ANSYS que divide la pieza en bloques regulares) aplicado a todos los cuerpos generó una malla con el número correcto de nodos y elementos, pero asoció de forma incorrecta las caras de uno de los bloques del sustrato. El contacto térmico con la mesa quedó aplicado en la cara superior de ese bloque y la convección en la inferior. El defecto no produce ningún error durante la solución y se detectó porque las dos mesas, que deben responder de forma simétrica, alcanzaban 184,5 °C y 129,3 °C.
 
 Se adoptaron dos medidas:
 
-1. **Mallado.** MultiZone se aplica solo a las mesas; el sustrato y los cordones se mallan con el método automático y divisiones impuestas en todas las aristas, lo que produce la misma malla estructurada de hexaedros con la asociación correcta.
+1. **Mallado.** MultiZone se aplica solo a las mesas; el sustrato y los cordones se mallan con el método automático y divisiones impuestas en todas las aristas, lo que produce la misma malla estructurada de hexaedros (bloques de seis caras) con la asociación correcta.
 2. **Comprobación automática.** Antes de resolver, la rutina escribe el archivo de entrada del solver y contabiliza los elementos de contacto bajo el sustrato (6000) y los de convección sobre él. Si los números no coinciden con los esperados, la simulación no se ejecuta.
 
 Como verificación adicional, en cada simulación se comprueba que las dos mesas alcanzan la misma temperatura máxima.
@@ -295,7 +426,7 @@ Como verificación adicional, en cada simulación se comprueba que las dos mesas
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-09-oscuro.png">
-  <img alt="Tabla 9. Tiempo de espera entre pasadas: tiempo que tarda el último cordón en enfriarse hasta la temperatura de interpase (120 °C) y temperatura máxima del cordón al terminar cada pasada. Los instantes se cuentan desde el inicio de la primera pasada" src="Figuras/tabla-09.png">
+  <img alt="Tabla 9. Tiempo de espera entre pasadas y temperatura del cordón con tensión de 18 V y corriente de 60 A" src="Figuras/tabla-09.png">
 </picture>
 
 </div>
@@ -304,7 +435,7 @@ Como verificación adicional, en cada simulación se comprueba que las dos mesas
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-10-oscuro.png">
-  <img alt="Tabla 10. Temperatura máxima que alcanza cada zona del modelo durante toda la secuencia de seis pasadas. La última fila es la temperatura que queda al final del enfriamiento" src="Figuras/tabla-10.png">
+  <img alt="Tabla 10. Temperatura máxima que alcanza cada zona del modelo con tensión de 18 V y corriente de 60 A" src="Figuras/tabla-10.png">
 </picture>
 
 </div>
@@ -349,7 +480,7 @@ Con 864 W netos, menos de la mitad de la potencia de referencia, la mesa no supe
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-11-oscuro.png">
-  <img alt="Tabla 11. Tiempo de espera entre pasadas: tiempo que tarda el último cordón en enfriarse hasta la temperatura de interpase (120 °C): modelo con metal de aporte frente al modelo sin metal de aporte de la parte 2. Los instantes se cuentan desde el inicio de la primera pasada" src="Figuras/tabla-11.png">
+  <img alt="Tabla 11. Tiempo de espera entre pasadas con y sin metal de aporte. Tensión de 20 V y corriente de 128 A" src="Figuras/tabla-11.png">
 </picture>
 
 </div>
@@ -358,7 +489,7 @@ Con 864 W netos, menos de la mitad de la potencia de referencia, la mesa no supe
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-12-oscuro.png">
-  <img alt="Tabla 12. Temperatura máxima que alcanza cada zona del modelo durante toda la secuencia, con y sin metal de aporte. La última fila es la temperatura que queda al final del enfriamiento" src="Figuras/tabla-12.png">
+  <img alt="Tabla 12. Temperatura máxima que alcanza cada zona del modelo, con y sin metal de aporte. Tensión de 20 V y corriente de 128 A" src="Figuras/tabla-12.png">
 </picture>
 
 </div>
@@ -420,7 +551,7 @@ El máximo de 2913 °C en el cordón supera la temperatura de ebullición del ac
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-13-oscuro.png">
-  <img alt="Tabla 13. Tiempo de espera entre pasadas: tiempo que tarda el último cordón en enfriarse hasta la temperatura de interpase (120 °C) y temperatura máxima del cordón al terminar cada pasada. Los instantes se cuentan desde el inicio de la primera pasada" src="Figuras/tabla-13.png">
+  <img alt="Tabla 13. Tiempo de espera entre pasadas y temperatura del cordón con tensión de 13 V y corriente de 40 A" src="Figuras/tabla-13.png">
 </picture>
 
 </div>
@@ -429,7 +560,7 @@ El máximo de 2913 °C en el cordón supera la temperatura de ebullición del ac
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-14-oscuro.png">
-  <img alt="Tabla 14. Temperatura máxima que alcanza cada zona del modelo durante toda la secuencia de seis pasadas. La última fila es la temperatura que queda al final del enfriamiento" src="Figuras/tabla-14.png">
+  <img alt="Tabla 14. Temperatura máxima que alcanza cada zona del modelo con tensión de 13 V y corriente de 40 A" src="Figuras/tabla-14.png">
 </picture>
 
 </div>
@@ -478,7 +609,7 @@ La temperatura máxima calculada en el cordón no alcanza el intervalo de fusió
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-15-oscuro.png">
-  <img alt="Tabla 15. Casos con metal de aporte ordenados por potencia neta del arco. Todos con avance de 130 mm/min, seis cordones de 150 mm y temperatura de interpase de 120 °C" src="Figuras/tabla-15.png">
+  <img alt="Tabla 15. Comparación de los tres casos con metal de aporte, ordenados por potencia. En todos: avance de 130 mm/min, seis cordones de 150 mm e interpase de 120 °C" src="Figuras/tabla-15.png">
 </picture>
 
 </div>
@@ -489,15 +620,41 @@ El tiempo con el arco encendido es el mismo en los tres casos (seis pasadas de 6
 
 El gas de protección (75 % Ar + 25 % CO₂, 14 L/min por una boquilla de 15 mm) aísla del aire el metal fundido y estabiliza el arco. Esos efectos no forman parte de un modelo de conducción de calor: quedan representados solo por la eficiencia del arco, que se mantiene en 0,8. Lo que el modelo sí puede incorporar es el enfriamiento por convección forzada que produce el chorro sobre las superficies que barre.
 
-- **Coeficiente de película.** Se estima con la correlación de Martin [4] para un chorro redondo que incide sobre una placa. Con 14 L/min y boquilla de 15 mm la velocidad de salida es de 1,32 m/s (Re ≈ 1180) y el coeficiente medio resulta de 20,7 W/m² °C en un radio de 37,5 mm alrededor del eje de la pistola. Para 10 y 20 L/min resulta de 17,2 y 25,3 W/m² °C.
+- **Coeficiente de película.** Se estima con la correlación de Martin [4] para un chorro redondo que incide sobre una placa, ecuaciones (12) a (14). Con 14 L/min resulta de 20,7 W/m² °C en un radio de 37,5 mm alrededor del eje de la pistola; con 10 y 20 L/min, de 17,2 y 25,3 W/m² °C.
 - **Aplicación en el modelo.** Mientras el arco está encendido, las superficies que quedan dentro de ese radio reciben el enfriamiento del gas además del natural. Sobre el sustrato se usa una segunda capa de elementos `SURF152` limitada a la franja que alcanza el chorro; sobre los cordones se modifica el coeficiente de las superficies que ya existen. Esta formulación mantiene el modelo por debajo del límite de tamaño de la licencia de estudiante.
 - **Verificación.** Al iniciar la solución se comprueba que el coeficiente bajo el chorro sea el natural más el del gas (a 2000 °C, 623,1 y 643,8 W/m² °C). La simulación se comparó paso a paso con la de la sección 6.4, que usa la misma malla: mientras el arco está encendido el gas actúa sobre 1478 a 2156 superficies, y la temperatura del punto de control es entre 0,7 y 8,8 °C inferior a la obtenida sin gas en los 828 pasos con arco.
+
+El cálculo parte del número de Reynolds, que compara la velocidad del chorro con la viscosidad del gas y describe el tipo de flujo:
+
+$$Re=\frac{V\,D_b}{\nu} \tag{12}$$
+
+- $Re$: número de Reynolds, sin unidad; aquí, 1180.
+- $V$: velocidad del gas a la salida de la boquilla, 1,32 m/s con 14 L/min.
+- $D_b$: diámetro interior de la boquilla, 15 mm.
+- $\nu$: viscosidad cinemática de la mezcla a 25 °C y a la presión de Bogotá (74,7 kPa), 1,67 × 10⁻⁵ m²/s.
+
+Con él se obtiene el número de Nusselt, que mide cuánto calor extrae el chorro frente al que se conduciría por el gas en reposo:
+
+$$Nu=2\,G\,Pr^{0.42}\,\sqrt{Re\,(1+0.005\,Re^{0.55})} \tag{13}$$
+
+- $Nu$: número de Nusselt promedio en la zona que barre el chorro, sin unidad; resulta 17,8.
+- $Pr$: número de Prandtl, sin unidad; compara la facilidad del gas para transportar movimiento con su facilidad para transportar calor. Vale 0,72 en esta mezcla.
+- $G$: factor geométrico, sin unidad; depende del radio de la zona enfriada (2,5 veces el diámetro de la boquilla) y de la distancia entre la boquilla y la placa (se toma 2 diámetros). Vale 0,267.
+
+Por último, el coeficiente de película es:
+
+$$h_g=\frac{Nu\,k_g}{D_b} \tag{14}$$
+
+- $h_g$: coeficiente de película del chorro de gas (W/m² °C).
+- $k_g$: conductividad térmica de la mezcla de gases, 0,0174 W/m °C.
+
+La correlación se ajustó con ensayos de $Re$ igual o mayor que 2000. Aquí se aplica con un valor menor, de modo que $h_g$ es una estimación.
 
 <div align="center">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-16-oscuro.png">
-  <img alt="Tabla 16. Tiempo de espera entre pasadas: tiempo que tarda el último cordón en enfriarse hasta la temperatura de interpase (120 °C) con y sin gas de protección, parámetros de referencia (20 V y 128 A)" src="Figuras/tabla-16.png">
+  <img alt="Tabla 16. Tiempo de espera entre pasadas con y sin gas de protección. Tensión de 20 V y corriente de 128 A" src="Figuras/tabla-16.png">
 </picture>
 
 </div>
@@ -506,7 +663,7 @@ El gas de protección (75 % Ar + 25 % CO₂, 14 L/min por una boquilla de 15 mm)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-17-oscuro.png">
-  <img alt="Tabla 17. Temperatura máxima que alcanza cada zona del modelo durante toda la secuencia, con y sin gas de protección" src="Figuras/tabla-17.png">
+  <img alt="Tabla 17. Temperatura máxima que alcanza cada zona del modelo, con y sin gas de protección. Tensión de 20 V y corriente de 128 A" src="Figuras/tabla-17.png">
 </picture>
 
 </div>
@@ -549,17 +706,21 @@ El efecto calculado corresponde únicamente al enfriamiento por convección del 
 
 ### 6.8 Zona fundida del sustrato y dilución
 
-El modelo permite estimar qué parte del sustrato se funde bajo el primer cordón. Para ello se obtuvo en Mechanical la temperatura máxima que alcanza cada punto del sustrato durante toda la secuencia (resultado de temperatura con la opción *Maximum Over Time*) y se midió la zona que supera el intervalo de fusión del modelo de material: 1450 °C (solidus) y 1520 °C (liquidus). En cada sección transversal la dilución se calcula como
+El modelo permite estimar qué parte del sustrato se funde bajo el primer cordón. Para ello se obtuvo en Mechanical la temperatura máxima que alcanza cada punto del sustrato durante toda la secuencia (resultado de temperatura con la opción *Maximum Over Time*) y se midió la zona que supera el intervalo de fusión del modelo de material: 1450 °C (solidus) y 1520 °C (liquidus). En cada sección transversal la dilución se calcula con el área fundida del sustrato y la sección del cordón:
 
-$$D=\frac{A_s}{A_s+A_c},$$
+$$D=\frac{A_s}{A_s+A_c}\times 100 \tag{15}$$
 
-donde $A_s$ es el área fundida del sustrato y $A_c$ la sección del cordón. Los valores de la tabla son el promedio del tramo central del cordón, sin los 15 mm iniciales ni los 15 mm finales, y cada intervalo va del criterio de liquidus al de solidus.
+- $D$: dilución (%), la parte del metal fundido que proviene del sustrato.
+- $A_s$: área del sustrato que se funde, medida en la sección transversal (mm²).
+- $A_c$: sección transversal del cordón (mm²), de la ecuación (11).
+
+Los valores de la tabla son el promedio del tramo central del cordón, sin los 15 mm iniciales ni los 15 mm finales, y cada intervalo va del criterio de liquidus al de solidus.
 
 <div align="center">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-18-oscuro.png">
-  <img alt="Tabla 18. Zona fundida del sustrato bajo el primer cordón y dilución estimada. El acero del modelo empieza a fundirse a 1450 °C (solidus) y queda completamente líquido a 1520 °C (liquidus)" src="Figuras/tabla-18.png">
+  <img alt="Tabla 18. Zona fundida del sustrato bajo el primer cordón y dilución estimada. Los intervalos van del valor a 1520 °C (acero totalmente líquido) al valor a 1450 °C (inicio de la fusión)" src="Figuras/tabla-18.png">
 </picture>
 
 </div>
@@ -588,7 +749,7 @@ Las ranuras atraviesan todo el espesor de la mesa. Sus paredes pierden calor por
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-19-oscuro.png">
-  <img alt="Tabla 19. Efecto de las ranuras con 13 V y 40 A (416 W netos): resultados con mesas macizas y con mesas ranuradas" src="Figuras/tabla-19.png">
+  <img alt="Tabla 19. Efecto de las ranuras de las mesas con tensión de 13 V y corriente de 40 A (416 W netos)" src="Figuras/tabla-19.png">
 </picture>
 
 </div>
@@ -597,7 +758,7 @@ Las ranuras atraviesan todo el espesor de la mesa. Sus paredes pierden calor por
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-20-oscuro.png">
-  <img alt="Tabla 20. Efecto de las ranuras con 18 V y 60 A (864 W netos): resultados con mesas macizas y con mesas ranuradas" src="Figuras/tabla-20.png">
+  <img alt="Tabla 20. Efecto de las ranuras de las mesas con tensión de 18 V y corriente de 60 A (864 W netos)" src="Figuras/tabla-20.png">
 </picture>
 
 </div>
@@ -606,7 +767,7 @@ Las ranuras atraviesan todo el espesor de la mesa. Sus paredes pierden calor por
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-21-oscuro.png">
-  <img alt="Tabla 21. Efecto de las ranuras con 20 V y 128 A (2048 W netos): resultados con mesas macizas y con mesas ranuradas" src="Figuras/tabla-21.png">
+  <img alt="Tabla 21. Efecto de las ranuras de las mesas con tensión de 20 V y corriente de 128 A (2048 W netos)" src="Figuras/tabla-21.png">
 </picture>
 
 </div>
@@ -653,11 +814,40 @@ En consecuencia, las ranuras no modifican la exigencia térmica sobre la mesa, p
 
 ### 8.1 Variables y su representación en el modelo
 
+Las variables del proceso se agrupan en las que definen el arco y el alambre, las de temperatura y gas, las de la geometría y las que el modelo no incluye. Cada tabla indica qué es cada variable, el valor usado en este trabajo y la forma en que entra en el modelo.
+
 <div align="center">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-22-oscuro.png">
-  <img alt="Tabla 22. Variables del proceso WAAM-GMAW, valor usado en este trabajo y forma en que el modelo representa cada una" src="Figuras/tabla-22.png">
+  <img alt="Tabla 22. Variables del arco y del alambre" src="Figuras/tabla-22.png">
+</picture>
+
+</div>
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-23-oscuro.png">
+  <img alt="Tabla 23. Variables de temperatura y del gas de protección" src="Figuras/tabla-23.png">
+</picture>
+
+</div>
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-24-oscuro.png">
+  <img alt="Tabla 24. Variables de la pieza, el sustrato y las mesas" src="Figuras/tabla-24.png">
+</picture>
+
+</div>
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-25-oscuro.png">
+  <img alt="Tabla 25. Variables que no se incluyeron" src="Figuras/tabla-25.png">
 </picture>
 
 </div>
@@ -673,8 +863,8 @@ La tensión y la corriente determinan la potencia del arco. Las tres condiciones
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-23-oscuro.png">
-  <img alt="Tabla 23. Efecto de la tensión y la corriente del arco con avance de 130 mm/min y mesas con ranuras" src="Figuras/tabla-23.png">
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-26-oscuro.png">
+  <img alt="Tabla 26. Efecto de la tensión y de la corriente del arco. En los tres casos: avance de 130 mm/min y mesas con ranuras" src="Figuras/tabla-26.png">
 </picture>
 
 </div>
@@ -688,8 +878,8 @@ La condición de 18 V y 60 A se resolvió de nuevo con un avance de 180 mm/min, 
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-24-oscuro.png">
-  <img alt="Tabla 24. Efecto de la velocidad de avance con 18 V y 60 A (864 W netos) y mesas con ranuras" src="Figuras/tabla-24.png">
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-27-oscuro.png">
+  <img alt="Tabla 27. Efecto de la velocidad de avance. En los dos casos: tensión de 18 V, corriente de 60 A y mesas con ranuras" src="Figuras/tabla-27.png">
 </picture>
 
 </div>
@@ -697,8 +887,8 @@ La condición de 18 V y 60 A se resolvió de nuevo con un avance de 180 mm/min, 
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-25-oscuro.png">
-  <img alt="Tabla 25. Tiempo de espera después de cada pasada (tiempo que tarda el último cordón en enfriarse hasta 120 °C) con las dos velocidades de avance" src="Figuras/tabla-25.png">
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-28-oscuro.png">
+  <img alt="Tabla 28. Tiempo de espera después de cada pasada con las dos velocidades de avance" src="Figuras/tabla-28.png">
 </picture>
 
 </div>
