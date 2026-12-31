@@ -21,11 +21,11 @@
 
 ## Resumen
 
-Se construyó en ANSYS Mechanical un modelo térmico transitorio de la deposición de seis cordones por arco sobre un sustrato de acero apoyado en la mesa de una máquina WAAM, y un modelo estructural de la mesa bajo esa carga térmica. Con una sola mesa, el modelo reproduce el de referencia en Python con diferencias de 0,5 % en la temperatura máxima de la mesa y de 1 a 3 % en esfuerzos y deflexiones. Con las dos mesas de la máquina y el sustrato sobre la junta, la temperatura máxima de la mesa no cambia (207,9 °C), pero la dilatación en el plano cierra hasta 0,80 mm de la holgura de 1 mm entre mesas. El modelo se extendió después al metal de aporte, con activación progresiva de los elementos del cordón detrás del arco, y se resolvió para tres condiciones de soldadura con alambre ER70S-6 de 0,8 mm y avance de 130 mm/min: 13 V y 40 A, 18 V y 60 A, y 20 V y 128 A. Entre el caso de menor y el de mayor potencia, la temperatura máxima de las mesas pasa de 87,9 a 180,5 °C y el tiempo total de enfriamiento entre pasadas hasta la temperatura de interpase de 120 °C pasa de 48 a 774 s, de modo que la duración de la secuencia queda determinada por el enfriamiento entre cordones y no por el tiempo de arco. Con las ranuras de sujeción incluidas en las mesas, las temperaturas máximas cambian menos de 1,5 °C, pero el enfriamiento es más lento y la suma de los tiempos de espera entre pasadas aumenta entre 0,4 % y 6,9 %, según la potencia del arco.
+Se construyó en ANSYS Mechanical un modelo térmico transitorio de la deposición de seis cordones por arco sobre un sustrato de acero apoyado en la mesa de una máquina WAAM, y un modelo estructural de la mesa bajo esa carga térmica. Con una sola mesa, el modelo reproduce el de referencia en Python con diferencias de 0,5 % en la temperatura máxima de la mesa y de 1 a 3 % en esfuerzos y deflexiones. Con las dos mesas de la máquina y el sustrato sobre la junta, la temperatura máxima de la mesa no cambia (207,9 °C), pero la dilatación en el plano cierra hasta 0,80 mm de la holgura de 1 mm entre mesas. El modelo se extendió después al metal de aporte, con activación progresiva de los elementos del cordón detrás del arco, y se resolvió para tres condiciones de soldadura con alambre ER70S-6 de 0,8 mm y avance de 130 mm/min: 13 V y 40 A, 18 V y 60 A, y 20 V y 128 A. Entre el caso de menor y el de mayor potencia, la temperatura máxima de las mesas pasa de 87,9 a 180,5 °C y el tiempo total de enfriamiento entre pasadas hasta la temperatura de interpase de 120 °C pasa de 48 a 774 s, de modo que la duración de la secuencia queda determinada por el enfriamiento entre cordones y no por el tiempo de arco. Con las ranuras de sujeción incluidas en las mesas, las temperaturas máximas cambian menos de 1,5 °C, pero el enfriamiento es más lento y la suma de los tiempos de espera entre pasadas aumenta entre 0,4 % y 6,9 %, según la potencia del arco. Al aumentar la velocidad de avance de 130 a 180 mm/min con 18 V y 60 A, los tiempos de espera se reducen 37 %, pero el volumen depositado por unidad de tiempo prácticamente no cambia.
 
 ## Abstract
 
-A transient thermal model of the arc deposition of six beads on a steel substrate resting on the table of a WAAM machine was built in ANSYS Mechanical, together with a structural model of the table under that thermal load. With a single table, the model reproduces an independent Python reference model within 0.5 % in the maximum table temperature and within 1 to 3 % in stresses and deflections. With the two tables of the machine and the substrate placed over the joint, the maximum table temperature is unchanged (207.9 °C), but in-plane thermal expansion closes up to 0.80 mm of the 1 mm gap between tables. The model was then extended to include the filler metal, with progressive activation of the bead elements behind the arc, and solved for three welding conditions with 0.8 mm ER70S-6 wire and a travel speed of 130 mm/min: 13 V and 40 A, 18 V and 60 A, and 20 V and 128 A. From the lowest to the highest arc power, the maximum table temperature rises from 87.9 to 180.5 °C and the total waiting time to reach the 120 °C interpass temperature rises from 48 to 774 s, so the duration of the sequence is governed by cooling between beads rather than by arc time. With the clamping slots included in the tables, maximum temperatures change by less than 1.5 °C, but cooling is slower and the total waiting time between passes increases by 0.4 % to 6.9 %, depending on arc power.
+A transient thermal model of the arc deposition of six beads on a steel substrate resting on the table of a WAAM machine was built in ANSYS Mechanical, together with a structural model of the table under that thermal load. With a single table, the model reproduces an independent Python reference model within 0.5 % in the maximum table temperature and within 1 to 3 % in stresses and deflections. With the two tables of the machine and the substrate placed over the joint, the maximum table temperature is unchanged (207.9 °C), but in-plane thermal expansion closes up to 0.80 mm of the 1 mm gap between tables. The model was then extended to include the filler metal, with progressive activation of the bead elements behind the arc, and solved for three welding conditions with 0.8 mm ER70S-6 wire and a travel speed of 130 mm/min: 13 V and 40 A, 18 V and 60 A, and 20 V and 128 A. From the lowest to the highest arc power, the maximum table temperature rises from 87.9 to 180.5 °C and the total waiting time to reach the 120 °C interpass temperature rises from 48 to 774 s, so the duration of the sequence is governed by cooling between beads rather than by arc time. With the clamping slots included in the tables, maximum temperatures change by less than 1.5 °C, but cooling is slower and the total waiting time between passes increases by 0.4 % to 6.9 %, depending on arc power. Raising the travel speed from 130 to 180 mm/min at 18 V and 60 A shortens the waiting times by 37 %, but the volume deposited per unit time is practically unchanged.
 
 ## Contenido
 
@@ -36,11 +36,11 @@ A transient thermal model of the arc deposition of six beads on a steel substrat
 5. [Parte 2. Dos mesas con el sustrato sobre la junta](#5-parte-2-dos-mesas-con-el-sustrato-sobre-la-junta)
 6. [Partes 3 y 4. Cordones con metal de aporte](#6-partes-3-y-4-cordones-con-metal-de-aporte)
 7. [Parte 5. Mesas con ranuras de sujeción](#7-parte-5-mesas-con-ranuras-de-sujeción)
-8. [Variables del proceso](#8-variables-del-proceso)
+8. [Parte 7. Variables del proceso](#8-parte-7-variables-del-proceso)
 9. [Limitaciones](#9-limitaciones)
 10. [Referencias](#referencias)
 
-El trabajo continúa: la parte 6 (esfuerzos durante el proceso y esfuerzos residuales, con los sujetadores) y el estudio de otras variables del proceso están en desarrollo, y sus resultados se incorporarán a este informe.
+El trabajo continúa: la parte 6 (esfuerzos durante el proceso y esfuerzos residuales, con los sujetadores) y nuevas simulaciones de las variables del proceso están en desarrollo, y sus resultados se incorporarán a este informe.
 
 ## 1. Introducción
 
@@ -52,7 +52,7 @@ El punto de partida es el cuaderno `WAAM_Analisis_Termico_Placas_V2`, de Jorge N
 
 ### 1.2 Objetivo y alcance
 
-El objetivo es verificar ese modelo con ANSYS Mechanical y extenderlo hacia la condición real de la máquina. El trabajo se organiza en seis partes, cada una construida sobre la anterior:
+El objetivo es verificar ese modelo con ANSYS Mechanical y extenderlo hacia la condición real de la máquina. El trabajo se organiza en siete partes, cada una construida sobre la anterior:
 
 1. **Una mesa.** Réplica del caso de referencia y comparación de temperaturas, tiempos de espera entre pasadas, esfuerzos y deflexiones.
 2. **Dos mesas.** El sustrato se ubica sobre la junta entre las dos mesas, con las medidas y los apoyos del diseño de la máquina.
@@ -60,6 +60,7 @@ El objetivo es verificar ese modelo con ANSYS Mechanical y extenderlo hacia la c
 4. **Metal de aporte, rango de operación.** Los mismos cordones con 13 V y 40 A, y con 18 V y 60 A.
 5. **Ranuras.** Se incluyen las ranuras de sujeción de la mesa.
 6. **Esfuerzos residuales.** Análisis termomecánico elastoplástico del sustrato y de los cordones, con los sujetadores.
+7. **Variables del proceso.** Efecto de la tensión, la corriente y la velocidad de avance.
 
 Todos los modelos se construyeron por el flujo estándar de Workbench (Engineering Data, SpaceClaim y Mechanical), con la geometría completa y mediante rutinas de automatización que permiten repetir cada simulación.
 
@@ -648,7 +649,9 @@ En consecuencia, las ranuras no modifican la exigencia térmica sobre la mesa, p
 
 **Video 5.** Temperatura de las dos mesas con ranuras durante la deposición de los seis cordones con 20 V y 128 A (ANSYS Mechanical; la animación va cuatro veces más rápido que el video). Videos completos, con una imagen por segundo mientras el arco está encendido. 20 V y 128 A: [las dos mesas](Videos/ranuras-referencia-mesas.mp4), [sustrato y cordones](Videos/ranuras-referencia-detalle.mp4), [todo el conjunto](Videos/ranuras-referencia-conjunto.mp4); 18 V y 60 A: [las dos mesas](Videos/ranuras-superior-mesas.mp4), [sustrato y cordones](Videos/ranuras-superior-detalle.mp4), [todo el conjunto](Videos/ranuras-superior-conjunto.mp4); 13 V y 40 A: [las dos mesas](Videos/ranuras-inferior-mesas.mp4), [sustrato y cordones](Videos/ranuras-inferior-detalle.mp4), [todo el conjunto](Videos/ranuras-inferior-conjunto.mp4).
 
-## 8. Variables del proceso
+## 8. Parte 7. Variables del proceso
+
+### 8.1 Variables y su representación en el modelo
 
 <div align="center">
 
@@ -662,6 +665,75 @@ En consecuencia, las ranuras no modifican la exigencia térmica sobre la mesa, p
 El modelo es térmico y estructural: no representa la estabilidad del arco ni la porosidad, y la dilución solo se estima a partir de la zona fundida del sustrato (sección 6.8). Por tanto, no predice por sí solo la calidad del cordón.
 
 El intervalo de bajo aporte térmico (13 V y 40 A) es el que el Grupo de Investigación en Soldadura y Ensayos No Destructivos emplea para depositar capas de sacrificio, que permiten retirar la pieza del sustrato sin mecanizado [5]. Ese método corresponde a otra investigación y no se analiza en este informe.
+
+### 8.2 Tensión y corriente del arco
+
+La tensión y la corriente determinan la potencia del arco. Las tres condiciones de soldadura de las secciones 6 y 7 cubren el intervalo de 416 a 2048 W netos con la misma velocidad de avance, de modo que sus resultados muestran el efecto de esas dos variables.
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-23-oscuro.png">
+  <img alt="Tabla 23. Efecto de la tensión y la corriente del arco con avance de 130 mm/min y mesas con ranuras" src="Figuras/tabla-23.png">
+</picture>
+
+</div>
+
+Al aumentar la potencia aumentan todas las temperaturas, pero el efecto más marcado está en la duración del proceso. Entre 416 y 2048 W, la temperatura máxima de las mesas pasa de 88,5 a 181,5 °C y la suma de los tiempos de espera entre pasadas pasa de 48,6 a 826,9 s: el cordón tarda cada vez más en enfriarse hasta la temperatura de interpase, y con 20 V y 128 A el tiempo de espera es dos tercios de la duración total de la secuencia.
+
+### 8.3 Velocidad de avance
+
+La condición de 18 V y 60 A se resolvió de nuevo con un avance de 180 mm/min, que es la velocidad que se ha empleado en el equipo, y con las mesas con ranuras. La potencia del arco, la velocidad del alambre, la temperatura de interpase y la malla son las de la simulación con 130 mm/min (sección 7). Como la velocidad del alambre no cambia, a mayor avance se deposita menos metal por milímetro: la sección del cordón pasa de 12,6 a 9,1 mm² y la altura de cada capa, de 2,52 a 1,82 mm.
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-24-oscuro.png">
+  <img alt="Tabla 24. Efecto de la velocidad de avance con 18 V y 60 A (864 W netos) y mesas con ranuras" src="Figuras/tabla-24.png">
+</picture>
+
+</div>
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-25-oscuro.png">
+  <img alt="Tabla 25. Tiempo de espera después de cada pasada (tiempo que tarda el último cordón en enfriarse hasta 120 °C) con las dos velocidades de avance" src="Figuras/tabla-25.png">
+</picture>
+
+</div>
+
+Con el mismo arco, al avanzar más rápido entra menos energía por milímetro de cordón (288 J/mm frente a 399 J/mm). Todas las temperaturas disminuyen: la máxima de las mesas baja 7,2 °C y la máxima del sustrato, 167 °C. El cordón llega antes a la temperatura de interpase y los tiempos de espera entre pasadas se reducen 36,6 %. La secuencia de seis pasadas termina 180,6 s antes, de los cuales 115,4 s corresponden al menor tiempo de arco y 65,2 s a los menores tiempos de espera.
+
+Esa reducción no equivale a una mayor productividad. Con 180 mm/min cada capa es más delgada y la pared de seis capas mide 10,9 mm de alto, en lugar de 15,1 mm. El volumen de metal depositado por unidad de tiempo es prácticamente el mismo en los dos casos: 19,8 mm³/s con 180 mm/min y 19,1 mm³/s con 130 mm/min. El avance mayor reduce la exigencia térmica sobre el sustrato y las mesas, y a cambio requiere más pasadas para alcanzar la misma altura de pieza.
+
+<div align="center">
+<img alt="18 V y 60 A con avance de 180 mm/min, cordones 1 a 3 en Mechanical" src="Figuras/velocidad-180-detalle-cordones-1-3.png">
+</div>
+
+**Figura 24.** Temperatura en el sustrato y en el metal depositado durante los cordones 1 a 3 con 18 V, 60 A y avance de 180 mm/min (ANSYS Mechanical, escala de 25 a 2100 °C). Cada pasada dura 50 s.
+
+<div align="center">
+<img alt="18 V y 60 A con avance de 180 mm/min, cordones 4 a 6 en Mechanical" src="Figuras/velocidad-180-detalle-cordones-4-6.png">
+</div>
+
+**Figura 25.** Cordones 4 a 6 con 18 V, 60 A y avance de 180 mm/min, con la misma escala. Al terminar la sexta pasada el metal depositado alcanza 1686 °C, frente a 2095 °C con 130 mm/min.
+
+<div align="center">
+<img alt="18 V y 60 A con avance de 180 mm/min, temperatura de las dos mesas con ranuras durante los cordones 4 a 6" src="Figuras/velocidad-180-mesas-cordones-4-6.png">
+</div>
+
+**Figura 26.** Temperatura en las dos mesas con ranuras durante los cordones 4 a 6 con 18 V, 60 A y avance de 180 mm/min (escala de 25 a 200 °C). El máximo de toda la secuencia es de 114,8 °C.
+
+<div align="center">
+
+<img alt="Deposición de los seis cordones con 18 V, 60 A y avance de 180 mm/min" src="Videos/velocidad-180-detalle.gif" width="720">
+
+</div>
+
+**Video 6.** Deposición de los seis cordones con 18 V, 60 A y avance de 180 mm/min, vista del sustrato y los cordones (ANSYS Mechanical; la animación va cuatro veces más rápido que el video). Videos completos, con una imagen por segundo mientras el arco está encendido: [sustrato y cordones](Videos/velocidad-180-detalle.mp4) · [las dos mesas](Videos/velocidad-180-mesas.mp4) · [todo el conjunto](Videos/velocidad-180-conjunto.mp4).
+
+Esta parte cubre por ahora la potencia del arco, con tres condiciones, y una segunda velocidad de avance. Se están desarrollando más simulaciones para evaluar otras condiciones del proceso, y sus resultados se incorporarán a esta sección.
 
 ## 9. Limitaciones
 
