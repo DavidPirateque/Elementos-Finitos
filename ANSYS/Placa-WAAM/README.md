@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | **Autores** | David Santiago Pirateque Suárez<br>Jorge Nicolás Garzón Acevedo<br>David Steven Pinzón Hernández<br>David Santiago Pérez Martínez<br>Samuel Esteban Bermúdez Villarreal |
-| **Tipo de análisis** | Térmico transitorio no lineal, con fuente de calor móvil y activación de elementos. Estructural estático: la mesa se carga con las temperaturas calculadas en el análisis térmico |
+| **Tipo de análisis** | Térmico transitorio no lineal, con fuente de calor móvil y activación de elementos. Estructural estático, cargado con las temperaturas del análisis térmico: elástico en las partes 1 y 2, y con deformación permanente del acero en la parte 6 |
 | **Herramientas** | ANSYS Student 2027 R1 (Workbench, SpaceClaim y Mechanical) y Python |
 | **Versión en PDF** | [Informe técnico](Documentos/Informe%20t%C3%A9cnico.pdf) |
 
@@ -21,11 +21,11 @@
 
 ## Resumen
 
-Se construyó en ANSYS Mechanical un modelo térmico transitorio de la deposición de seis cordones por arco sobre un sustrato de acero apoyado en la mesa de una máquina WAAM, y un modelo estructural de la mesa bajo esa carga térmica. Con una sola mesa, el modelo reproduce el de referencia en Python con diferencias de 0,5 % en la temperatura máxima de la mesa y de 1 a 3 % en esfuerzos y deflexiones. Con las dos mesas de la máquina y el sustrato sobre la junta, la temperatura máxima de la mesa no cambia (207,9 °C), pero la dilatación en el plano cierra hasta 0,80 mm de la holgura de 1 mm entre mesas. El modelo se extendió después al metal de aporte, con activación progresiva de los elementos del cordón detrás del arco, y se resolvió para tres condiciones de soldadura con alambre ER70S-6 de 0,8 mm y avance de 130 mm/min: 13 V y 40 A, 18 V y 60 A, y 20 V y 128 A. Entre el caso de menor y el de mayor potencia, la temperatura máxima de las mesas pasa de 87,9 a 180,5 °C y el tiempo total de enfriamiento entre pasadas hasta la temperatura de interpase de 120 °C pasa de 48 a 774 s, de modo que la duración de la secuencia queda determinada por el enfriamiento entre cordones y no por el tiempo de arco. Con las ranuras de sujeción incluidas en las mesas, las temperaturas máximas cambian menos de 1,5 °C, pero el enfriamiento es más lento y la suma de los tiempos de espera entre pasadas aumenta entre 0,4 % y 6,9 %, según la potencia del arco. Al aumentar la velocidad de avance de 130 a 180 mm/min con 18 V y 60 A, los tiempos de espera se reducen 37 %, pero el volumen depositado por unidad de tiempo prácticamente no cambia.
+Se construyó en ANSYS Mechanical un modelo térmico transitorio de la deposición de seis cordones por arco sobre un sustrato de acero apoyado en la mesa de una máquina WAAM, y un modelo estructural de la mesa bajo esa carga térmica. Con una sola mesa, el modelo reproduce el de referencia en Python con diferencias de 0,5 % en la temperatura máxima de la mesa y de 1 a 3 % en esfuerzos y deflexiones. Con las dos mesas de la máquina y el sustrato sobre la junta, la temperatura máxima de la mesa no cambia (207,9 °C), pero la dilatación en el plano cierra hasta 0,80 mm de la holgura de 1 mm entre mesas. El modelo se extendió después al metal de aporte, con activación progresiva de los elementos del cordón detrás del arco, y se resolvió para tres condiciones de soldadura con alambre ER70S-6 de 0,8 mm y avance de 130 mm/min: 13 V y 40 A, 18 V y 60 A, y 20 V y 128 A. Entre el caso de menor y el de mayor potencia, la temperatura máxima de las mesas pasa de 87,9 a 180,5 °C y el tiempo total de enfriamiento entre pasadas hasta la temperatura de interpase de 120 °C pasa de 48 a 774 s, de modo que la duración de la secuencia queda determinada por el enfriamiento entre cordones y no por el tiempo de arco. Con las ranuras de sujeción incluidas en las mesas, las temperaturas máximas cambian menos de 1,5 °C, pero el enfriamiento es más lento y la suma de los tiempos de espera entre pasadas aumenta entre 0,4 % y 6,9 %, según la potencia del arco. Al aumentar la velocidad de avance de 130 a 180 mm/min con 18 V y 60 A, los tiempos de espera se reducen 37 %, pero el volumen depositado por unidad de tiempo prácticamente no cambia. Por último, se calcularon los esfuerzos de todo el conjunto con 18 V y 60 A, con el sustrato fijado por cuatro sujetadores a las mesas con ranuras. Al soltar la pieza fría, los cordones conservan una tracción residual de 314 MPa en promedio, el 79 % de su límite de fluencia, y el sustrato queda curvado 0,47 mm en sus 250 mm de largo. En las mesas el esfuerzo máximo, 265 MPa, se debe sobre todo al apriete de los sujetadores y no al calor de la soldadura.
 
 ## Abstract
 
-A transient thermal model of the arc deposition of six beads on a steel substrate resting on the table of a WAAM machine was built in ANSYS Mechanical, together with a structural model of the table under that thermal load. With a single table, the model reproduces an independent Python reference model within 0.5 % in the maximum table temperature and within 1 to 3 % in stresses and deflections. With the two tables of the machine and the substrate placed over the joint, the maximum table temperature is unchanged (207.9 °C), but in-plane thermal expansion closes up to 0.80 mm of the 1 mm gap between tables. The model was then extended to include the filler metal, with progressive activation of the bead elements behind the arc, and solved for three welding conditions with 0.8 mm ER70S-6 wire and a travel speed of 130 mm/min: 13 V and 40 A, 18 V and 60 A, and 20 V and 128 A. From the lowest to the highest arc power, the maximum table temperature rises from 87.9 to 180.5 °C and the total waiting time to reach the 120 °C interpass temperature rises from 48 to 774 s, so the duration of the sequence is governed by cooling between beads rather than by arc time. With the clamping slots included in the tables, maximum temperatures change by less than 1.5 °C, but cooling is slower and the total waiting time between passes increases by 0.4 % to 6.9 %, depending on arc power. Raising the travel speed from 130 to 180 mm/min at 18 V and 60 A shortens the waiting times by 37 %, but the volume deposited per unit time is practically unchanged.
+A transient thermal model of the arc deposition of six beads on a steel substrate resting on the table of a WAAM machine was built in ANSYS Mechanical, together with a structural model of the table under that thermal load. With a single table, the model reproduces an independent Python reference model within 0.5 % in the maximum table temperature and within 1 to 3 % in stresses and deflections. With the two tables of the machine and the substrate placed over the joint, the maximum table temperature is unchanged (207.9 °C), but in-plane thermal expansion closes up to 0.80 mm of the 1 mm gap between tables. The model was then extended to include the filler metal, with progressive activation of the bead elements behind the arc, and solved for three welding conditions with 0.8 mm ER70S-6 wire and a travel speed of 130 mm/min: 13 V and 40 A, 18 V and 60 A, and 20 V and 128 A. From the lowest to the highest arc power, the maximum table temperature rises from 87.9 to 180.5 °C and the total waiting time to reach the 120 °C interpass temperature rises from 48 to 774 s, so the duration of the sequence is governed by cooling between beads rather than by arc time. With the clamping slots included in the tables, maximum temperatures change by less than 1.5 °C, but cooling is slower and the total waiting time between passes increases by 0.4 % to 6.9 %, depending on arc power. Raising the travel speed from 130 to 180 mm/min at 18 V and 60 A shortens the waiting times by 37 %, but the volume deposited per unit time is practically unchanged. Finally, the stresses of the whole assembly were computed for 18 V and 60 A, with the substrate held on the slotted tables by four clamps. Once the cold part is released, the beads keep an average residual tensile stress of 314 MPa, 79 % of their yield strength, and the substrate is left bowed by 0.47 mm over its 250 mm length. The maximum stress in the tables, 265 MPa, comes mainly from clamp tightening rather than from welding heat.
 
 ## Contenido
 
@@ -36,11 +36,12 @@ A transient thermal model of the arc deposition of six beads on a steel substrat
 5. [Parte 2. Dos mesas con el sustrato sobre la junta](#5-parte-2-dos-mesas-con-el-sustrato-sobre-la-junta)
 6. [Partes 3 y 4. Cordones con metal de aporte](#6-partes-3-y-4-cordones-con-metal-de-aporte)
 7. [Parte 5. Mesas con ranuras de sujeción](#7-parte-5-mesas-con-ranuras-de-sujeción)
-8. [Parte 7. Variables del proceso](#8-parte-7-variables-del-proceso)
-9. [Limitaciones](#9-limitaciones)
-10. [Referencias](#referencias)
+8. [Parte 6. Esfuerzos durante el proceso y esfuerzos residuales](#8-parte-6-esfuerzos-durante-el-proceso-y-esfuerzos-residuales)
+9. [Parte 7. Variables del proceso](#9-parte-7-variables-del-proceso)
+10. [Limitaciones](#10-limitaciones)
+11. [Referencias](#referencias)
 
-El trabajo continúa: la parte 6 (esfuerzos durante el proceso y esfuerzos residuales, con los sujetadores) y nuevas simulaciones de las variables del proceso están en desarrollo, y sus resultados se incorporarán a este informe.
+El trabajo continúa: se están desarrollando nuevas simulaciones de las variables del proceso, y sus resultados se incorporarán a este informe.
 
 ## 1. Introducción
 
@@ -59,7 +60,7 @@ El objetivo es verificar ese modelo con ANSYS Mechanical y extenderlo hacia la c
 3. **Metal de aporte, parámetros de referencia.** Los cordones se depositan capa por capa mediante activación de elementos (20 V, 128 A, alambre ER70S-6 de 0,8 mm).
 4. **Metal de aporte, rango de operación.** Los mismos cordones con 13 V y 40 A, y con 18 V y 60 A.
 5. **Ranuras.** Se incluyen las ranuras de sujeción de la mesa.
-6. **Esfuerzos residuales.** Análisis termomecánico elastoplástico del sustrato y de los cordones, con los sujetadores.
+6. **Esfuerzos.** Esfuerzos durante el proceso y esfuerzos residuales de las mesas, el sustrato y los cordones, con los sujetadores.
 7. **Variables del proceso.** Efecto de la tensión, la corriente y la velocidad de avance.
 
 Todos los modelos se construyeron por el flujo estándar de Workbench (Engineering Data, SpaceClaim y Mechanical), con la geometría completa y mediante rutinas de automatización que permiten repetir cada simulación.
@@ -109,6 +110,11 @@ Todos los modelos se construyeron por el flujo estándar de Workbench (Engineeri
 - **Esfuerzo.** Fuerza interna por unidad de área dentro del material, en megapascales (1 MPa = 1 N/mm²).
 - **Esfuerzo de von Mises.** Valor único que resume los esfuerzos que actúan en un punto en todas las direcciones. Se compara con el límite de fluencia.
 - **Límite de fluencia.** Esfuerzo a partir del cual el acero se deforma de manera permanente; 250 MPa en el acero A36 de la mesa.
+- **Deformación plástica.** Deformación permanente, que no se recupera al retirar la carga.
+- **Esfuerzo residual.** Esfuerzo que permanece en la pieza fría y suelta, sin ninguna carga externa.
+- **Tracción y compresión.** Un esfuerzo de tracción estira el material y tiene signo positivo; uno de compresión lo aplasta y tiene signo negativo.
+- **Sujetador.** Conjunto de brida, apoyo y tornillo que aprieta el sustrato contra la mesa.
+- **Par de apriete.** Giro que se aplica a la tuerca con la llave (N m), que produce la fuerza con la que el tornillo aprieta.
 
 **Del cálculo por elementos finitos**
 
@@ -252,13 +258,13 @@ Para comparar esos esfuerzos con la resistencia del acero se reducen a un solo v
 - $\sigma_{vM}$: esfuerzo de von Mises (MPa). Si es menor que el límite de fluencia, 250 MPa en el acero A36, la mesa recupera su forma al enfriarse.
 - $\sigma_1$, $\sigma_2$ y $\sigma_3$: esfuerzos principales (MPa), es decir, los esfuerzos en las tres direcciones en las que el material solo se estira o se comprime, sin cortante.
 
-La mesa se analiza en régimen elástico lineal. Sus apoyos solo trabajan a compresión: la sostienen, pero no la retienen si se levanta. Eso vuelve no lineal el problema aunque el material sea lineal, porque la zona de contacto cambia durante el cálculo.
+En las partes 1 y 2 la mesa se analiza en régimen elástico lineal. Sus apoyos solo trabajan a compresión: la sostienen, pero no la retienen si se levanta. Eso vuelve no lineal el problema aunque el material sea lineal, porque la zona de contacto cambia durante el cálculo.
 
 ### 2.5 Hipótesis y simplificaciones
 
 - En las partes 1 y 2 no se agrega metal: el calor del arco entra directamente al sustrato, igual que en el modelo de referencia.
 - El contacto entre sustrato y mesa se mantiene cerrado, con conductancia uniforme.
-- La mesa permanece en régimen elástico; la validez de esta hipótesis se comprueba con el esfuerzo máximo.
+- En las partes 1 y 2 la mesa se calcula en régimen elástico; la validez de esta hipótesis se comprueba con el esfuerzo máximo. En la parte 6 se incluye la deformación permanente del acero (sección 8.3).
 - No se modela el flujo del metal líquido. Su efecto sobre la conducción se aproxima duplicando la conductividad por encima de la temperatura de fusión.
 
 ## 3. Modelo en ANSYS
@@ -304,6 +310,14 @@ La fuente móvil, el control de interpase y la activación de elementos se progr
 ### 3.5 Flujo de trabajo en Workbench
 
 El proyecto de Workbench tiene un sistema de análisis por cada caso: todos comparten el material definido en Engineering Data, cada uno tiene su geometría en SpaceClaim y su modelo en Mechanical, y los sistemas estructurales reciben las temperaturas del sistema térmico correspondiente.
+
+La figura 1 muestra el modelo más completo, que se usa en la parte 6: las dos mesas con ranuras, el sustrato sobre la junta, los seis cordones y los cuatro sujetadores. Los modelos de dos mesas de las otras partes tienen la misma disposición, sin los sujetadores.
+
+<div align="center">
+<img alt="Geometría y malla del modelo completo en ANSYS Mechanical" src="Figuras/modelo-completo.png">
+</div>
+
+**Figura 1.** Geometría y malla del modelo completo en ANSYS Mechanical. En la geometría, el gris corresponde al acero A36 de las mesas y del sustrato, el naranja al metal depositado y el azul al acero de los sujetadores. Los colores de la malla solo distinguen los bloques en que se divide cada pieza.
 
 ## 4. Parte 1. Una mesa: verificación contra el modelo de referencia
 
@@ -468,25 +482,25 @@ Con 864 W netos, menos de la mitad de la potencia de referencia, la mesa no supe
 <img alt="18 V y 60 A, cordones 1 a 3 en Mechanical: al inicio, a la mitad y al final de la pasada" src="Figuras/aporte-superior-detalle-cordones-1-3.png">
 </div>
 
-**Figura 1.** Temperatura en el sustrato y en el metal depositado durante los cordones 1 a 3 con 18 V y 60 A (ANSYS Mechanical, escala fija de 25 a 2100 °C). Cada cordón se muestra al inicio, a la mitad y al final de la pasada. El metal aparece a medida que se activan sus elementos detrás del arco.
+**Figura 2.** Temperatura en el sustrato y en el metal depositado durante los cordones 1 a 3 con 18 V y 60 A (ANSYS Mechanical, escala fija de 25 a 2100 °C). Cada cordón se muestra al inicio, a la mitad y al final de la pasada. El metal aparece a medida que se activan sus elementos detrás del arco.
 
 <div align="center">
 <img alt="18 V y 60 A, cordones 4 a 6 en Mechanical: al inicio, a la mitad y al final de la pasada" src="Figuras/aporte-superior-detalle-cordones-4-6.png">
 </div>
 
-**Figura 2.** Cordones 4 a 6 con 18 V y 60 A, con la misma escala. El metal depositado alcanza 2094 °C al terminar la sexta pasada.
+**Figura 3.** Cordones 4 a 6 con 18 V y 60 A, con la misma escala. El metal depositado alcanza 2094 °C al terminar la sexta pasada.
 
 <div align="center">
 <img alt="18 V y 60 A, temperatura de las dos mesas durante los cordones 1 a 3" src="Figuras/aporte-superior-mesas-cordones-1-3.png">
 </div>
 
-**Figura 3.** Temperatura en las dos mesas durante los cordones 1 a 3 con 18 V y 60 A (escala propia de 25 a 200 °C). El máximo al terminar cada pasada es de 71,7 °C en el primer cordón, 95,2 °C en el segundo y 109,2 °C en el tercero.
+**Figura 4.** Temperatura en las dos mesas durante los cordones 1 a 3 con 18 V y 60 A (escala propia de 25 a 200 °C). El máximo al terminar cada pasada es de 71,7 °C en el primer cordón, 95,2 °C en el segundo y 109,2 °C en el tercero.
 
 <div align="center">
 <img alt="18 V y 60 A, temperatura de las dos mesas durante los cordones 4 a 6" src="Figuras/aporte-superior-mesas-cordones-4-6.png">
 </div>
 
-**Figura 4.** Temperatura en las dos mesas durante los cordones 4 a 6 con 18 V y 60 A (escala propia de 25 a 200 °C). La zona de mayor temperatura está centrada bajo el sustrato; el máximo al terminar cada pasada es de 116,6 °C en el cuarto cordón, 119,8 °C en el quinto y 120,5 °C en el sexto.
+**Figura 5.** Temperatura en las dos mesas durante los cordones 4 a 6 con 18 V y 60 A (escala propia de 25 a 200 °C). La zona de mayor temperatura está centrada bajo el sustrato; el máximo al terminar cada pasada es de 116,6 °C en el cuarto cordón, 119,8 °C en el quinto y 120,5 °C en el sexto.
 
 <div align="center">
 
@@ -526,37 +540,37 @@ El máximo de 2913 °C en el cordón supera la temperatura de ebullición del ac
 <img alt="Vista de conjunto en Mechanical durante los cordones 1 a 3" src="Figuras/aporte-referencia-conjunto-cordones-1-3.png">
 </div>
 
-**Figura 5.** Temperatura en las dos mesas, el sustrato y el metal depositado durante los cordones 1 a 3 con 20 V y 128 A (ANSYS Mechanical, escala fija de 25 a 2100 °C). Con esta escala la mayor parte de la mesa está en el primer intervalo, de 25 a 100 °C.
+**Figura 6.** Temperatura en las dos mesas, el sustrato y el metal depositado durante los cordones 1 a 3 con 20 V y 128 A (ANSYS Mechanical, escala fija de 25 a 2100 °C). Con esta escala la mayor parte de la mesa está en el primer intervalo, de 25 a 100 °C.
 
 <div align="center">
 <img alt="Vista de conjunto en Mechanical durante los cordones 4 a 6" src="Figuras/aporte-referencia-conjunto-cordones-4-6.png">
 </div>
 
-**Figura 6.** Vista de conjunto durante los cordones 4 a 6 con 20 V y 128 A, con la misma escala. El calentamiento de las mesas se aprecia en las dos figuras siguientes, con escala propia.
+**Figura 7.** Vista de conjunto durante los cordones 4 a 6 con 20 V y 128 A, con la misma escala. El calentamiento de las mesas se aprecia en las dos figuras siguientes, con escala propia.
 
 <div align="center">
 <img alt="20 V y 128 A, temperatura de las dos mesas durante los cordones 1 a 3" src="Figuras/aporte-referencia-mesas-cordones-1-3.png">
 </div>
 
-**Figura 7.** Temperatura en las dos mesas durante los cordones 1 a 3 con 20 V y 128 A (escala propia de 25 a 200 °C). La zona por encima de 30 °C cubre una parte creciente de la placa base.
+**Figura 8.** Temperatura en las dos mesas durante los cordones 1 a 3 con 20 V y 128 A (escala propia de 25 a 200 °C). La zona por encima de 30 °C cubre una parte creciente de la placa base.
 
 <div align="center">
 <img alt="20 V y 128 A, temperatura de las dos mesas durante los cordones 4 a 6" src="Figuras/aporte-referencia-mesas-cordones-4-6.png">
 </div>
 
-**Figura 8.** Temperatura en las dos mesas durante los cordones 4 a 6 con 20 V y 128 A (escala propia de 25 a 200 °C). El máximo al terminar cada pasada es de 177,5 °C en el cuarto cordón, 171,3 °C en el quinto y 164,2 °C en el sexto.
+**Figura 9.** Temperatura en las dos mesas durante los cordones 4 a 6 con 20 V y 128 A (escala propia de 25 a 200 °C). El máximo al terminar cada pasada es de 177,5 °C en el cuarto cordón, 171,3 °C en el quinto y 164,2 °C en el sexto.
 
 <div align="center">
 <img alt="20 V y 128 A, cordones 1 a 3 en Mechanical: al inicio, a la mitad y al final de la pasada" src="Figuras/aporte-referencia-detalle-cordones-1-3.png">
 </div>
 
-**Figura 9.** Temperatura en el sustrato y en el metal depositado durante los cordones 1 a 3 con 20 V y 128 A (ANSYS Mechanical, escala fija de 25 a 2100 °C). Cada cordón se muestra al inicio, a la mitad y al final de la pasada, y cada capa se deposita en sentido contrario a la anterior.
+**Figura 10.** Temperatura en el sustrato y en el metal depositado durante los cordones 1 a 3 con 20 V y 128 A (ANSYS Mechanical, escala fija de 25 a 2100 °C). Cada cordón se muestra al inicio, a la mitad y al final de la pasada, y cada capa se deposita en sentido contrario a la anterior.
 
 <div align="center">
 <img alt="20 V y 128 A, cordones 4 a 6 en Mechanical: al inicio, a la mitad y al final de la pasada" src="Figuras/aporte-referencia-detalle-cordones-4-6.png">
 </div>
 
-**Figura 10.** Cordones 4 a 6 con 20 V y 128 A, con la misma escala. Al comenzar cada pasada el sustrato supera 100 °C en la mayor parte de su superficie, y la zona entre 100 y 200 °C se extiende con cada capa.
+**Figura 11.** Cordones 4 a 6 con 20 V y 128 A, con la misma escala. Al comenzar cada pasada el sustrato supera 100 °C en la mayor parte de su superficie, y la zona entre 100 y 200 °C se extiende con cada capa.
 
 
 <div align="center">
@@ -595,25 +609,25 @@ La temperatura máxima calculada en el cordón no alcanza el intervalo de fusió
 <img alt="13 V y 40 A, cordones 1 a 3 en Mechanical" src="Figuras/aporte-inferior-detalle-cordones-1-3.png">
 </div>
 
-**Figura 11.** Temperatura en el sustrato y en el metal depositado durante los cordones 1 a 3 con 13 V y 40 A (ANSYS Mechanical, la misma escala de 25 a 2100 °C de los otros casos).
+**Figura 12.** Temperatura en el sustrato y en el metal depositado durante los cordones 1 a 3 con 13 V y 40 A (ANSYS Mechanical, la misma escala de 25 a 2100 °C de los otros casos).
 
 <div align="center">
 <img alt="13 V y 40 A, cordones 4 a 6 en Mechanical" src="Figuras/aporte-inferior-detalle-cordones-4-6.png">
 </div>
 
-**Figura 12.** Cordones 4 a 6 con 13 V y 40 A, con la misma escala. La zona por encima de 100 °C se limita a una franja estrecha alrededor del cordón.
+**Figura 13.** Cordones 4 a 6 con 13 V y 40 A, con la misma escala. La zona por encima de 100 °C se limita a una franja estrecha alrededor del cordón.
 
 <div align="center">
 <img alt="13 V y 40 A, temperatura de las dos mesas durante los cordones 1 a 3" src="Figuras/aporte-inferior-mesas-cordones-1-3.png">
 </div>
 
-**Figura 13.** Temperatura en las dos mesas durante los cordones 1 a 3 con 13 V y 40 A (escala propia de 25 a 200 °C). El máximo al terminar cada pasada es de 48,3 °C en el primer cordón, 61,3 °C en el segundo y 70,8 °C en el tercero.
+**Figura 14.** Temperatura en las dos mesas durante los cordones 1 a 3 con 13 V y 40 A (escala propia de 25 a 200 °C). El máximo al terminar cada pasada es de 48,3 °C en el primer cordón, 61,3 °C en el segundo y 70,8 °C en el tercero.
 
 <div align="center">
 <img alt="13 V y 40 A, temperatura de las dos mesas durante los cordones 4 a 6" src="Figuras/aporte-inferior-mesas-cordones-4-6.png">
 </div>
 
-**Figura 14.** Temperatura en las dos mesas durante los cordones 4 a 6 con 13 V y 40 A (escala propia de 25 a 200 °C). El máximo de toda la secuencia es de 87,9 °C.
+**Figura 15.** Temperatura en las dos mesas durante los cordones 4 a 6 con 13 V y 40 A (escala propia de 25 a 200 °C). El máximo de toda la secuencia es de 87,9 °C.
 
 
 
@@ -704,25 +718,25 @@ El efecto calculado corresponde únicamente al enfriamiento por convección del 
 <img alt="20 V y 128 A con gas de protección, cordones 1 a 3 en Mechanical: al inicio, a la mitad y al final de la pasada" src="Figuras/aporte-gas-detalle-cordones-1-3.png">
 </div>
 
-**Figura 15.** Temperatura en el sustrato y en el metal depositado durante los cordones 1 a 3 con gas de protección (ANSYS Mechanical, escala fija de 25 a 2100 °C).
+**Figura 16.** Temperatura en el sustrato y en el metal depositado durante los cordones 1 a 3 con gas de protección (ANSYS Mechanical, escala fija de 25 a 2100 °C).
 
 <div align="center">
 <img alt="20 V y 128 A con gas de protección, cordones 4 a 6 en Mechanical: al inicio, a la mitad y al final de la pasada" src="Figuras/aporte-gas-detalle-cordones-4-6.png">
 </div>
 
-**Figura 16.** Temperatura en el sustrato y en el metal depositado durante los cordones 4 a 6 con gas de protección (ANSYS Mechanical, escala fija de 25 a 2100 °C). La distribución es prácticamente la misma que sin gas (Figura 10).
+**Figura 17.** Temperatura en el sustrato y en el metal depositado durante los cordones 4 a 6 con gas de protección (ANSYS Mechanical, escala fija de 25 a 2100 °C). La distribución es prácticamente la misma que sin gas (Figura 11).
 
 <div align="center">
 <img alt="20 V y 128 A con gas de protección, temperatura de las dos mesas durante los cordones 1 a 3" src="Figuras/aporte-gas-mesas-cordones-1-3.png">
 </div>
 
-**Figura 17.** Temperatura en las dos mesas durante los cordones 1 a 3 con gas de protección (escala propia de 25 a 200 °C). El máximo al terminar cada pasada es de 127,5 °C en el primer cordón, 168,8 °C en el segundo y 178,5 °C en el tercero.
+**Figura 18.** Temperatura en las dos mesas durante los cordones 1 a 3 con gas de protección (escala propia de 25 a 200 °C). El máximo al terminar cada pasada es de 127,5 °C en el primer cordón, 168,8 °C en el segundo y 178,5 °C en el tercero.
 
 <div align="center">
 <img alt="20 V y 128 A con gas de protección, temperatura de las dos mesas durante los cordones 4 a 6" src="Figuras/aporte-gas-mesas-cordones-4-6.png">
 </div>
 
-**Figura 18.** Temperatura en las dos mesas durante los cordones 4 a 6 con gas de protección (escala propia de 25 a 200 °C). El máximo al terminar cada pasada es de 176,2 °C en el cuarto cordón, 170,1 °C en el quinto y 163,1 °C en el sexto.
+**Figura 19.** Temperatura en las dos mesas durante los cordones 4 a 6 con gas de protección (escala propia de 25 a 200 °C). El máximo al terminar cada pasada es de 176,2 °C en el cuarto cordón, 170,1 °C en el quinto y 163,1 °C en el sexto.
 
 <div align="center">
 
@@ -761,7 +775,7 @@ Con 20 V y 128 A el sustrato se funde en una franja de 5 a 6 mm de ancho, más a
 <img alt="Temperatura máxima alcanzada en el sustrato: vista en planta y corte transversal para 13 V y 40 A, 18 V y 60 A, y 20 V y 128 A" src="Figuras/aporte-zona-fundida-tres-casos.png">
 </div>
 
-**Figura 19.** Temperatura máxima alcanzada en el sustrato durante toda la secuencia (ANSYS Mechanical, resultado *Maximum Over Time*): vista en planta y corte transversal a la mitad del cordón. Las bandas por encima de 1450 °C marcan la zona fundida, que solo aparece con 20 V y 128 A.
+**Figura 20.** Temperatura máxima alcanzada en el sustrato durante toda la secuencia (ANSYS Mechanical, resultado *Maximum Over Time*): vista en planta y corte transversal a la mitad del cordón. Las bandas por encima de 1450 °C marcan la zona fundida, que solo aparece con 20 V y 128 A.
 
 Estos valores son una estimación y deben leerse como orden de magnitud. La profundidad fundida es menor que el tamaño de un elemento del sustrato (1,59 mm en espesor y 2,5 mm en planta), de modo que resulta de interpolar entre dos capas de nodos. Además, el modelo es de conducción: no representa el impacto de las gotas ni la convección del baño fundido, que en el proceso real aumentan la penetración. Para usar la dilución como dato de diseño hay que calibrar la fuente de calor contra la macrografía de un cordón real.
 
@@ -810,25 +824,25 @@ El efecto de las ranuras aparece en el enfriamiento. Cada ranura interrumpe el c
 <img alt="20 V y 128 A, temperatura de las dos mesas con ranuras durante los cordones 1 a 3" src="Figuras/ranuras-referencia-mesas-cordones-1-3.png">
 </div>
 
-**Figura 20.** Temperatura en las dos mesas con ranuras durante los cordones 1 a 3 con 20 V y 128 A (ANSYS Mechanical, escala de 25 a 200 °C). El máximo al terminar cada pasada es de 128,3 °C en el primer cordón, 170,3 °C en el segundo y 180,7 °C en el tercero.
+**Figura 21.** Temperatura en las dos mesas con ranuras durante los cordones 1 a 3 con 20 V y 128 A (ANSYS Mechanical, escala de 25 a 200 °C). El máximo al terminar cada pasada es de 128,3 °C en el primer cordón, 170,3 °C en el segundo y 180,7 °C en el tercero.
 
 <div align="center">
 <img alt="20 V y 128 A, temperatura de las dos mesas con ranuras durante los cordones 4 a 6" src="Figuras/ranuras-referencia-mesas-cordones-4-6.png">
 </div>
 
-**Figura 21.** Temperatura en las dos mesas con ranuras durante los cordones 4 a 6 con 20 V y 128 A. El máximo de toda la secuencia es de 181,5 °C. La zona caliente rodea la primera fila de ranuras: el calor solo pasa hacia el resto de la mesa por el material que queda entre ellas.
+**Figura 22.** Temperatura en las dos mesas con ranuras durante los cordones 4 a 6 con 20 V y 128 A. El máximo de toda la secuencia es de 181,5 °C. La zona caliente rodea la primera fila de ranuras: el calor solo pasa hacia el resto de la mesa por el material que queda entre ellas.
 
 <div align="center">
 <img alt="18 V y 60 A, temperatura de las dos mesas con ranuras durante los cordones 4 a 6" src="Figuras/ranuras-superior-mesas-cordones-4-6.png">
 </div>
 
-**Figura 22.** Temperatura en las dos mesas con ranuras durante los cordones 4 a 6 con 18 V y 60 A (la misma escala de 25 a 200 °C). El máximo de toda la secuencia es de 122,0 °C.
+**Figura 23.** Temperatura en las dos mesas con ranuras durante los cordones 4 a 6 con 18 V y 60 A (la misma escala de 25 a 200 °C). El máximo de toda la secuencia es de 122,0 °C.
 
 <div align="center">
 <img alt="13 V y 40 A, temperatura de las dos mesas con ranuras durante los cordones 4 a 6" src="Figuras/ranuras-inferior-mesas-cordones-4-6.png">
 </div>
 
-**Figura 23.** Temperatura en las dos mesas con ranuras durante los cordones 4 a 6 con 13 V y 40 A (la misma escala de 25 a 200 °C). El máximo de toda la secuencia es de 88,5 °C.
+**Figura 24.** Temperatura en las dos mesas con ranuras durante los cordones 4 a 6 con 13 V y 40 A (la misma escala de 25 a 200 °C). El máximo de toda la secuencia es de 88,5 °C.
 
 En consecuencia, las ranuras no modifican la exigencia térmica sobre la mesa, pero sí la duración del proceso cuando el aporte térmico es alto: con los parámetros de referencia, la secuencia de seis pasadas termina 53,1 s más tarde.
 
@@ -840,17 +854,245 @@ En consecuencia, las ranuras no modifican la exigencia térmica sobre la mesa, p
 
 **Video 5.** Temperatura de las dos mesas con ranuras durante la deposición de los seis cordones con 20 V y 128 A (ANSYS Mechanical; la animación va cuatro veces más rápido que el video). Videos completos, con una imagen por segundo mientras el arco está encendido. 20 V y 128 A: [las dos mesas](Videos/ranuras-referencia-mesas.mp4), [sustrato y cordones](Videos/ranuras-referencia-detalle.mp4), [todo el conjunto](Videos/ranuras-referencia-conjunto.mp4); 18 V y 60 A: [las dos mesas](Videos/ranuras-superior-mesas.mp4), [sustrato y cordones](Videos/ranuras-superior-detalle.mp4), [todo el conjunto](Videos/ranuras-superior-conjunto.mp4); 13 V y 40 A: [las dos mesas](Videos/ranuras-inferior-mesas.mp4), [sustrato y cordones](Videos/ranuras-inferior-detalle.mp4), [todo el conjunto](Videos/ranuras-inferior-conjunto.mp4).
 
-## 8. Parte 7. Variables del proceso
+## 8. Parte 6. Esfuerzos durante el proceso y esfuerzos residuales
 
-### 8.1 Variables y su representación en el modelo
+### 8.1 Planteamiento
+
+El metal depositado llega casi líquido y se contrae al enfriarse. El sustrato, más frío y sujeto a las mesas, le impide contraerse libremente, y de esa oposición nacen los esfuerzos. Una parte permanece en la pieza después de soltarla: son los esfuerzos residuales, que la curvan y se suman a las cargas que reciba en servicio.
+
+En esta parte se calculan los esfuerzos de todo el conjunto: las dos mesas con ranuras, el sustrato, los seis cordones y los cuatro sujetadores. Se usa la condición de 18 V y 60 A con avance de 130 mm/min. El cálculo está encadenado: las temperaturas son las de la sección 7, y el modelo estructural las lee nodo por nodo en cada instante. Cada sujetador toma en cada instante la temperatura del sustrato en el punto en que lo toca. La secuencia tiene tres etapas:
+
+1. **Apriete.** Se aprietan los cuatro tornillos con todas las piezas a 25 °C.
+2. **Proceso.** Se depositan los seis cordones, con sus esperas, y el conjunto se enfría hasta 25 °C con los sujetadores apretados.
+3. **Liberación.** Se aflojan los tornillos. El esfuerzo que conserva la pieza suelta es el residual.
+
+### 8.2 Sujetadores
+
+Cada sujetador es una brida: una barra que pisa el borde del sustrato con la punta, descansa por detrás en un apoyo inclinado y se aprieta con un tornillo que atraviesa la ranura de la mesa. Las medidas de la brida y del apoyo provienen del modelo CAD de la máquina. Hay dos sujetadores por mesa, cerca de las esquinas del sustrato.
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-22-oscuro.png">
+  <img alt="Tabla 22. Datos de los sujetadores" src="Figuras/tabla-22.png">
+</picture>
+
+</div>
+
+La fuerza del tornillo se obtiene del par de apriete:
+
+```math
+F=\frac{M}{K\,d_t} \qquad (16)
+```
+
+- $F$: fuerza de tracción del tornillo, 12 500 N.
+- $M$: par de apriete, 20 N m. Es un valor supuesto, habitual para un tornillo de este tamaño.
+- $K$: factor de apriete, sin unidad; 0,2 para una rosca sin lubricar. Reúne la fricción de la rosca y de la tuerca.
+- $d_t$: diámetro del tornillo, 0,008 m.
+
+El número, la posición, las medidas y el apriete de los sujetadores están en un solo archivo de datos, de modo que puede cambiarse la sujeción y repetir el cálculo.
+
+<div align="center">
+<img alt="Los cuatro sujetadores en Mechanical, antes de soldar y al final del quinto cordón" src="Figuras/esfuerzos-sujetadores.png">
+</div>
+
+**Figura 25.** Los cuatro sujetadores en ANSYS Mechanical: brida, apoyo trasero, tornillo, tuercas y arandelas. El color es el esfuerzo de von Mises. El máximo está en los tornillos: 535,8 MPa al apretar y 565,2 MPa al final del quinto cordón.
+
+### 8.3 Comportamiento del material
+
+En la sección 2.4 la mesa se calculó como un material elástico, que recupera su forma al retirar la carga. Aquí no basta: cerca del cordón el acero caliente pierde resistencia y se deforma de manera permanente. Esa deformación, llamada plástica, es la causa de los esfuerzos residuales. La ley de Hooke, ecuación (9), se completa con ella:
+
+```math
+\boldsymbol{\sigma}=\mathbf{D}\,(\boldsymbol{\varepsilon}-\boldsymbol{\varepsilon}^{th}-\boldsymbol{\varepsilon}^{p}) \qquad (17)
+```
+
+- $\boldsymbol{\sigma}$: esfuerzos en el punto (MPa).
+- $\mathbf{D}$: matriz de rigidez del material, calculada con el módulo de elasticidad a la temperatura del punto (tabla 23) y con el coeficiente de Poisson, 0,29.
+- $\boldsymbol{\varepsilon}$: deformación total del punto, sin unidad, obtenida de los desplazamientos.
+- $\boldsymbol{\varepsilon}^{th}$: deformación térmica, sin unidad, definida en la ecuación (18).
+- $\boldsymbol{\varepsilon}^{p}$: deformación plástica, sin unidad. Es la parte que no se recupera al retirar la carga.
+
+La deformación térmica se mide desde la temperatura a la que cada material empieza a trabajar en la pieza:
+
+```math
+\boldsymbol{\varepsilon}^{th}=\left[\,e(T)-e(T_0)\,\right]\,\mathbf{I} \qquad (18)
+```
+
+- $e(T)$: alargamiento del acero por unidad de longitud al calentarlo desde 20 °C hasta la temperatura $T$, sin unidad. Se toma de la norma EN 1993-1-2 [3]: 0,0052 a 400 °C y 0,0110 a 800 °C.
+- $T$: temperatura del punto, tomada del análisis térmico (°C).
+- $T_0$: temperatura sin dilatación. Es de 25 °C en las mesas, el sustrato y los sujetadores, y de 1200 °C en los cordones, porque el metal depositado empieza a oponerse a la deformación cuando ya ha solidificado. Por eso el cordón frío queda estirado: se ha contraído desde 1200 °C.
+- $\mathbf{I}$: matriz identidad; la dilatación es igual en las tres direcciones.
+
+El acero empieza a deformarse de manera permanente cuando su esfuerzo de von Mises alcanza el límite de fluencia de esa temperatura:
+
+```math
+\sigma_{vM}(\boldsymbol{\sigma}-\boldsymbol{\beta})=f_y(T) \qquad (19)
+```
+
+- $\sigma_{vM}$: esfuerzo de von Mises (MPa), calculado como en la ecuación (10).
+- $\boldsymbol{\beta}$: desplazamiento del límite de fluencia (MPa). Vale cero en el material nuevo y cambia a medida que el acero se deforma; representa que, después de estirarse, el acero cede antes al comprimirlo. Es el endurecimiento cinemático.
+- $f_y(T)$: límite de fluencia a la temperatura del punto (MPa), en la tabla 23.
+
+Después de la fluencia, el esfuerzo sigue aumentando con una pendiente del 1 % del módulo de elasticidad.
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-23-oscuro.png">
+  <img alt="Tabla 23. Propiedades mecánicas del acero según la temperatura, con los factores de reducción de EN 1993-1-2 [3]" src="Figuras/tabla-23.png">
+</picture>
+
+</div>
+
+Por encima de 1000 °C las propiedades se mantienen constantes: el metal está tan blando que no aporta resistencia, y valores menores deforman los elementos sin modificar el resultado. Las bridas y los tornillos son de acero tratado, con fluencia de 640 MPa en los tornillos (clase 8.8), y se calculan en régimen elástico.
+
+### 8.4 Modelo estructural
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-24-oscuro.png">
+  <img alt="Tabla 24. Modelo estructural del conjunto" src="Figuras/tabla-24.png">
+</picture>
+
+</div>
+
+Los archivos de comandos ([apriete](Modelo/esfuerzos-apriete.inp), [proceso](Modelo/esfuerzos-proceso.inp) y [liberación](Modelo/esfuerzos-liberacion.inp)) leen la temperatura de cada nodo en el instante correspondiente, activan el metal depositado hasta ese momento y resuelven el equilibrio. El cálculo completo tardó 12 horas.
+
+### 8.5 Esfuerzos y deformación durante el proceso
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-25-oscuro.png">
+  <img alt="Tabla 25. Esfuerzo máximo de von Mises en cada pieza durante el proceso (MPa)" src="Figuras/tabla-25.png">
+</picture>
+
+</div>
+
+<div align="center">
+<img alt="Esfuerzo de von Mises en todo el conjunto durante los cordones 1, 3 y 6" src="Figuras/esfuerzos-conjunto.png">
+</div>
+
+**Figura 26.** Esfuerzo de von Mises en todo el conjunto durante los cordones 1, 3 y 6 (ANSYS Mechanical, escala de 0 a 570 MPa). Hay dos zonas con esfuerzos altos: los sujetadores, cargados desde el apriete, y el cordón, que se carga a medida que se enfría.
+
+En el punto donde está el arco el esfuerzo es casi nulo, porque el metal caliente no opone resistencia. Detrás, el cordón se enfría, intenta contraerse y el sustrato se lo impide: en pocos segundos supera su límite de fluencia, 400 MPa, y queda estirado de manera permanente. Cada cordón nuevo calienta a los anteriores y alivia una parte de su esfuerzo, que se recupera en la espera siguiente.
+
+<div align="center">
+<img alt="Esfuerzo de von Mises en el sustrato y el metal depositado durante los cordones 1 a 3" src="Figuras/esfuerzos-detalle-cordones-1-3.png">
+</div>
+
+**Figura 27.** Esfuerzo de von Mises en el sustrato y en el metal depositado durante los cordones 1 a 3. La zona azul sobre el cordón marca la posición del arco, donde el metal todavía no tiene resistencia.
+
+<div align="center">
+<img alt="Esfuerzo de von Mises en el sustrato y el metal depositado durante los cordones 4 a 6" src="Figuras/esfuerzos-detalle-cordones-4-6.png">
+</div>
+
+**Figura 28.** Esfuerzo de von Mises durante los cordones 4 a 6, con la misma escala. El máximo en los cordones llega a 468,7 MPa al final del sexto.
+
+En las mesas el esfuerzo depende sobre todo de los sujetadores. Con el apriete de 12 500 N el borde de las ranuras alcanza los 250 MPa en los que el acero A36 empieza a deformarse de manera permanente, y el calor de la soldadura solo añade 12 MPa. La zona afectada es pequeña: a pocos centímetros del tornillo el esfuerzo es menor de 75 MPa. Reducir el apriete o repartir la fuerza con una arandela más grande disminuiría ese esfuerzo.
+
+<div align="center">
+<img alt="Esfuerzo de von Mises en las dos mesas durante los cordones 1, 3 y 6" src="Figuras/esfuerzos-mesas.png">
+</div>
+
+**Figura 29.** Esfuerzo de von Mises en las dos mesas durante los cordones 1, 3 y 6 (escala propia, de 0 a 270 MPa). El mapa casi no cambia entre cordones, porque lo domina el apriete.
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-26-oscuro.png">
+  <img alt="Tabla 26. Desplazamiento vertical de las mesas, medido desde su posición inicial" src="Figuras/tabla-26.png">
+</picture>
+
+</div>
+
+Los sujetadores unen el sustrato con las mesas, que son más delgadas, y las obligan a curvarse con él. El apriete mueve las mesas unos 0,3 mm y el calor aumenta ese movimiento hasta 0,82 mm, un tercio de la altura de una capa (2,52 mm). Como los niveladores sostienen las mesas pero no las retienen, los extremos de la junta se levantan.
+
+<div align="center">
+<img alt="Desplazamiento vertical de las dos mesas en cuatro instantes" src="Figuras/deflexion-mesas-sujetadores.png">
+</div>
+
+**Figura 30.** Desplazamiento vertical de las dos mesas en cuatro instantes. La deformación está dibujada 50 veces más grande para que se aprecie.
+
+<div align="center">
+
+<img alt="Esfuerzo de von Mises en el sustrato y los cordones durante la deposición, el enfriamiento y la liberación" src="Videos/esfuerzos-detalle.gif" width="720">
+
+</div>
+
+**Video 6.** Esfuerzo de von Mises en el sustrato y los cordones durante la deposición, el enfriamiento y la liberación de la pieza, con 18 V y 60 A (ANSYS Mechanical; la animación va cuatro veces más rápido que el video). Videos completos: [sustrato y cordones](Videos/esfuerzos-detalle.mp4) · [las dos mesas](Videos/esfuerzos-mesas.mp4) · [todo el conjunto](Videos/esfuerzos-conjunto.mp4).
+
+### 8.6 Esfuerzos residuales
+
+Al aflojar los tornillos la pieza queda libre y solo conserva los esfuerzos que se equilibran dentro de ella.
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-27-oscuro.png">
+  <img alt="Tabla 27. Esfuerzo máximo de von Mises con todo a 25 °C, antes y después de soltar los sujetadores" src="Figuras/tabla-27.png">
+</picture>
+
+</div>
+
+Las mesas y los tornillos se descargan casi por completo. Los cordones conservan el 93 % de su esfuerzo máximo: ese esfuerzo no depende de los sujetadores, sino de la contracción del metal depositado contra el sustrato.
+
+<div align="center">
+<img alt="Esfuerzo de von Mises en todo el conjunto antes y después de soltar los sujetadores" src="Figuras/residual-conjunto.png">
+</div>
+
+**Figura 31.** Esfuerzo de von Mises en todo el conjunto con las piezas a 25 °C, antes y después de soltar los sujetadores (escala de 0 a 570 MPa). Al soltarlos, el esfuerzo de las mesas casi desaparece y el de la pieza se mantiene.
+
+La tabla 28 muestra el esfuerzo en la dirección del cordón, que es el dominante, en la sección situada a la mitad de su longitud.
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-28-oscuro.png">
+  <img alt="Tabla 28. Esfuerzo en la dirección del cordón, a la mitad de su longitud y con todo a 25 °C. Positivo, tracción; negativo, compresión" src="Figuras/tabla-28.png">
+</picture>
+
+</div>
+
+Los cordones y el acero que está justo debajo quedan en tracción, y el resto de la cara superior del sustrato, en compresión. Las dos zonas se equilibran: el cordón tira del sustrato y el sustrato se resiste. En los cordones la tracción residual es el 79 % del límite de fluencia del metal depositado. Perpendicular al cordón el esfuerzo es mucho menor, salvo en los extremos del primer cordón y en la cara inferior del sustrato, donde llega a 255 MPa.
+
+<div align="center">
+<img alt="Esfuerzos de von Mises, longitudinal y transversal en la pieza fría" src="Figuras/residual-esfuerzos.png">
+</div>
+
+**Figura 32.** Esfuerzos en la pieza fría. Arriba, esfuerzo de von Mises antes y después de soltar los sujetadores. Abajo, esfuerzo residual en la dirección del cordón y en la dirección perpendicular; los valores positivos son de tracción. Las marcas de máximo y mínimo corresponden a las esquinas del extremo de los cordones, donde el valor depende del tamaño de los elementos.
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-29-oscuro.png">
+  <img alt="Tabla 29. Desplazamiento vertical del sustrato a lo largo de la línea del cordón, en la cara inferior" src="Figuras/tabla-29.png">
+</picture>
+
+</div>
+
+La contracción de los cordones curva el sustrato a lo largo: los extremos quedan 0,47 mm más altos que el centro en una longitud de 250 mm. Los sujetadores contienen una parte de esa curvatura mientras la pieza está sujeta (0,35 mm), y la pieza recupera el resto al soltarla.
+
+<div align="center">
+<img alt="Desplazamiento vertical del sustrato antes y después de soltar los sujetadores" src="Figuras/residual-desplazamiento.png">
+</div>
+
+**Figura 33.** Desplazamiento vertical del sustrato frío, antes y después de soltar los sujetadores. La deformación está dibujada 50 veces más grande.
+
+En resumen, con 18 V y 60 A y cuatro sujetadores apretados a 20 N m, la pieza termina con una tracción residual de unos 314 MPa en los cordones y con una curvatura de 0,47 mm. Las mesas no quedan con esfuerzos importantes, pero el apriete las lleva hasta el límite de fluencia en el borde de las ranuras, de modo que su exigencia mecánica la definen los sujetadores y no el calor de la soldadura.
+
+## 9. Parte 7. Variables del proceso
+
+### 9.1 Variables y su representación en el modelo
 
 Las variables del proceso se agrupan en las que definen el arco y el alambre, las de temperatura y gas, las de la geometría y las que el modelo no incluye. Cada tabla indica qué es cada variable, el valor usado en este trabajo y la forma en que entra en el modelo.
 
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-22-oscuro.png">
-  <img alt="Tabla 22. Variables del arco y del alambre" src="Figuras/tabla-22.png">
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-30-oscuro.png">
+  <img alt="Tabla 30. Variables del arco y del alambre" src="Figuras/tabla-30.png">
 </picture>
 
 </div>
@@ -858,8 +1100,8 @@ Las variables del proceso se agrupan en las que definen el arco y el alambre, la
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-23-oscuro.png">
-  <img alt="Tabla 23. Variables de temperatura y del gas de protección" src="Figuras/tabla-23.png">
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-31-oscuro.png">
+  <img alt="Tabla 31. Variables de temperatura y del gas de protección" src="Figuras/tabla-31.png">
 </picture>
 
 </div>
@@ -867,8 +1109,8 @@ Las variables del proceso se agrupan en las que definen el arco y el alambre, la
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-24-oscuro.png">
-  <img alt="Tabla 24. Variables de la pieza, el sustrato y las mesas" src="Figuras/tabla-24.png">
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-32-oscuro.png">
+  <img alt="Tabla 32. Variables de la pieza, el sustrato y las mesas" src="Figuras/tabla-32.png">
 </picture>
 
 </div>
@@ -876,8 +1118,8 @@ Las variables del proceso se agrupan en las que definen el arco y el alambre, la
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-25-oscuro.png">
-  <img alt="Tabla 25. Variables que no se incluyeron" src="Figuras/tabla-25.png">
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-33-oscuro.png">
+  <img alt="Tabla 33. Variables que no se incluyeron" src="Figuras/tabla-33.png">
 </picture>
 
 </div>
@@ -886,30 +1128,30 @@ El modelo es térmico y estructural: no representa la estabilidad del arco ni la
 
 El intervalo de bajo aporte térmico (13 V y 40 A) es el que el Grupo de Investigación en Soldadura y Ensayos No Destructivos emplea para depositar capas de sacrificio, que permiten retirar la pieza del sustrato sin mecanizado [5]. Ese método corresponde a otra investigación y no se analiza en este informe.
 
-### 8.2 Tensión y corriente del arco
+### 9.2 Tensión y corriente del arco
 
 La tensión y la corriente determinan la potencia del arco. Las tres condiciones de soldadura de las secciones 6 y 7 cubren el intervalo de 416 a 2048 W netos con la misma velocidad de avance, de modo que sus resultados muestran el efecto de esas dos variables.
 
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-26-oscuro.png">
-  <img alt="Tabla 26. Efecto de la tensión y de la corriente del arco. En los tres casos: avance de 130 mm/min y mesas con ranuras" src="Figuras/tabla-26.png">
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-34-oscuro.png">
+  <img alt="Tabla 34. Efecto de la tensión y de la corriente del arco. En los tres casos: avance de 130 mm/min y mesas con ranuras" src="Figuras/tabla-34.png">
 </picture>
 
 </div>
 
 Al aumentar la potencia aumentan todas las temperaturas, pero el efecto más marcado está en la duración del proceso. Entre 416 y 2048 W, la temperatura máxima de las mesas pasa de 88,5 a 181,5 °C y la suma de los tiempos de espera entre pasadas pasa de 48,6 a 826,9 s: el cordón tarda cada vez más en enfriarse hasta la temperatura de interpase, y con 20 V y 128 A el tiempo de espera es dos tercios de la duración total de la secuencia.
 
-### 8.3 Velocidad de avance
+### 9.3 Velocidad de avance
 
 La condición de 18 V y 60 A se resolvió de nuevo con un avance de 180 mm/min, que es la velocidad que se ha empleado en el equipo, y con las mesas con ranuras. La potencia del arco, la velocidad del alambre, la temperatura de interpase y la malla son las de la simulación con 130 mm/min (sección 7). Como la velocidad del alambre no cambia, a mayor avance se deposita menos metal por milímetro: la sección del cordón pasa de 12,6 a 9,1 mm² y la altura de cada capa, de 2,52 a 1,82 mm.
 
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-27-oscuro.png">
-  <img alt="Tabla 27. Efecto de la velocidad de avance. En los dos casos: tensión de 18 V, corriente de 60 A y mesas con ranuras" src="Figuras/tabla-27.png">
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-35-oscuro.png">
+  <img alt="Tabla 35. Efecto de la velocidad de avance. En los dos casos: tensión de 18 V, corriente de 60 A y mesas con ranuras" src="Figuras/tabla-35.png">
 </picture>
 
 </div>
@@ -917,8 +1159,8 @@ La condición de 18 V y 60 A se resolvió de nuevo con un avance de 180 mm/min, 
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-28-oscuro.png">
-  <img alt="Tabla 28. Tiempo de espera después de cada pasada con las dos velocidades de avance" src="Figuras/tabla-28.png">
+  <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-36-oscuro.png">
+  <img alt="Tabla 36. Tiempo de espera después de cada pasada con las dos velocidades de avance" src="Figuras/tabla-36.png">
 </picture>
 
 </div>
@@ -931,19 +1173,19 @@ Esa reducción no equivale a una mayor productividad. Con 180 mm/min cada capa e
 <img alt="18 V y 60 A con avance de 180 mm/min, cordones 1 a 3 en Mechanical" src="Figuras/velocidad-180-detalle-cordones-1-3.png">
 </div>
 
-**Figura 24.** Temperatura en el sustrato y en el metal depositado durante los cordones 1 a 3 con 18 V, 60 A y avance de 180 mm/min (ANSYS Mechanical, escala de 25 a 2100 °C). Cada pasada dura 50 s.
+**Figura 34.** Temperatura en el sustrato y en el metal depositado durante los cordones 1 a 3 con 18 V, 60 A y avance de 180 mm/min (ANSYS Mechanical, escala de 25 a 2100 °C). Cada pasada dura 50 s.
 
 <div align="center">
 <img alt="18 V y 60 A con avance de 180 mm/min, cordones 4 a 6 en Mechanical" src="Figuras/velocidad-180-detalle-cordones-4-6.png">
 </div>
 
-**Figura 25.** Cordones 4 a 6 con 18 V, 60 A y avance de 180 mm/min, con la misma escala. Al terminar la sexta pasada el metal depositado alcanza 1686 °C, frente a 2095 °C con 130 mm/min.
+**Figura 35.** Cordones 4 a 6 con 18 V, 60 A y avance de 180 mm/min, con la misma escala. Al terminar la sexta pasada el metal depositado alcanza 1686 °C, frente a 2095 °C con 130 mm/min.
 
 <div align="center">
 <img alt="18 V y 60 A con avance de 180 mm/min, temperatura de las dos mesas con ranuras durante los cordones 4 a 6" src="Figuras/velocidad-180-mesas-cordones-4-6.png">
 </div>
 
-**Figura 26.** Temperatura en las dos mesas con ranuras durante los cordones 4 a 6 con 18 V, 60 A y avance de 180 mm/min (escala de 25 a 200 °C). El máximo de toda la secuencia es de 114,8 °C.
+**Figura 36.** Temperatura en las dos mesas con ranuras durante los cordones 4 a 6 con 18 V, 60 A y avance de 180 mm/min (escala de 25 a 200 °C). El máximo de toda la secuencia es de 114,8 °C.
 
 <div align="center">
 
@@ -951,17 +1193,18 @@ Esa reducción no equivale a una mayor productividad. Con 180 mm/min cada capa e
 
 </div>
 
-**Video 6.** Deposición de los seis cordones con 18 V, 60 A y avance de 180 mm/min, vista del sustrato y los cordones (ANSYS Mechanical; la animación va cuatro veces más rápido que el video). Videos completos, con una imagen por segundo mientras el arco está encendido: [sustrato y cordones](Videos/velocidad-180-detalle.mp4) · [las dos mesas](Videos/velocidad-180-mesas.mp4) · [todo el conjunto](Videos/velocidad-180-conjunto.mp4).
+**Video 7.** Deposición de los seis cordones con 18 V, 60 A y avance de 180 mm/min, vista del sustrato y los cordones (ANSYS Mechanical; la animación va cuatro veces más rápido que el video). Videos completos, con una imagen por segundo mientras el arco está encendido: [sustrato y cordones](Videos/velocidad-180-detalle.mp4) · [las dos mesas](Videos/velocidad-180-mesas.mp4) · [todo el conjunto](Videos/velocidad-180-conjunto.mp4).
 
 Esta parte cubre por ahora la potencia del arco, con tres condiciones, y una segunda velocidad de avance. Se están desarrollando más simulaciones para evaluar otras condiciones del proceso, y sus resultados se incorporarán a esta sección.
 
-## 9. Limitaciones
+## 10. Limitaciones
 
 
 - **Temperatura máxima en el cordón.** El modelo es de conducción con una fuente volumétrica de Goldak. El máximo nodal en el cordón depende del tamaño de los elementos y de la distribución de la fuente: con 20 V y 128 A alcanza 2913 °C, por encima de la temperatura de ebullición del acero, y con 13 V y 40 A es de 1303 °C, por debajo del intervalo de fusión. Esos valores no representan la temperatura real del baño. Las temperaturas lejos del arco (sustrato, cara inferior y mesas) no dependen de ese detalle local, como muestra la comparación de la parte 1.
 - **Discretización del cordón.** El metal se activa por columnas completas de elementos, de 2,5 mm de largo, de modo que el cordón crece por tramos y no de forma continua.
 - **Parámetros del proceso.** La velocidad de alambre se tomó de la tabla del fabricante y no de mediciones en el laboratorio.
 - **Gas de protección.** Los resultados de las secciones 6.3 a 6.6 no incluyen el enfriamiento local por el chorro de gas; su efecto se cuantifica en la sección 6.7 solo para los parámetros de referencia.
+- **Esfuerzos.** El apriete de los sujetadores (20 N m) es un valor supuesto. Las propiedades mecánicas son las de la norma, sin los cambios de microestructura del acero al enfriarse, y los esfuerzos residuales no se han comparado con mediciones.
 - **Tamaño del modelo.** La licencia de estudiante limita el modelo a 128 000 elementos, lo que condiciona el tamaño de elemento en las mesas y en el cordón.
 
 ## Referencias
