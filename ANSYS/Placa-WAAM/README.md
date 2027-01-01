@@ -965,7 +965,7 @@ Los archivos de comandos ([apriete](Modelo/esfuerzos-apriete.inp), [proceso](Mod
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Figuras/tabla-25-oscuro.png">
-  <img alt="Tabla 25. Esfuerzo máximo de von Mises en cada pieza durante el proceso (MPa)" src="Figuras/tabla-25.png">
+  <img alt="Tabla 25. Esfuerzo máximo de von Mises en cada pieza durante el proceso" src="Figuras/tabla-25.png">
 </picture>
 
 </div>
