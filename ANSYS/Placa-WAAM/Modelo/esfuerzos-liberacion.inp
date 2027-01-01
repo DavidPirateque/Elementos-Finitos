@@ -1,0 +1,10 @@
+! ==============================================================================================
+! Placa WAAM, PARTE 6. Objeto Commands del paso 3: se aflojan los tornillos y la pieza queda libre sobre las mesas.
+! Lo que queda es el esfuerzo residual de la pieza terminada.
+! ==============================================================================================
+allsel,all
+kbc,0
+nsubst,5,50,2
+! al soltar los tornillos las fuerzas externas casi desaparecen: la tolerancia se mide contra el peso de las mesas (unos 500 N)
+cnvtol,f,,0.01,2,500
+time,3601

@@ -1,0 +1,174 @@
+! ==============================================================================================
+! Placa WAAM, PARTE 6. Esfuerzos durante el proceso y esfuerzos residuales. Objeto Commands del paso 1 (apriete).
+! Unidades: m, kg, s, N, Pa, grados Celsius.
+! 1) Los cordones estan mallados, pero sus elementos empiezan desactivados (EKILL).
+! 2) Cada mesa descansa sobre las almohadillas de sus nueve niveladores: resortes que solo empujan (COMBIN39) y, en el
+!    centro de cada almohadilla, dos resortes laterales blandos (COMBIN14) que impiden que la mesa se corra.
+! ==============================================================================================
+varc_=0.13/60           ! velocidad de avance, m/s
+xini_=0.05              ! inicio del cordon, m
+xfin_=0.20              ! fin del cordon, m
+gaf_=0.004              ! semieje delantero del elipsoide de Goldak, m: hasta ahi llega el metal depositado
+wcor_=0.005             ! ancho del cordon, m
+hcor_=0.00252           ! altura de cada capa, m
+npas_=6                 ! numero de pasadas
+npar_=30                ! pasos de carga por pasada (5 mm de avance cada uno)
+nmax_=9999              ! numero maximo de pasos de carga del proceso (menor solo en la corrida de prueba)
+nsuj_=4                 ! numero de sujetadores
+tsol_=1200              ! temperatura desde la que el metal depositado empieza a trabajar, C
+tamb_=25                ! temperatura ambiente, C
+kniv_=1e8               ! rigidez vertical de cada nivelador, N/m
+klat_=1e5               ! rigidez lateral de cada nivelador, N/m: centra las mesas y casi no se opone a la dilatacion
+/nopr
+zs_=0.0127
+dx_=0.0025
+tz_=1e-4
+tx_=2.5e-4
+*del,tpa_,,nopr
+*del,xsj_,,nopr
+*del,ysj_,,nopr
+*del,nsj_,,nopr
+*dim,tpa_,array,npas_,3
+*dim,xsj_,array,nsuj_
+*dim,ysj_,array,nsuj_
+*dim,nsj_,array,nsuj_
+!DATOS_DEL_CASO
+
+! ---------- niveladores: resortes de solo compresion bajo cada almohadilla de 37,5 x 37,5 mm ----------
+fini
+/prep7
+*del,pxa_,,nopr
+*del,pya_,,nopr
+*dim,pxa_,array,9
+*dim,pya_,array,9
+pxa_(1)=-0.35125,-0.35125,-0.35125,0.60125,0.60125,0.60125,-0.1225,0.125,0.3725
+pya_(1)=0.0395,0.1875,0.3305,0.0395,0.1875,0.3305,0.1875,0.1875,0.1875
+*get,etn_,etyp,0,num,max
+etn_=etn_+1
+et,etn_,39
+keyopt,etn_,3,3
+*get,ran_,rcon,0,num,max
+ran_=ran_+1
+et,etn_+1,14
+keyopt,etn_+1,2,1
+et,etn_+2,14
+keyopt,etn_+2,2,2
+type,etn_
+nniv_=0
+! las mesas tienen elementos largos y delgados: formulacion de deformacion mejorada, para que no queden mas rigidas de lo real
+cmsel,s,PLACA_BASE
+*get,nq_,elem,0,count
+*dowhile,nq_
+*get,eq_,elem,0,num,min
+*get,tq_,elem,eq_,attr,type
+keyopt,tq_,2,3
+esel,u,type,,tq_
+*get,nq_,elem,0,count
+*enddo
+allsel,all
+type,etn_
+*do,m_,1,2
+sg_=1
+*if,m_,eq,2,then
+sg_=-1
+*endif
+*do,p_,1,9
+cmsel,s,PLACA_BASE
+nsle,s
+nsel,r,loc,z,-0.009525-tz_,-0.009525+tz_
+nsel,r,loc,x,pxa_(p_)-0.01885,pxa_(p_)+0.01885
+nsel,r,loc,y,sg_*pya_(p_)-0.01885,sg_*pya_(p_)+0.01885
+*get,nn_,node,0,count
+*if,nn_,lt,4,then
+*msg,error,p_,nn_
+El nivelador %i solo tiene %i nodos.
+*endif
+kk_=kniv_/nn_
+r,ran_,-1e-2,-1e-2*kk_,0,0,1e-2,1e-8*kk_
+real,ran_
+ncp_=node(pxa_(p_),sg_*pya_(p_),-0.009525)
+cm,NIVEL_,node
+n_=0
+*do,i_,1,nn_
+cmsel,s,NIVEL_
+n_=ndnext(n_)
+xn_=nx(n_)
+yn_=ny(n_)
+zn_=nz(n_)
+allsel,all
+*get,nmx_,node,0,num,max
+nmx_=nmx_+1
+n,nmx_,xn_,yn_,zn_
+type,etn_
+real,ran_
+e,nmx_,n_
+nniv_=nniv_+1
+*enddo
+! resortes laterales en el nodo central de la almohadilla
+allsel,all
+*get,nmx_,node,0,num,max
+nmx_=nmx_+1
+n,nmx_,nx(ncp_),ny(ncp_),nz(ncp_)
+ran_=ran_+1
+r,ran_,klat_
+real,ran_
+type,etn_+1
+e,nmx_,ncp_
+type,etn_+2
+e,nmx_,ncp_
+ran_=ran_+1
+type,etn_
+*enddo
+*enddo
+esel,s,type,,etn_,etn_+2
+nsle,s
+cmsel,s,PLACA_BASE
+nsle,u
+d,all,all,0
+allsel,all
+
+! ---------- nodo del sustrato bajo la punta de cada brida: su temperatura es la del sujetador ----------
+cmsel,s,SUSTRATO
+nsle,s
+nsel,r,loc,z,zs_-tz_,zs_+tz_
+*do,n_,1,nsuj_
+nsj_(n_)=node(xsj_(n_),ysj_(n_),zs_)
+*enddo
+allsel,all
+fini
+/solu
+antype,static
+nlgeom,on
+dspoption,,incore       ! el solver trabaja en memoria y no en el disco (unos 2,5 GB)
+nropt,full
+neqit,40
+lnsrch,on
+esel,s,type,,etn_,etn_+2
+nsle,s
+cmsel,s,PLACA_BASE
+nsle,u
+d,all,all,0
+allsel,all
+
+! ---------- al empezar no hay cordon ----------
+cmsel,s,CORDONES
+ekill,all
+allsel,all
+tref,tamb_
+bf,all,temp,tamb_
+cmsel,s,CORDONES
+nsle,s
+nsel,u,loc,z,-1,zs_+tz_
+bf,all,temp,tsol_
+allsel,all
+cnvtol,f,,0.02,2,1
+cnvtol,u,,0.05
+cutcontrol,plslimit,0.5
+rescontrol,define,-20,last,2
+nsubst,2,50,1
+nls_=1
+*cfopen,'RUTA_MONITOR',txt
+*vwrite,nniv_,nsj_(1),nsj_(2),nsj_(3),nsj_(4)
+('! niveladores:',f6.0,' resortes; nodos bajo las bridas:',4f9.0)
+*cfclos
+/gopr
