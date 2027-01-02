@@ -19,6 +19,14 @@
 
 </div>
 
+<div align="center">
+
+<a href="Videos/video-completo.mp4"><img alt="Avance del video completo: la máquina en 3D y los resultados de ANSYS" src="Videos/video-completo.gif" width="720"></a>
+
+**[Ver el video completo](Videos/video-completo.mp4)** (4 min 49 s). Explica paso a paso el proceso, el modelo y los resultados de las siete partes.
+
+</div>
+
 ## Resumen
 
 Se construyó en ANSYS Mechanical un modelo térmico transitorio de la deposición de seis cordones por arco sobre un sustrato de acero apoyado en la mesa de una máquina WAAM, y un modelo estructural de la mesa bajo esa carga térmica. Con una sola mesa, el modelo reproduce el de referencia en Python con diferencias de 0,5 % en la temperatura máxima de la mesa y de 1 a 3 % en esfuerzos y deflexiones. Con las dos mesas de la máquina y el sustrato sobre la junta, la temperatura máxima de la mesa no cambia (207,9 °C), pero la dilatación en el plano cierra hasta 0,80 mm de la holgura de 1 mm entre mesas. El modelo se extendió después al metal de aporte, con activación progresiva de los elementos del cordón detrás del arco, y se resolvió para tres condiciones de soldadura con alambre ER70S-6 de 0,8 mm y avance de 130 mm/min: 13 V y 40 A, 18 V y 60 A, y 20 V y 128 A. Entre el caso de menor y el de mayor potencia, la temperatura máxima de las mesas pasa de 87,9 a 180,5 °C y el tiempo total de enfriamiento entre pasadas hasta la temperatura de interpase de 120 °C pasa de 48 a 774 s, de modo que la duración de la secuencia queda determinada por el enfriamiento entre cordones y no por el tiempo de arco. Con las ranuras de sujeción incluidas en las mesas, las temperaturas máximas cambian menos de 1,5 °C, pero el enfriamiento es más lento y la suma de los tiempos de espera entre pasadas aumenta entre 0,4 % y 6,9 %, según la potencia del arco. Al aumentar la velocidad de avance de 130 a 180 mm/min con 18 V y 60 A, los tiempos de espera se reducen 37 %, pero el volumen depositado por unidad de tiempo prácticamente no cambia. Por último, se calcularon los esfuerzos de todo el conjunto con 18 V y 60 A, con el sustrato fijado por cuatro sujetadores a las mesas con ranuras. Al soltar la pieza fría, los cordones conservan una tracción residual de 314 MPa en promedio, el 79 % de su límite de fluencia, y el sustrato queda curvado 0,47 mm en sus 250 mm de largo. En las mesas el esfuerzo máximo, 265 MPa, se debe sobre todo al apriete de los sujetadores y no al calor de la soldadura.
@@ -41,7 +49,7 @@ A transient thermal model of the arc deposition of six beads on a steel substrat
 10. [Limitaciones](#10-limitaciones)
 11. [Referencias](#referencias)
 
-El trabajo continúa: se están desarrollando nuevas simulaciones de las variables del proceso, y sus resultados se incorporarán a este informe.
+En el futuro se explorarán más variables del proceso, como otras velocidades de avance, la velocidad del alambre y la temperatura de interpase.
 
 ## 1. Introducción
 
@@ -886,11 +894,11 @@ F=\frac{M}{K\,d_t} \qquad (16)
 ```
 
 - $F$: fuerza de tracción del tornillo, 12 500 N.
-- $M$: par de apriete, 20 N m. Es un valor supuesto, habitual para un tornillo de este tamaño.
+- $M$: par de apriete, 20 N m, valor adoptado para este modelo y habitual en un tornillo M8.
 - $K$: factor de apriete, sin unidad; 0,2 para una rosca sin lubricar. Reúne la fricción de la rosca y de la tuerca.
 - $d_t$: diámetro del tornillo, 0,008 m.
 
-El número, la posición, las medidas y el apriete de los sujetadores están en un solo archivo de datos, de modo que puede cambiarse la sujeción y repetir el cálculo.
+El número, la posición, las medidas y el apriete de los sujetadores están en un solo archivo de datos. Para usar otro tornillo basta con cambiar allí dos valores, el tamaño y el par de apriete: el modelo ajusta la tuerca y las arandelas, calcula la fuerza con la ecuación (16) y repite el análisis con las mismas temperaturas.
 
 <div align="center">
 <img alt="Los cuatro sujetadores en Mechanical, antes de soldar y al final del quinto cordón" src="Figuras/esfuerzos-sujetadores.png">
@@ -1195,7 +1203,7 @@ Esa reducción no equivale a una mayor productividad. Con 180 mm/min cada capa e
 
 **Video 7.** Deposición de los seis cordones con 18 V, 60 A y avance de 180 mm/min, vista del sustrato y los cordones (ANSYS Mechanical; la animación va cuatro veces más rápido que el video). Videos completos, con una imagen por segundo mientras el arco está encendido: [sustrato y cordones](Videos/velocidad-180-detalle.mp4) · [las dos mesas](Videos/velocidad-180-mesas.mp4) · [todo el conjunto](Videos/velocidad-180-conjunto.mp4).
 
-Esta parte cubre por ahora la potencia del arco, con tres condiciones, y una segunda velocidad de avance. Se están desarrollando más simulaciones para evaluar otras condiciones del proceso, y sus resultados se incorporarán a esta sección.
+Esta parte cubre la potencia del arco, con tres condiciones, y una segunda velocidad de avance. En el futuro se explorarán más variables, como otras velocidades de avance, la velocidad del alambre y la temperatura de interpase.
 
 ## 10. Limitaciones
 
@@ -1204,7 +1212,7 @@ Esta parte cubre por ahora la potencia del arco, con tres condiciones, y una seg
 - **Discretización del cordón.** El metal se activa por columnas completas de elementos, de 2,5 mm de largo, de modo que el cordón crece por tramos y no de forma continua.
 - **Parámetros del proceso.** La velocidad de alambre se tomó de la tabla del fabricante y no de mediciones en el laboratorio.
 - **Gas de protección.** Los resultados de las secciones 6.3 a 6.6 no incluyen el enfriamiento local por el chorro de gas; su efecto se cuantifica en la sección 6.7 solo para los parámetros de referencia.
-- **Esfuerzos.** El apriete de los sujetadores (20 N m) es un valor supuesto. Las propiedades mecánicas son las de la norma, sin los cambios de microestructura del acero al enfriarse, y los esfuerzos residuales no se han comparado con mediciones.
+- **Esfuerzos.** El apriete de los sujetadores (20 N m) es un valor adoptado y no medido. Las propiedades mecánicas son las de la norma, sin los cambios de microestructura del acero al enfriarse, y los esfuerzos residuales no se han comparado con mediciones.
 - **Tamaño del modelo.** La licencia de estudiante limita el modelo a 128 000 elementos, lo que condiciona el tamaño de elemento en las mesas y en el cordón.
 
 ## Referencias
