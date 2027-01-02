@@ -21,9 +21,9 @@
 
 <div align="center">
 
-<a href="Videos/video-completo.mp4"><img alt="Avance del video completo: la máquina en 3D y los resultados de ANSYS" src="Videos/video-completo.gif" width="720"></a>
+https://github.com/user-attachments/assets/74691017-5c6c-4b3a-b14e-7f640058ee26
 
-**[Ver el video completo](Videos/video-completo.mp4)** (4 min 49 s). Explica paso a paso el proceso, el modelo y los resultados de las siete partes.
+**[Descargar el video completo](Videos/video-completo.mp4?raw=true)** (4 min 49 s). Explica paso a paso el proceso, el modelo y los resultados de las siete partes.
 
 </div>
 
@@ -516,7 +516,7 @@ Con 864 W netos, menos de la mitad de la potencia de referencia, la mesa no supe
 
 </div>
 
-**Video 1.** Deposición de los seis cordones con 18 V y 60 A, vista del sustrato y los cordones (ANSYS Mechanical; la animación va cuatro veces más rápido que el video). Videos completos, con una imagen por segundo mientras el arco está encendido: [sustrato y cordones](Videos/aporte-superior-detalle.mp4) · [las dos mesas](Videos/aporte-superior-mesas.mp4) · [todo el conjunto](Videos/aporte-superior-conjunto.mp4).
+**Video 1.** Deposición de los seis cordones con 18 V y 60 A, vista del sustrato y los cordones (ANSYS Mechanical; la animación va cuatro veces más rápido que el video). Videos completos, con una imagen por segundo mientras el arco está encendido: [sustrato y cordones](Videos/aporte-superior-detalle.mp4?raw=true) · [las dos mesas](Videos/aporte-superior-mesas.mp4?raw=true) · [todo el conjunto](Videos/aporte-superior-conjunto.mp4?raw=true).
 
 ### 6.4 Resultados: parámetros de referencia (20 V y 128 A)
 
@@ -587,7 +587,7 @@ El máximo de 2913 °C en el cordón supera la temperatura de ebullición del ac
 
 </div>
 
-**Video 2.** Deposición de los seis cordones con 20 V y 128 A, vista del sustrato y los cordones (ANSYS Mechanical; la animación va cuatro veces más rápido que el video). Videos completos, con una imagen por segundo mientras el arco está encendido: [sustrato y cordones](Videos/aporte-referencia-detalle.mp4) · [las dos mesas](Videos/aporte-referencia-mesas.mp4) · [todo el conjunto](Videos/aporte-referencia-conjunto.mp4).
+**Video 2.** Deposición de los seis cordones con 20 V y 128 A, vista del sustrato y los cordones (ANSYS Mechanical; la animación va cuatro veces más rápido que el video). Videos completos, con una imagen por segundo mientras el arco está encendido: [sustrato y cordones](Videos/aporte-referencia-detalle.mp4?raw=true) · [las dos mesas](Videos/aporte-referencia-mesas.mp4?raw=true) · [todo el conjunto](Videos/aporte-referencia-conjunto.mp4?raw=true).
 
 ### 6.5 Resultados: límite inferior del rango (13 V y 40 A)
 
@@ -645,7 +645,7 @@ La temperatura máxima calculada en el cordón no alcanza el intervalo de fusió
 
 </div>
 
-**Video 3.** Deposición de los seis cordones con 13 V y 40 A, vista del sustrato y los cordones (ANSYS Mechanical; la animación va cuatro veces más rápido que el video). Videos completos, con una imagen por segundo mientras el arco está encendido: [sustrato y cordones](Videos/aporte-inferior-detalle.mp4) · [las dos mesas](Videos/aporte-inferior-mesas.mp4) · [todo el conjunto](Videos/aporte-inferior-conjunto.mp4).
+**Video 3.** Deposición de los seis cordones con 13 V y 40 A, vista del sustrato y los cordones (ANSYS Mechanical; la animación va cuatro veces más rápido que el video). Videos completos, con una imagen por segundo mientras el arco está encendido: [sustrato y cordones](Videos/aporte-inferior-detalle.mp4?raw=true) · [las dos mesas](Videos/aporte-inferior-mesas.mp4?raw=true) · [todo el conjunto](Videos/aporte-inferior-conjunto.mp4?raw=true).
 
 ### 6.6 Comparación de los tres casos
 
@@ -752,7 +752,7 @@ El efecto calculado corresponde únicamente al enfriamiento por convección del 
 
 </div>
 
-**Video 4.** Deposición de los seis cordones con 20 V y 128 A y gas de protección, vista del sustrato y los cordones (ANSYS Mechanical; la animación va cuatro veces más rápido que el video). Videos completos, con una imagen por segundo mientras el arco está encendido: [sustrato y cordones](Videos/aporte-gas-detalle.mp4) · [las dos mesas](Videos/aporte-gas-mesas.mp4) · [todo el conjunto](Videos/aporte-gas-conjunto.mp4).
+**Video 4.** Deposición de los seis cordones con 20 V y 128 A y gas de protección, vista del sustrato y los cordones (ANSYS Mechanical; la animación va cuatro veces más rápido que el video). Videos completos, con una imagen por segundo mientras el arco está encendido: [sustrato y cordones](Videos/aporte-gas-detalle.mp4?raw=true) · [las dos mesas](Videos/aporte-gas-mesas.mp4?raw=true) · [todo el conjunto](Videos/aporte-gas-conjunto.mp4?raw=true).
 
 ### 6.8 Zona fundida del sustrato y dilución
 
@@ -860,7 +860,7 @@ En consecuencia, las ranuras no modifican la exigencia térmica sobre la mesa, p
 
 </div>
 
-**Video 5.** Temperatura de las dos mesas con ranuras durante la deposición de los seis cordones con 20 V y 128 A (ANSYS Mechanical; la animación va cuatro veces más rápido que el video). Videos completos, con una imagen por segundo mientras el arco está encendido. 20 V y 128 A: [las dos mesas](Videos/ranuras-referencia-mesas.mp4), [sustrato y cordones](Videos/ranuras-referencia-detalle.mp4), [todo el conjunto](Videos/ranuras-referencia-conjunto.mp4); 18 V y 60 A: [las dos mesas](Videos/ranuras-superior-mesas.mp4), [sustrato y cordones](Videos/ranuras-superior-detalle.mp4), [todo el conjunto](Videos/ranuras-superior-conjunto.mp4); 13 V y 40 A: [las dos mesas](Videos/ranuras-inferior-mesas.mp4), [sustrato y cordones](Videos/ranuras-inferior-detalle.mp4), [todo el conjunto](Videos/ranuras-inferior-conjunto.mp4).
+**Video 5.** Temperatura de las dos mesas con ranuras durante la deposición de los seis cordones con 20 V y 128 A (ANSYS Mechanical; la animación va cuatro veces más rápido que el video). Videos completos, con una imagen por segundo mientras el arco está encendido. 20 V y 128 A: [las dos mesas](Videos/ranuras-referencia-mesas.mp4?raw=true), [sustrato y cordones](Videos/ranuras-referencia-detalle.mp4?raw=true), [todo el conjunto](Videos/ranuras-referencia-conjunto.mp4?raw=true); 18 V y 60 A: [las dos mesas](Videos/ranuras-superior-mesas.mp4?raw=true), [sustrato y cordones](Videos/ranuras-superior-detalle.mp4?raw=true), [todo el conjunto](Videos/ranuras-superior-conjunto.mp4?raw=true); 13 V y 40 A: [las dos mesas](Videos/ranuras-inferior-mesas.mp4?raw=true), [sustrato y cordones](Videos/ranuras-inferior-detalle.mp4?raw=true), [todo el conjunto](Videos/ranuras-inferior-conjunto.mp4?raw=true).
 
 ## 8. Parte 6. Esfuerzos durante el proceso y esfuerzos residuales
 
@@ -1029,7 +1029,7 @@ Los sujetadores unen el sustrato con las mesas, que son más delgadas, y las obl
 
 </div>
 
-**Video 6.** Esfuerzo de von Mises en el sustrato y los cordones durante la deposición, el enfriamiento y la liberación de la pieza, con 18 V y 60 A (ANSYS Mechanical; la animación va cuatro veces más rápido que el video). Videos completos: [sustrato y cordones](Videos/esfuerzos-detalle.mp4) · [las dos mesas](Videos/esfuerzos-mesas.mp4) · [todo el conjunto](Videos/esfuerzos-conjunto.mp4).
+**Video 6.** Esfuerzo de von Mises en el sustrato y los cordones durante la deposición, el enfriamiento y la liberación de la pieza, con 18 V y 60 A (ANSYS Mechanical; la animación va cuatro veces más rápido que el video). Videos completos: [sustrato y cordones](Videos/esfuerzos-detalle.mp4?raw=true) · [las dos mesas](Videos/esfuerzos-mesas.mp4?raw=true) · [todo el conjunto](Videos/esfuerzos-conjunto.mp4?raw=true).
 
 ### 8.6 Esfuerzos residuales
 
@@ -1201,7 +1201,7 @@ Esa reducción no equivale a una mayor productividad. Con 180 mm/min cada capa e
 
 </div>
 
-**Video 7.** Deposición de los seis cordones con 18 V, 60 A y avance de 180 mm/min, vista del sustrato y los cordones (ANSYS Mechanical; la animación va cuatro veces más rápido que el video). Videos completos, con una imagen por segundo mientras el arco está encendido: [sustrato y cordones](Videos/velocidad-180-detalle.mp4) · [las dos mesas](Videos/velocidad-180-mesas.mp4) · [todo el conjunto](Videos/velocidad-180-conjunto.mp4).
+**Video 7.** Deposición de los seis cordones con 18 V, 60 A y avance de 180 mm/min, vista del sustrato y los cordones (ANSYS Mechanical; la animación va cuatro veces más rápido que el video). Videos completos, con una imagen por segundo mientras el arco está encendido: [sustrato y cordones](Videos/velocidad-180-detalle.mp4?raw=true) · [las dos mesas](Videos/velocidad-180-mesas.mp4?raw=true) · [todo el conjunto](Videos/velocidad-180-conjunto.mp4?raw=true).
 
 Esta parte cubre la potencia del arco, con tres condiciones, y una segunda velocidad de avance. En el futuro se explorarán más variables, como otras velocidades de avance, la velocidad del alambre y la temperatura de interpase.
 
